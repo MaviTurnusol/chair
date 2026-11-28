@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bxh6qah1msvlw"]
+
+[ext_resource type="Script" uid="uid://bd0ftm5vrbsp5" path="res://Common/HP_Boxes/status_comp.gd" id="1_j1dic"]
+
+[node name="StatusComp" type="Node" unique_id=356776163]
+script = ExtResource("1_j1dic")

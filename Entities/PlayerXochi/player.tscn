@@ -61,6 +61,7 @@
 [ext_resource type="Script" uid="uid://b48vxeeac8evm" path="res://Common/CameraCursor/TrackMouse.gd" id="53_yqumt"]
 [ext_resource type="Script" uid="uid://b1yost3pdgtal" path="res://Systems/Inventory/Scripts/HandheldItemSlot.gd" id="57_apkq6"]
 [ext_resource type="Script" uid="uid://dgnv0o7of087s" path="res://Common/FX/hitflash_player.gd" id="58_haqj0"]
+[ext_resource type="PackedScene" uid="uid://bxh6qah1msvlw" path="res://Systems/Statuses/status_comp.tscn" id="62_6manm"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3foey"]
 shader = ExtResource("4_dexac")
@@ -1903,5 +1904,8 @@ shape = SubResource("CircleShape2D_0ov8f")
 [node name="hitflashPlayer" type="Node" parent="." unique_id=306442731 node_paths=PackedStringArray("TargetNodes")]
 script = ExtResource("58_haqj0")
 TargetNodes = [NodePath("../Marker2D/anima")]
+
+[node name="StatusComp" parent="." unique_id=356776163 node_paths=PackedStringArray("father") instance=ExtResource("62_6manm")]
+father = NodePath("..")
 
 [editable path="IKArmPlayer"]

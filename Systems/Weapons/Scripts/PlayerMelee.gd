@@ -116,6 +116,7 @@ func CheckIfCanShoot():
 func Shoot():
 	#print(AttackIndex)
 	CurrentAttack.Hit_Box.harmed.connect(HitTarget)
+	CurrentAttack.Hit_Box.OnHitFX = CurrentAttack.OnHitFX
 	TimeSinceShot = 0
 	AttackSigmaDelta = 0
 	BaseBodyPosition = Body.global_position

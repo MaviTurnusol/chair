@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://df4j7gu4thxps"]
 
 [ext_resource type="Script" uid="uid://by2pyc8q6m3ry" path="res://Systems/Weapons/Scripts/PlayerMelee.gd" id="1_qhynl"]
+[ext_resource type="Script" uid="uid://cgb6yj7y8t818" path="res://Systems/Statuses/StatusEffect.gd" id="3_0xbwc"]
 [ext_resource type="Script" uid="uid://ww4q0kgox3xk" path="res://Systems/Weapons/Scripts/MeleeAttack.gd" id="3_2gx34"]
 [ext_resource type="PackedScene" uid="uid://d2j5ijui3nfpg" path="res://Common/HP_Boxes/HitBox.tscn" id="4_a7asb"]
+[ext_resource type="Resource" uid="uid://1l051nra6iyb" path="res://Systems/Statuses/Bleed1.tres" id="4_fxq0v"]
 [ext_resource type="Texture2D" uid="uid://dj7r2em7bwwnf" path="res://Environments/TestSprites/icon.svg" id="5_8ll5b"]
 
 [sub_resource type="Curve" id="Curve_y8hdp"]
@@ -74,6 +76,7 @@ TimeUntilAttackCanBeQueued = 0.5
 AttackChainTime = 0.0
 AttackAnimation = 4
 AttackShouldLastAnimationDurationOverride = true
+OnHitFX = Array[ExtResource("3_0xbwc")]([ExtResource("4_fxq0v")])
 PositionInPathOverAttackTime = SubResource("Curve_y8hdp")
 ScaleOverAttackTime = SubResource("Curve_lj0cf")
 BodyPositionInPathOverAttackTime = SubResource("Curve_xlu66")

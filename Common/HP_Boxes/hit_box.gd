@@ -4,6 +4,8 @@ extends Area2D
 @export var atk := 1
 signal harmed(dmg)
 
+var OnHitFX : Array[StatusEffect]
+
 func _ready():
 	area_entered.connect(harm)
 

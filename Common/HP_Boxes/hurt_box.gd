@@ -3,6 +3,7 @@ extends Area2D
 var active = true
 @export var father : Node2D
 @export var healthComp : Node
+@export var statusComp : StatusComp
 
 func damage(attack, attacker):
 	if !active:
@@ -15,6 +16,9 @@ func damage(attack, attacker):
 		if father:
 			if father.has_node("hitflashPlayer"):
 				father.get_node("hitflashPlayer").Flash()
+	if(statusComp):
+		for i in attacker.OnHitFX:
+			statusComp.AddStatus(i)
 	if not is_inside_tree():return
 	set_deferred("monitorable", false)
 	if not is_inside_tree():return

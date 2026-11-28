@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SE_Bleed" format=3 uid="uid://1l051nra6iyb"]
+
+[ext_resource type="Script" uid="uid://dkp2sc8bkm6vr" path="res://Systems/Statuses/Bleed.gd" id="1_si7c8"]
+
+[resource]
+script = ExtResource("1_si7c8")
+DamageAmountPerTick = 1.0
+TicksPerSecond = 2.0
+Duration = 4.0
+metadata/_custom_type_script = "uid://dkp2sc8bkm6vr"

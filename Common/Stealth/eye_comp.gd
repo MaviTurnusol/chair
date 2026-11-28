@@ -21,6 +21,8 @@ func _ready() -> void:
 	add_child(HideShape)
 
 func _process(delta: float) -> void:
+	if(!UnlimitedRulebook.player):
+		return
 	EyeRay.global_position = father.global_position - Vector2(16,16)
 	EyeRay.target_position = father.global_position.direction_to(UnlimitedRulebook.player.global_position-Vector2(16,16))
 	EyeRay.target_position *= SightRange

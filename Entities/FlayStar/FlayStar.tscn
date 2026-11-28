@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bamtrureyhe7f" path="res://Entities/Flayer/Flayer.gd" id="1_hs6c2"]
 [ext_resource type="Shader" uid="uid://db7k3gjrpr280" path="res://Common/FX/Shaders/HitFlash.gdshader" id="2_4p8i0"]
+[ext_resource type="PackedScene" uid="uid://bxh6qah1msvlw" path="res://Systems/Statuses/status_comp.tscn" id="2_usgbf"]
 [ext_resource type="Texture2D" uid="uid://dm6f3tp5aj2t2" path="res://Entities/Flayer/Sprites/flayerAttackReal-Sheet.png" id="3_usgbf"]
 [ext_resource type="PackedScene" uid="uid://dfk65q1y23ewq" path="res://Common/HP_Boxes/HurtBox.tscn" id="4_c0jqy"]
 [ext_resource type="PackedScene" uid="uid://4x76wtrlcugi" path="res://Common/HP_Boxes/HealthComp.tscn" id="5_y74a8"]
@@ -231,6 +232,9 @@ machine = NodePath("StateMachine")
 anima = NodePath("Marker2D/anima")
 KnockedbackAmount = 250.0
 
+[node name="StatusComp" parent="." unique_id=356776163 node_paths=PackedStringArray("father") instance=ExtResource("2_usgbf")]
+father = NodePath("..")
+
 [node name="Marker2D" type="Marker2D" parent="." unique_id=48582622]
 
 [node name="anima" type="AnimatedSprite2D" parent="Marker2D" unique_id=1901071980]
@@ -240,12 +244,13 @@ sprite_frames = SubResource("SpriteFrames_x10ht")
 animation = &"attack"
 frame_progress = 0.8906862
 
-[node name="HurtBox" parent="Marker2D" unique_id=491231326 node_paths=PackedStringArray("father", "healthComp") instance=ExtResource("4_c0jqy")]
+[node name="HurtBox" parent="Marker2D" unique_id=491231326 node_paths=PackedStringArray("father", "healthComp", "statusComp") instance=ExtResource("4_c0jqy")]
 position = Vector2(0, -56)
 collision_layer = 5
 collision_mask = 5
 father = NodePath("../..")
 healthComp = NodePath("../../HealthComp")
+statusComp = NodePath("../../StatusComp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Marker2D/HurtBox" unique_id=1889640213]
 shape = SubResource("CapsuleShape2D_ktjvv")
