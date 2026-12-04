@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://bclscgrvglgbv" path="res://Systems/AudioSystem/MusicPlayOnSceneLoad.gd" id="9_crwsa"]
 [ext_resource type="Resource" uid="uid://cfx1keg4majhl" path="res://Audio/Music/Nuance Fair.tres" id="10_hq4n6"]
 [ext_resource type="Script" uid="uid://dj35x1kyxrbgs" path="res://Common/Helpers/OnSceneLoadCall.gd" id="10_vxrfr"]
+[ext_resource type="Script" uid="uid://ck2swh1t3dvvm" path="res://Systems/RoomSystem/DoorScreamer.gd" id="12_hq4n6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6refc"]
 size = Vector2(1240.5, 115)
@@ -142,5 +143,10 @@ FadeTime = 1.0
 script = ExtResource("10_vxrfr")
 ObjectToCall = NodePath("..")
 FunctionName = "OnLoad"
+
+[node name="DoorScreamer" type="Node2D" parent="." unique_id=1851527473]
+position = Vector2(261, 256)
+script = ExtResource("12_hq4n6")
+DoorIdentifier = "Start"
 
 [editable path="RealDoor2"]

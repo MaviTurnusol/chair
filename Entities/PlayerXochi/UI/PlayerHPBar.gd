@@ -8,6 +8,7 @@ var rightmaxpos : float
 func _ready() -> void:
 	progress_bar.max_value = UnlimitedRulebook.player.get_node("HealthComp").MAX_HEALTH
 func _process(delta: float) -> void:
+	visible = UnlimitedRulebook.player.visible
 	var lastrdp = right_dragon.position.x
 	right_dragon.position.x = (progress_bar.value / progress_bar.max_value) * progress_bar.size.x 
 	if(lastrdp!=right_dragon.position.x):

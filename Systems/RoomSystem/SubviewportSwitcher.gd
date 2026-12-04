@@ -19,6 +19,17 @@ func _ready() -> void:
 	SceneManager.unloadallbutcurrentscene.connect(UnloadAllButCurrent)
 	SaveManager.SetValueFromSave("StartingLoadedRoom","CurrentRoom",self)
 	LoadScene(StartingLoadedRoom)
+	
+	if(SceneManager.RoomDict[StartingLoadedRoom].BringPlayer):
+		plyr.visible = true
+		plyr.set_process(true)
+		plyr.set_physics_process(true)
+	else:
+		plyr.visible = false
+		plyr.set_process(false)
+		plyr.set_physics_process(false)
+		camer.disabled = true
+	
 	await get_tree().process_frame
 	SetActiveScene()
 	#LoadScene("Hook Lab")
@@ -50,10 +61,12 @@ func SwitchToScene(WhatScene :String):
 	if(SceneManager.RoomDict[ActiveSceneSceneName].BringPlayer):
 		plyr.reparent(sceneref)
 		camer.reparent(sceneref)
+		plyr.visible = true
 		camer.enabled = true
 		plyr.set_process(true)
 		plyr.set_physics_process(true)
 	else:
+		plyr.visible = false
 		plyr.set_process(false)
 		plyr.set_physics_process(false)
 		camer.disabled = false
@@ -81,10 +94,12 @@ func SetActiveScene():
 		camer.enabled = true
 		plyr.set_process(true)
 		plyr.set_physics_process(true)
+		plyr.visible = true
 	else:
+		plyr.visible = false
 		plyr.set_process(false)
 		plyr.set_physics_process(false)
-		camer.disabled = false
+		camer.enabled = false
 	move_child(LoadedScenes[0],-1)
 
 func LoadScene(SceneName : String):

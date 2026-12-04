@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Room" format=3 uid="uid://cuqx2uus3xxfi"]
+
+[ext_resource type="Script" uid="uid://dtoaby0j0tekp" path="res://Systems/RoomSystem/Room.gd" id="1_6kcdi"]
+
+[resource]
+script = ExtResource("1_6kcdi")
+Name = "CS_TeccizExpo"
+SceneFilePath = "res://RoomsAndLevels/LevelScenes/XochiXipeTeccizExposition_Cutscene.tscn"
+BringPlayer = false
+metadata/_custom_type_script = "uid://dtoaby0j0tekp"

@@ -19,25 +19,25 @@
 [ext_resource type="Resource" uid="uid://butwegm7u7u0s" path="res://Audio/Music/They Fade Away.tres" id="17_ystsa"]
 [ext_resource type="Script" uid="uid://dj35x1kyxrbgs" path="res://Common/Helpers/OnSceneLoadCall.gd" id="18_qcqds"]
 
-[sub_resource type="Gradient" id="Gradient_vr7ih"]
+[sub_resource type="Gradient" id="Gradient_ystsa"]
 offsets = PackedFloat32Array(1)
 colors = PackedColorArray(0.7019608, 0.41960785, 0.21176471, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_en0ep"]
-gradient = SubResource("Gradient_vr7ih")
+gradient = SubResource("Gradient_ystsa")
 width = 640
 height = 133
 
-[sub_resource type="Gradient" id="Gradient_88jox"]
+[sub_resource type="Gradient" id="Gradient_drulo"]
 colors = PackedColorArray(0.49019608, 0.3647059, 0.32941177, 1, 0.7019608, 0.41960785, 0.21176471, 1)
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_g0o1k"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_w18i0"]
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_5u3yx"]
 width = 640
 height = 133
-noise = SubResource("FastNoiseLite_g0o1k")
-color_ramp = SubResource("Gradient_88jox")
+noise = SubResource("FastNoiseLite_w18i0")
+color_ramp = SubResource("Gradient_drulo")
 seamless = true
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_88jox"]
@@ -83,20 +83,20 @@ point_count = 3
 shader = ExtResource("6_7m8ms")
 shader_parameter/strength = 1
 
-[sub_resource type="Gradient" id="Gradient_en0ep"]
+[sub_resource type="Gradient" id="Gradient_wdjkj"]
 offsets = PackedFloat32Array(1)
 colors = PackedColorArray(0.45490196, 0.49803922, 0.61960787, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_5u3yx"]
-gradient = SubResource("Gradient_en0ep")
+gradient = SubResource("Gradient_wdjkj")
 width = 635
 height = 266
 
-[sub_resource type="Gradient" id="Gradient_5u3yx"]
+[sub_resource type="Gradient" id="Gradient_offxv"]
 offsets = PackedFloat32Array(0.5745192, 1)
 colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 0.41960785)
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_88jox"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_7m8ms"]
 noise_type = 3
 frequency = 0.0099
 offset = Vector3(0, 352.11, 0)
@@ -108,12 +108,12 @@ domain_warp_enabled = true
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vr7ih"]
 width = 1280
 height = 266
-noise = SubResource("FastNoiseLite_88jox")
-color_ramp = SubResource("Gradient_5u3yx")
+noise = SubResource("FastNoiseLite_7m8ms")
+color_ramp = SubResource("Gradient_offxv")
 seamless = true
 seamless_blend_skirt = 0.84
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_vr7ih"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_iskeq"]
 seed = 1
 frequency = 0.0096
 domain_warp_enabled = true
@@ -121,8 +121,8 @@ domain_warp_enabled = true
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_en0ep"]
 width = 1280
 height = 266
-noise = SubResource("FastNoiseLite_vr7ih")
-color_ramp = SubResource("Gradient_5u3yx")
+noise = SubResource("FastNoiseLite_iskeq")
+color_ramp = SubResource("Gradient_offxv")
 seamless = true
 seamless_blend_skirt = 0.84
 

@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://bynflucb6f5y1"]
+
+[ext_resource type="Texture2D" uid="uid://cra7se8f2piie" path="res://Environments/BusOutSprites/temporarynana.png" id="1_hgkgc"]
+[ext_resource type="Texture2D" uid="uid://5827efl7epj" path="res://Entities/Teccizlabcoat/Teccizlabcoat.png" id="2_jpvrk"]
+[ext_resource type="Texture2D" uid="uid://dc2equihckg2b" path="res://Entities/PlayerXochi/Animations/hurtFromBehind.png" id="3_k02gr"]
+[ext_resource type="Texture2D" uid="uid://rmghv121cmw7" path="res://MADDIE/TlalocBad.png" id="4_k02gr"]
+[ext_resource type="Script" uid="uid://chylvsc88ajmv" path="res://Common/Helpers/CutsceneSwitcher.gd" id="5_m6xea"]
+[ext_resource type="Resource" uid="uid://c3efbeh1jkkdo" path="res://RoomsAndLevels/Transitions/CrashBlack1.tres" id="6_44n4o"]
+
+[sub_resource type="Gradient" id="Gradient_en0ep"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0.45490196, 0.49803922, 0.61960787, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_aaq75"]
+gradient = SubResource("Gradient_en0ep")
+width = 635
+height = 266
+
+[sub_resource type="Gradient" id="Gradient_5u3yx"]
+offsets = PackedFloat32Array(0.5745192, 1)
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 0.41960785)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_88jox"]
+noise_type = 3
+frequency = 0.0099
+offset = Vector3(0, 352.11, 0)
+fractal_octaves = 2
+fractal_lacunarity = 2.35
+fractal_weighted_strength = 1.0
+domain_warp_enabled = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_jpvrk"]
+width = 1280
+height = 266
+noise = SubResource("FastNoiseLite_88jox")
+color_ramp = SubResource("Gradient_5u3yx")
+seamless = true
+seamless_blend_skirt = 0.84
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_vr7ih"]
+seed = 1
+frequency = 0.0096
+domain_warp_enabled = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_k02gr"]
+width = 1280
+height = 266
+noise = SubResource("FastNoiseLite_vr7ih")
+color_ramp = SubResource("Gradient_5u3yx")
+seamless = true
+seamless_blend_skirt = 0.84
+
+[sub_resource type="Gradient" id="Gradient_vr7ih"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0.7019608, 0.41960785, 0.21176471, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qgew0"]
+gradient = SubResource("Gradient_vr7ih")
+width = 640
+height = 133
+
+[sub_resource type="Gradient" id="Gradient_88jox"]
+colors = PackedColorArray(0.49019608, 0.3647059, 0.32941177, 1, 0.7019608, 0.41960785, 0.21176471, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_g0o1k"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_gt0cv"]
+width = 640
+height = 133
+noise = SubResource("FastNoiseLite_g0o1k")
+color_ramp = SubResource("Gradient_88jox")
+seamless = true
+
+[node name="NanaDiesCutscene" type="Node2D" unique_id=385257095]
+z_index = 10
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1752684481]
+
+[node name="Sky" type="Node2D" parent="." unique_id=1300415016]
+
+[node name="HorizonSky" type="Sprite2D" parent="Sky" unique_id=1839358509]
+position = Vector2(0, -66)
+texture = SubResource("GradientTexture2D_aaq75")
+
+[node name="Parallax2D2" type="Parallax2D" parent="Sky" unique_id=1989001567]
+scroll_offset = Vector2(0, 10)
+repeat_size = Vector2(1280, 0)
+autoscroll = Vector2(-30, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Sky/Parallax2D2" unique_id=996515716]
+position = Vector2(0, -74)
+texture = SubResource("NoiseTexture2D_jpvrk")
+
+[node name="Parallax2D3" type="Parallax2D" parent="Sky" unique_id=714815428]
+scroll_offset = Vector2(0, 10)
+repeat_size = Vector2(1280, 0)
+autoscroll = Vector2(-25, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Sky/Parallax2D3" unique_id=816673234]
+position = Vector2(0, -74)
+texture = SubResource("NoiseTexture2D_k02gr")
+
+[node name="Sprite2D" type="Sprite2D" parent="Sky" unique_id=1049063146]
+visible = false
+position = Vector2(315, -54)
+scale = Vector2(0.09, 0.082)
+texture = ExtResource("1_hgkgc")
+
+[node name="Ground" type="Node2D" parent="." unique_id=556429785]
+
+[node name="HorizonGround" type="Sprite2D" parent="Ground" unique_id=20367424]
+position = Vector2(0, 134)
+texture = SubResource("GradientTexture2D_qgew0")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground" unique_id=138904310]
+position = Vector2(0, 134)
+texture = SubResource("NoiseTexture2D_gt0cv")
+
+[node name="Node" type="Node2D" parent="." unique_id=1330689290]
+z_index = 1
+
+[node name="Teccizlabcoat" type="Sprite2D" parent="Node" unique_id=265699855]
+z_index = 1
+position = Vector2(-136, 85)
+texture = ExtResource("2_jpvrk")
+
+[node name="HurtFromBehind" type="Sprite2D" parent="Node" unique_id=1982141837]
+position = Vector2(-79, 96)
+texture = ExtResource("3_k02gr")
+
+[node name="TlalocBad" type="Sprite2D" parent="Node" unique_id=912176749]
+position = Vector2(-192, 91)
+texture = ExtResource("4_k02gr")
+
+[node name="CutscceneSceneSwitcher" type="Node" parent="." unique_id=896326600]
+script = ExtResource("5_m6xea")
+TargetSceneName = "CS_TeccizExpo"
+transitionData = ExtResource("6_44n4o")

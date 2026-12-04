@@ -26,9 +26,21 @@ func _ready() -> void:
 			print(i)
 			break
 
+var elapsed = 0.0 
 func _process(delta: float) -> void:
+	elapsed += delta
 	if(UnlimitedRulebook.player):
-		boss_core.global_position = boss_core.global_position.move_toward(UnlimitedRulebook.player.global_position+Vector2(0,-50),(triped_legs.GetPercentOfLegsAttached()*legboost)*speed*delta)
+		
+		var path = triped_legs.PathFindingLayer.getAStarPath(triped_legs.PathFindingLayer.FreeFlight_ASTAR,boss_core.global_position,UnlimitedRulebook.player.global_position+(Vector2(0,-50)*sin(elapsed)))
+		var Target
+		if(boss_core.global_position.distance_to(path.get(0))<32):
+			if(path.size()>1):
+				Target = path.get(1)
+			else:
+				Target = path.get(0)
+		else:
+			Target = path.get(0)
+		boss_core.global_position = boss_core.global_position.move_toward(Target,(triped_legs.GetPercentOfLegsAttached()*legboost)*speed*delta)
 	#move_and_slide()
 
 var KnockedbackAmount = 200

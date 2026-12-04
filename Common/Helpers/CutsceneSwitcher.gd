@@ -4,12 +4,12 @@ extends Node
 @export var DoorIdentifier : String 
 @export var transitionData : TransitionData
 @export var DoSetPositionAtNewScene : bool = false
-
+@export var waittime : float = 5
 func _ready() -> void:
 	if(transitionData):
 		transitionData = transitionData.duplicate()
 		transitionData.DoSetPosition = DoSetPositionAtNewScene
-	await get_tree().create_timer(5).timeout
+	await get_tree().create_timer(waittime).timeout
 	Switch()
 
 func Switch():

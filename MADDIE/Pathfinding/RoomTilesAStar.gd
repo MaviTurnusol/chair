@@ -4,11 +4,12 @@ class_name RoomTilesAStar
 
 var Grounded_ASTAR : AStar2D = AStar2D.new()
 var Flight_ASTAR : AStar2D = AStar2D.new()
-
+var FreeFlight_ASTAR : AStar2D = AStar2D.new()
 func _ready() -> void:
 	CreateGroundedASTAR()
-	#CreateFlightASTAR()
-	ViusaliseAstar(Grounded_ASTAR)
+	CreateFlightASTAR()
+	CreateFreeFlightASTAR()
+	#ViusaliseAstar(FreeFlight_ASTAR)
 	pass
 
 func CreateGroundedASTAR():
@@ -57,6 +58,35 @@ func CreateFlightASTAR():
 					var neighbouridx = getAStarCellId(neighbourcell)
 					if(Flight_ASTAR.has_point(neighbouridx)):
 						Flight_ASTAR.connect_points(idx,neighbouridx, false)
+
+func CreateFreeFlightASTAR():
+	var size = get_used_rect().size
+	FreeFlight_ASTAR.reserve_space(size.x*size.y)
+	
+	for i in size.x:
+		for j in size.y:
+			var idx = getAStarCellId(Vector2(i,j))
+			FreeFlight_ASTAR.add_point(idx, to_global(map_to_local((Vector2(i,j)))))
+	
+	var wallcells = get_used_cells()
+	for X in size.x:
+		for Y in size.y:
+			if(!Vector2i(X,Y) in wallcells):
+				var idx = getAStarCellId(Vector2i(X,Y))
+				var all8sur = get_surrounding_cells(Vector2i(X,Y))
+				if(!Vector2i(X,Y)+Vector2i(-1,-1) in wallcells):
+					all8sur.append(Vector2i(X,Y) + Vector2i(-1,-1))
+				if(!Vector2i(X,Y)+Vector2i(-1,1) in wallcells):
+					all8sur.append(Vector2i(X,Y) + Vector2i(-1,1))
+				if(!Vector2i(X,Y)+Vector2i(1,-1) in wallcells):
+					all8sur.append(Vector2i(X,Y) + Vector2i(1,-1))
+				if(!Vector2i(X,Y)+Vector2i(1,1) in wallcells):
+					all8sur.append(Vector2i(X,Y) + Vector2i(1,1))
+				for neighbourcell in all8sur:
+					var neighbouridx = getAStarCellId(neighbourcell)
+					if(FreeFlight_ASTAR.has_point(neighbouridx)):
+						FreeFlight_ASTAR.connect_points(idx,neighbouridx, false)
+	
 
 func getAStarCellId(vCell:Vector2i)->int:
 	return int(vCell.y+vCell.x*self.get_used_rect().size.y)
