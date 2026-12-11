@@ -5,5 +5,6 @@
 [resource]
 script = ExtResource("1_gq38o")
 Name = "Xochi_Bedroom"
+RoomCenter = Vector2(575, 165)
 SceneFilePath = "res://RoomsAndLevels/LevelScenes/Test_XochiHouseBedroom.tscn"
 metadata/_custom_type_script = "uid://dtoaby0j0tekp"
