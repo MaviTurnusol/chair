@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://da5lprft6mb74" path="res://Systems/SavingLoading/SaveLoadProperties.gd" id="16_ds7fx"]
 [ext_resource type="PackedScene" uid="uid://c2y7ig1b6veyl" path="res://Entities/Spiderrr/spiderrr.tscn" id="17_0s5v4"]
 [ext_resource type="Shader" uid="uid://db7k3gjrpr280" path="res://Common/FX/Shaders/HitFlash.gdshader" id="18_riokt"]
+[ext_resource type="Script" uid="uid://cpwcab3d6jrli" path="res://Systems/AudioSystem/SoundEffectsVolumes/AudioEffectVolumeZone.gd" id="20_7lv5r"]
 [ext_resource type="Script" uid="uid://cb3xd73dt72ra" path="res://Common/Objects/Hidable.gd" id="23_13w2t"]
 [ext_resource type="Script" uid="uid://cqfs2qx80kwvm" path="res://Common/Objects/HidePoint.gd" id="24_j01cv"]
 
@@ -24,7 +25,7 @@
 script = ExtResource("7_48g3a")
 metadata/_custom_type_script = "uid://b4o6b7xr5ybel"
 
-[sub_resource type="Resource" id="Resource_riokt"]
+[sub_resource type="Resource" id="Resource_7lv5r"]
 script = ExtResource("15_6jcm6")
 ItemName = "example"
 ground_tex = ExtResource("14_l0am4")
@@ -79,10 +80,16 @@ _data = {
 }
 point_count = 3
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_7lv5r"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tumsd"]
 resource_local_to_scene = true
 shader = ExtResource("18_riokt")
 shader_parameter/FlashAmount = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mtoxu"]
+size = Vector2(128, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2dass"]
+size = Vector2(412, 128)
 
 [node name="ears_lab" type="Node2D" unique_id=622899540]
 
@@ -113,7 +120,7 @@ DoSetPositionAtNewScene = true
 
 [node name="MeleeWeaponItem" parent="Objects" unique_id=1324268814 instance=ExtResource("12_o3417")]
 position = Vector2(243, 237)
-WhatItemAmI = SubResource("Resource_riokt")
+WhatItemAmI = SubResource("Resource_7lv5r")
 
 [node name="SaveLoad" type="Node" parent="Objects/MeleeWeaponItem" unique_id=1114133361 node_paths=PackedStringArray("ObjToSave")]
 script = ExtResource("16_ds7fx")
@@ -245,27 +252,42 @@ PathFindingSet = NodePath("../../RoomTiles")
 position = Vector2(742, 187)
 
 [node name="Leg4" parent="Enemies/Spiderr/TripedLegs" parent_id_path=PackedInt32Array(815336775, 1211255569) index="3" unique_id=1069015410]
-material = SubResource("ShaderMaterial_7lv5r")
+material = SubResource("ShaderMaterial_tumsd")
 
 [node name="Leg5" parent="Enemies/Spiderr/TripedLegs" parent_id_path=PackedInt32Array(815336775, 1211255569) index="4" unique_id=1627044629]
-material = SubResource("ShaderMaterial_7lv5r")
+material = SubResource("ShaderMaterial_tumsd")
 
 [node name="Leg6" parent="Enemies/Spiderr/TripedLegs" parent_id_path=PackedInt32Array(815336775, 1211255569) index="5" unique_id=5374643]
-material = SubResource("ShaderMaterial_7lv5r")
+material = SubResource("ShaderMaterial_tumsd")
 
 [node name="Leg7" parent="Enemies/Spiderr/TripedLegs" parent_id_path=PackedInt32Array(815336775, 1211255569) index="6" unique_id=742100919]
-material = SubResource("ShaderMaterial_7lv5r")
+material = SubResource("ShaderMaterial_tumsd")
 
 [node name="Leg8" parent="Enemies/Spiderr/TripedLegs" parent_id_path=PackedInt32Array(815336775, 1211255569) index="7" unique_id=1551957337]
-material = SubResource("ShaderMaterial_7lv5r")
+material = SubResource("ShaderMaterial_tumsd")
 
 [node name="BendyLeg" parent="Enemies/Spiderr" index="2" unique_id=718315932]
-material = SubResource("ShaderMaterial_7lv5r")
+material = SubResource("ShaderMaterial_tumsd")
 
 [node name="BendyLeg2" parent="Enemies/Spiderr" index="3" unique_id=1900994487]
-material = SubResource("ShaderMaterial_7lv5r")
+material = SubResource("ShaderMaterial_tumsd")
 
 [node name="BendyLeg3" parent="Enemies/Spiderr" index="4" unique_id=1990702251]
-material = SubResource("ShaderMaterial_7lv5r")
+material = SubResource("ShaderMaterial_tumsd")
+
+[node name="SFX_FX_ZONE" type="Node2D" parent="." unique_id=1209618015]
+position = Vector2(401, 242)
+script = ExtResource("20_7lv5r")
+MinimumExtent = 128.0
+MaximumExtent = 256.0
+
+[node name="SFXZoneArea" type="Area2D" parent="SFX_FX_ZONE" unique_id=1751813866]
+
+[node name="MaxExtents" type="CollisionShape2D" parent="SFX_FX_ZONE/SFXZoneArea" unique_id=1484039219]
+shape = SubResource("RectangleShape2D_mtoxu")
+
+[node name="MinExtents" type="CollisionShape2D" parent="SFX_FX_ZONE/SFXZoneArea" unique_id=1945574804]
+shape = SubResource("RectangleShape2D_2dass")
+debug_color = Color(0.42572346, 0.58927476, 0.36908868, 0.41960785)
 
 [editable path="Enemies/Spiderr"]
