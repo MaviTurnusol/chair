@@ -59,6 +59,7 @@
 [ext_resource type="Texture2D" uid="uid://bn4btssyys82q" path="res://Environments/TestSprites/bigRedArrow.png" id="45_do4aa"]
 [ext_resource type="Script" uid="uid://csmdjwkm6wjr6" path="res://Entities/PlayerXochi/ItemInfo.gd" id="50_0ov8f"]
 [ext_resource type="Script" uid="uid://b48vxeeac8evm" path="res://Common/CameraCursor/TrackMouse.gd" id="53_yqumt"]
+[ext_resource type="FontFile" uid="uid://diyoot1ev4778" path="res://Fonts/Mayan.ttf" id="56_dgtyq"]
 [ext_resource type="Script" uid="uid://b1yost3pdgtal" path="res://Systems/Inventory/Scripts/HandheldItemSlot.gd" id="57_apkq6"]
 [ext_resource type="Script" uid="uid://dgnv0o7of087s" path="res://Common/FX/hitflash_player.gd" id="58_haqj0"]
 [ext_resource type="PackedScene" uid="uid://bxh6qah1msvlw" path="res://Systems/Statuses/status_comp.tscn" id="62_6manm"]
@@ -1382,6 +1383,10 @@ height = 66.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gpjlu"]
 size = Vector2(42, 69)
 
+[sub_resource type="Theme" id="Theme_lrtq7"]
+default_font = ExtResource("56_dgtyq")
+RichTextLabel/fonts/normal_font = ExtResource("56_dgtyq")
+
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_apkq6"]
 
 [sub_resource type="Animation" id="Animation_0ov8f"]
@@ -1390,7 +1395,7 @@ tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/path = NodePath("../../borders/bottomRect:size")
-tracks/0/interp = 1
+tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
@@ -1402,7 +1407,7 @@ tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/path = NodePath("../../borders/bottomRect:position")
-tracks/1/interp = 1
+tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
@@ -1414,7 +1419,7 @@ tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
 tracks/2/path = NodePath("../../borders/topRect:size")
-tracks/2/interp = 1
+tracks/2/interp = 2
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
@@ -1426,7 +1431,7 @@ tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
 tracks/3/path = NodePath("../../borders/topRect:position")
-tracks/3/interp = 1
+tracks/3/interp = 2
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0),
@@ -1454,7 +1459,7 @@ tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/path = NodePath("../../borders/bottomRect:position")
-tracks/1/interp = 1
+tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.3, 0.6),
@@ -1478,7 +1483,7 @@ tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
 tracks/3/path = NodePath("../../borders/topRect:position")
-tracks/3/interp = 1
+tracks/3/interp = 2
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0, 0.3, 0.6),
@@ -1686,14 +1691,17 @@ PlayerInventoryComponent = NodePath("../PlayerInventory/PlayerInventoryComponent
 PlayerStateMachine = NodePath("../StateMachine")
 MeleeableStates = [NodePath("../StateMachine/Idle"), NodePath("../StateMachine/Walk"), NodePath("../StateMachine/Run"), NodePath("../StateMachine/Turn"), NodePath("../StateMachine/MeleeAttack")]
 RangeeableStates = [NodePath("../StateMachine/GunIdle"), NodePath("../StateMachine/GunWalk")]
-CurrentMeleeWeaponSlot = NodePath("../PlayerInventory/PlayerInventoryDisplayer/Control/Inventory/HeldItemSlot")
-CurrentRangedWeaponSlot = NodePath("../PlayerInventory/PlayerInventoryDisplayer/Control/Inventory/HeldItemSlot2")
+CurrentMeleeWeaponSlot = NodePath("../PlayerInventory/PlayerInventoryDisplayer/Control/HeldItemSlot")
+CurrentRangedWeaponSlot = NodePath("../PlayerInventory/PlayerInventoryDisplayer/Control/HeldItemSlot2")
 
 [node name="StaminaComp" type="Node" parent="." unique_id=2040095792]
 script = ExtResource("35_c6x0f")
 
-[node name="PlayerInventory" type="Node" parent="." unique_id=818656536]
+[node name="PlayerInventory" type="Node" parent="." unique_id=818656536 node_paths=PackedStringArray("Background", "HandheldSlotsToTween", "HandheldSlotTargetLine")]
 script = ExtResource("40_6pogt")
+Background = NodePath("PlayerInventoryDisplayer/Control/BGCol")
+HandheldSlotsToTween = [NodePath("PlayerInventoryDisplayer/Control/HeldItemSlot"), NodePath("PlayerInventoryDisplayer/Control/HeldItemSlot2")]
+HandheldSlotTargetLine = NodePath("PlayerInventoryDisplayer/Control/HandheldSlotMarker")
 
 [node name="PlayerInventoryDisplayer" type="CanvasLayer" parent="PlayerInventory" unique_id=51025741 node_paths=PackedStringArray("_InventoryComponent", "iteminfoshower")]
 script = ExtResource("36_qs4pp")
@@ -1708,6 +1716,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme = SubResource("Theme_lrtq7")
 
 [node name="Inventory" type="Control" parent="PlayerInventory/PlayerInventoryDisplayer/Control" unique_id=621423805]
 z_index = 1
@@ -1717,16 +1726,15 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -908.0
-offset_top = -325.0
-offset_right = -258.0
-offset_bottom = 325.0
+offset_left = -370.0
+offset_top = -507.0
+offset_right = 280.0
+offset_bottom = 143.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(325, 325)
 
 [node name="GridContainer" type="GridContainer" parent="PlayerInventory/PlayerInventoryDisplayer/Control/Inventory" unique_id=1012758651]
-modulate = Color(1, 1, 1, 0.627451)
 z_index = -1
 layout_mode = 1
 anchors_preset = 15
@@ -1745,7 +1753,22 @@ offset_bottom = 650.0
 script = ExtResource("50_0ov8f")
 invHud = NodePath("../../..")
 
-[node name="ColorRect" type="ColorRect" parent="PlayerInventory/PlayerInventoryDisplayer/Control/Inventory/ItemInfo" unique_id=536056341]
+[node name="VBoxContainer" type="VBoxContainer" parent="PlayerInventory/PlayerInventoryDisplayer/Control/Inventory/ItemInfo" unique_id=1638909049]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="NameLabel" type="RichTextLabel" parent="PlayerInventory/PlayerInventoryDisplayer/Control/Inventory/ItemInfo/VBoxContainer" unique_id=489955481]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 30
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="PlayerInventory/PlayerInventoryDisplayer/Control/Inventory/ItemInfo/VBoxContainer/NameLabel" unique_id=1255774625]
+z_index = -1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1754,29 +1777,34 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.51007515, 0.51007515, 0.51007515, 1)
 
-[node name="NameLabel" type="RichTextLabel" parent="PlayerInventory/PlayerInventoryDisplayer/Control/Inventory/ItemInfo" unique_id=489955481]
-layout_mode = 0
-offset_right = 250.0
-offset_bottom = 100.0
+[node name="DescriptionLabel" type="RichTextLabel" parent="PlayerInventory/PlayerInventoryDisplayer/Control/Inventory/ItemInfo/VBoxContainer" unique_id=246008745]
+layout_mode = 2
 theme_override_font_sizes/normal_font_size = 30
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
 
-[node name="DescriptionLabel" type="RichTextLabel" parent="PlayerInventory/PlayerInventoryDisplayer/Control/Inventory/ItemInfo" unique_id=246008745]
-layout_mode = 0
-offset_top = 100.0
-offset_right = 250.0
-offset_bottom = 650.0
-theme_override_font_sizes/normal_font_size = 30
+[node name="ColorRect" type="ColorRect" parent="PlayerInventory/PlayerInventoryDisplayer/Control/Inventory/ItemInfo/VBoxContainer/DescriptionLabel" unique_id=536056341]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.51007515, 0.51007515, 0.51007515, 1)
 
-[node name="HeldItemSlot" type="Control" parent="PlayerInventory/PlayerInventoryDisplayer/Control/Inventory" unique_id=1211721975 node_paths=PackedStringArray("AssocInvHud")]
+[node name="HeldItemSlot" type="Control" parent="PlayerInventory/PlayerInventoryDisplayer/Control" unique_id=1211721975 node_paths=PackedStringArray("AssocInvHud")]
 anchors_preset = 0
-offset_left = 900.0
-offset_right = 1156.0
-offset_bottom = 256.0
+offset_left = 640.0
+offset_top = 769.0
+offset_right = 896.0
+offset_bottom = 1025.0
 script = ExtResource("57_apkq6")
-AssocInvHud = NodePath("../../..")
+AssocInvHud = NodePath("../..")
 WhatCanHold = 1
 
-[node name="ColorRect" type="ColorRect" parent="PlayerInventory/PlayerInventoryDisplayer/Control/Inventory/HeldItemSlot" unique_id=298308860]
+[node name="ColorRect" type="ColorRect" parent="PlayerInventory/PlayerInventoryDisplayer/Control/HeldItemSlot" unique_id=298308860]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1786,7 +1814,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.12591085, 0.12591085, 0.12591082, 1)
 
-[node name="TextureRect" type="TextureRect" parent="PlayerInventory/PlayerInventoryDisplayer/Control/Inventory/HeldItemSlot" unique_id=1180530456]
+[node name="TextureRect" type="TextureRect" parent="PlayerInventory/PlayerInventoryDisplayer/Control/HeldItemSlot" unique_id=1180530456]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1796,17 +1824,17 @@ grow_vertical = 2
 mouse_filter = 2
 texture = SubResource("PlaceholderTexture2D_apkq6")
 
-[node name="HeldItemSlot2" type="Control" parent="PlayerInventory/PlayerInventoryDisplayer/Control/Inventory" unique_id=418509353 node_paths=PackedStringArray("AssocInvHud")]
+[node name="HeldItemSlot2" type="Control" parent="PlayerInventory/PlayerInventoryDisplayer/Control" unique_id=418509353 node_paths=PackedStringArray("AssocInvHud")]
 anchors_preset = 0
-offset_left = 900.0
-offset_top = 272.0
-offset_right = 1156.0
-offset_bottom = 528.0
+offset_left = 924.0
+offset_top = 776.0
+offset_right = 1180.0
+offset_bottom = 1032.0
 script = ExtResource("57_apkq6")
-AssocInvHud = NodePath("../../..")
+AssocInvHud = NodePath("../..")
 WhatCanHold = 2
 
-[node name="ColorRect" type="ColorRect" parent="PlayerInventory/PlayerInventoryDisplayer/Control/Inventory/HeldItemSlot2" unique_id=1538566008]
+[node name="ColorRect" type="ColorRect" parent="PlayerInventory/PlayerInventoryDisplayer/Control/HeldItemSlot2" unique_id=1538566008]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1816,7 +1844,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.12591085, 0.12591085, 0.12591082, 1)
 
-[node name="TextureRect" type="TextureRect" parent="PlayerInventory/PlayerInventoryDisplayer/Control/Inventory/HeldItemSlot2" unique_id=737047122]
+[node name="TextureRect" type="TextureRect" parent="PlayerInventory/PlayerInventoryDisplayer/Control/HeldItemSlot2" unique_id=737047122]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1825,16 +1853,30 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 texture = SubResource("PlaceholderTexture2D_apkq6")
+
+[node name="BGCol" type="ColorRect" parent="PlayerInventory/PlayerInventoryDisplayer/Control" unique_id=403738429]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.08627451, 0.08627451, 0.08627451, 0.35686275)
+
+[node name="HandheldSlotMarker" type="Marker2D" parent="PlayerInventory/PlayerInventoryDisplayer/Control" unique_id=2095122639]
+position = Vector2(901, 772)
 
 [node name="borders" type="Control" parent="PlayerInventory/PlayerInventoryDisplayer" unique_id=1743030423]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 52.0
-offset_top = 215.0
-offset_right = -1218.0
-offset_bottom = -215.0
+offset_left = 590.0
+offset_top = 33.0
+offset_right = -680.0
+offset_bottom = -397.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -1852,6 +1894,7 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(0, 8)
 mouse_filter = 2
+color = Color(0.51955754, 0.51955754, 0.51955754, 1)
 
 [node name="topRect" type="ColorRect" parent="PlayerInventory/PlayerInventoryDisplayer/borders" unique_id=108630761]
 layout_mode = 1
@@ -1866,6 +1909,7 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(0, 8)
 mouse_filter = 2
+color = Color(0.51955754, 0.51955754, 0.51955754, 1)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="PlayerInventory/PlayerInventoryDisplayer" unique_id=1503608825]
 root_node = NodePath("../Control/Inventory")
@@ -1907,5 +1951,7 @@ TargetNodes = [NodePath("../Marker2D/anima")]
 
 [node name="StatusComp" parent="." unique_id=356776163 node_paths=PackedStringArray("father") instance=ExtResource("62_6manm")]
 father = NodePath("..")
+
+[node name="PlayerSkills" type="Node" parent="." unique_id=1570267875]
 
 [editable path="IKArmPlayer"]

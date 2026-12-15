@@ -2,8 +2,8 @@ extends Control
 class_name ItemInfoShower
 
 @export var invHud : InventoryHud
-@onready var name_label: RichTextLabel = $NameLabel
-@onready var description_label: RichTextLabel = $DescriptionLabel
+@onready var name_label: RichTextLabel = $VBoxContainer/NameLabel
+@onready var description_label: RichTextLabel = $VBoxContainer/DescriptionLabel
 
 func _ready() -> void:
 	invHud.newitemhovered.connect(ShowItem)
@@ -21,6 +21,4 @@ func ProcText(desc_text : String,whatItem : InventoryItem=null):
 	if(whatItem):
 		newtext = newtext.format({"BulletCount":str(whatItem.AmmoCount)})
 		newtext = newtext.format({"ItemName":str(whatItem.ItemName)})
-		#print(newtext)
-		#print("IDID")
 	return newtext

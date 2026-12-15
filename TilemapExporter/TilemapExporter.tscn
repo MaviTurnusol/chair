@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://ep6ylm21owbt" path="res://Environments/TilemapTextureSaver.gd" id="1_t8fr6"]
 
-[node name="TilemapExporter" type="Node" unique_id=22268388 node_paths=PackedStringArray("tile_map_layer")]
+[node name="TilemapExporter" type="Node" unique_id=22268388]
 script = ExtResource("1_t8fr6")
-tile_map_layer = NodePath("")
 Name = "MopAndBucket"

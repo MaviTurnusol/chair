@@ -14,6 +14,7 @@
 [ext_resource type="Resource" uid="uid://cfx1keg4majhl" path="res://Audio/Music/Nuance Fair.tres" id="10_hq4n6"]
 [ext_resource type="Script" uid="uid://dj35x1kyxrbgs" path="res://Common/Helpers/OnSceneLoadCall.gd" id="10_vxrfr"]
 [ext_resource type="Script" uid="uid://ck2swh1t3dvvm" path="res://Systems/RoomSystem/DoorScreamer.gd" id="12_hq4n6"]
+[ext_resource type="Texture2D" uid="uid://bvbe30duk14nh" path="res://Environments/TestSprites/light.png" id="15_nm7vo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6refc"]
 size = Vector2(1240.5, 98.08472)
@@ -32,6 +33,15 @@ shader_parameter/softness = 0.750000035625
 shader_parameter/intensity = 3.0
 shader_parameter/contrast = 1.20000003325
 shader_parameter/vignette_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Gradient" id="Gradient_nm7vo"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ovevo"]
+gradient = SubResource("Gradient_nm7vo")
+width = 498
+height = 280
+fill_from = Vector2(0.7438725, 0.04577206)
+fill_to = Vector2(0.57859474, 0)
 
 [node name="XochiHouse_BedRoom" type="Node2D" unique_id=775964121]
 
@@ -152,5 +162,21 @@ FunctionName = "OnLoad"
 position = Vector2(261, 256)
 script = ExtResource("12_hq4n6")
 DoorIdentifier = "Start"
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=615619734]
+color = Color(0.1749846, 0.17498463, 0.1749846, 1)
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1596896158]
+position = Vector2(548, 142)
+texture = ExtResource("15_nm7vo")
+texture_scale = 3.0
+
+[node name="PointLight2D2" type="PointLight2D" parent="." unique_id=646884414]
+texture_filter = 2
+position = Vector2(288, 227.00002)
+rotation = 5.2359877
+energy = 0.8
+texture = SubResource("GradientTexture2D_ovevo")
+texture_scale = 1.5
 
 [editable path="RealDoor2"]
