@@ -1,7 +1,6 @@
 ~ start
 set UnlimitedRulebook.the_woke_left = "Flower Guyy"
 
-do Voiceover.Say("SAM")
 Flower Guyy: hiii im the mc
 do Voiceover.Say("SAM1")
 Flower Guyy: i wanna suffer

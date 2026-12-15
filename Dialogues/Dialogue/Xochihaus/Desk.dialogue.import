@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://dagfrcxcu3gjg"
+path="res://.godot/imported/Desk.dialogue-34fd074adfa25dff3b0fce83a37dd7f9.tres"
+
+[deps]
+
+source_file="res://Dialogues/Dialogue/Xochihaus/Desk.dialogue"
+dest_files=["res://.godot/imported/Desk.dialogue-34fd074adfa25dff3b0fce83a37dd7f9.tres"]
+
+[params]
+
+defaults=true

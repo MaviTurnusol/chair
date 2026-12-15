@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bi541uejugr8r"]
 
-[ext_resource type="Script" uid="uid://cg7mkg8f2oosk" path="res://RoomsAndLevels/LevelScenes/test_xochi_house_bedroom.gd" id="1_4m2ad"]
+[ext_resource type="Script" path="res://RoomsAndLevels/LevelScenes/test_xochi_house_bedroom.gd" id="1_4m2ad"]
 [ext_resource type="Texture2D" uid="uid://cxv2btsn3s11b" path="res://Environments/Street/BGTest.png" id="1_nm7vo"]
 [ext_resource type="Texture2D" uid="uid://brjjnf7jehiaq" path="res://Environments/LabSprites/koridor5w1.png" id="1_yc8od"]
 [ext_resource type="Texture2D" uid="uid://ceuvqnhcwpdle" path="res://Environments/LabSprites/koridor5w1_n.png" id="2_4ts47"]
@@ -20,6 +20,9 @@
 [ext_resource type="Script" uid="uid://dj35x1kyxrbgs" path="res://Common/Helpers/OnSceneLoadCall.gd" id="10_vxrfr"]
 [ext_resource type="Texture2D" uid="uid://dllrtiwaf13wo" path="res://MADDIE/XochiHouse/BedroomFG_WIP2.png" id="11_a7p7y"]
 [ext_resource type="Script" uid="uid://ck2swh1t3dvvm" path="res://Systems/RoomSystem/DoorScreamer.gd" id="12_hq4n6"]
+[ext_resource type="PackedScene" uid="uid://bdiv1dfw0nrg0" path="res://Common/Objects/Actionable.tscn" id="21_y184k"]
+[ext_resource type="Resource" uid="uid://dagfrcxcu3gjg" path="res://Dialogues/Dialogue/Xochihaus/Desk.dialogue" id="22_y184k"]
+[ext_resource type="Texture2D" uid="uid://d2wi5tl1myxoo" path="res://Dialogues/Characters/hatsunemiku.png" id="23_gkjxy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6refc"]
 size = Vector2(2187.25, 98.08472)
@@ -38,6 +41,9 @@ shader_parameter/softness = 0.750000035625
 shader_parameter/intensity = 3.0
 shader_parameter/contrast = 1.20000003325
 shader_parameter/vignette_color = Color(0, 0, 0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vtbkv"]
+size = Vector2(1308.5815, 1102.5062)
 
 [node name="XochiHouse_BedRoom" type="Node2D" unique_id=775964121]
 script = ExtResource("1_4m2ad")
@@ -189,5 +195,28 @@ script = ExtResource("12_hq4n6")
 DoorIdentifier = "Start"
 
 [node name="camTarget" type="Node2D" parent="." unique_id=2037357018]
+
+[node name="Dialoguable" parent="." unique_id=559728107 instance=ExtResource("21_y184k")]
+position = Vector2(104.999985, 280)
+scale = Vector2(0.09705162, 0.097051635)
+Prompt_Text = "Desk"
+dialogue_resource = ExtResource("22_y184k")
+talking_point = Vector2(50, 0)
+is_talking_point_local = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dialoguable" unique_id=1584839255]
+position = Vector2(0.00035095215, 41.214966)
+scale = Vector2(1, 0.9999998)
+shape = SubResource("RectangleShape2D_vtbkv")
+
+[node name="Hatsunemiku" type="Sprite2D" parent="Dialoguable" unique_id=1449400026]
+visible = false
+modulate = Color(0.6, 0.6, 0.6, 1)
+position = Vector2(207.79346, 25.717041)
+scale = Vector2(1, 0.99999994)
+texture = ExtResource("23_gkjxy")
+
+[node name="Marker2D" type="Marker2D" parent="Dialoguable" unique_id=687404174]
+position = Vector2(185.46844, 350.32898)
 
 [editable path="RealDoor2"]

@@ -5,6 +5,7 @@ extends Area2D
 @export var dialogue_resource: DialogueResource
 @export var dialogue_start: String = "start"
 @export var talking_point: Vector2
+@export var is_talking_point_local : bool = false
 
 func action() -> void:
 	#DialogueManager.show_dialogue_balloon(dialogue_resource, dialogue_start)

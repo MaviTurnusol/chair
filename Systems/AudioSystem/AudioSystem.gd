@@ -88,6 +88,18 @@ func _ready() -> void:
 	DeckBVolume = -48
 	CurrentDeck = Deck.DeckA
 
+func DialogueTaperAudio(DecimalPercentage : float):
+	var musicmasteridx = AudioServer.get_bus_index("MusicMaster")
+	var VolumeReduceEffect : AudioEffectAmplify = AudioEffectAmplify.new()
+	VolumeReduceEffect.volume_linear = AudioServer.get_bus_volume_linear(musicmasteridx) * DecimalPercentage
+	AudioServer.add_bus_effect(musicmasteridx,VolumeReduceEffect)
+
+func DialogueUntaperAudio():
+	var musicmasteridx = AudioServer.get_bus_index("MusicMaster")
+	AudioServer.remove_bus_effect(musicmasteridx,-1)
+
+
+
 var AudioEffectsOnChannelTracker 
 
 class TrackedAudioEffect:
@@ -97,8 +109,7 @@ class TrackedAudioEffect:
 func AddTrackedAudioEffect(BusIndex:int,FXRef : AudioEffect):
 	var NewTrackedAudioEffect : TrackedAudioEffect = TrackedAudioEffect.new()
 	NewTrackedAudioEffect.EffectIndexInBus = AudioServer.get_bus_effect_count(BusIndex)
-	
-	
+#NOT DONE
 
 func RemoveTrackedAudioEffect(whichTrackedFX:TrackedAudioEffect):
 	var alleffectsinbus : Array[AudioEffect]

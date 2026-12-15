@@ -1,0 +1,15 @@
+~ start
+do AudioSystem.DialogueTaperAudio(0.25)
+set UnlimitedRulebook.the_woke_left = "ComputerPortrait"
+Computer: 
+do Voiceover.Say("ComputerTurnOn1")
+set UnlimitedRulebook.the_woke_left = "ComputerPortraitOn"
+Computer: bzzzzzzzzzzzzzzzzzzz...
+Computer: Mark Zuckerberg
+Computer: ...
+Computer: sad bzzzzzzzzzzzz
+do Voiceover.Say("ComputerError1")
+set UnlimitedRulebook.the_woke_left = "ComputerPortraitBlueScreen"
+Computer: No you're not
+do AudioSystem.DialogueUntaperAudio()
+=> END

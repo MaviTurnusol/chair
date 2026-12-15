@@ -21,7 +21,7 @@ func LoadSaveFile(savefilepath : String):
 	LoadedSaveFile = ResourceLoader.load(savefilepath)
 
 func CreateSaveFile(savefilepath : String):
-	print("YABBA")
+	#print("YABBA")
 	LoadedSaveFile = SaveFile.new()
 	LoadedSaveFile.SaveFilePath = savefilepath
 	ResourceSaver.save(LoadedSaveFile,LoadedSaveFile.SaveFilePath)

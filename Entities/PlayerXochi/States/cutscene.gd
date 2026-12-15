@@ -4,6 +4,10 @@ var actionable
 
 func Process(_delta):
 	var talking_point = actionable.talking_point
+	if(actionable.get("is_talking_point_local")):
+		if(actionable.is_talking_point_local):
+			talking_point = actionable.global_position + actionable.talking_point
+	
 	var dir = -sign(stateOwner.global_position.x - talking_point.x)
 	if !abs(stateOwner.global_position.x - talking_point.x) < 5:
 		stateOwner.get_node("Marker2D").scale.x = dir
