@@ -88,8 +88,22 @@ func _ready() -> void:
 	DeckBVolume = -48
 	CurrentDeck = Deck.DeckA
 
+var AudioEffectsOnChannelTracker 
 
+class TrackedAudioEffect:
+	var BusIndex : int
+	var EffectIndexInBus
+	var EffectRef : AudioEffect
+func AddTrackedAudioEffect(BusIndex:int,FXRef : AudioEffect):
+	var NewTrackedAudioEffect : TrackedAudioEffect = TrackedAudioEffect.new()
+	NewTrackedAudioEffect.EffectIndexInBus = AudioServer.get_bus_effect_count(BusIndex)
+	
+	
 
+func RemoveTrackedAudioEffect(whichTrackedFX:TrackedAudioEffect):
+	var alleffectsinbus : Array[AudioEffect]
+	for i in range(0,AudioServer.get_bus_effect_count(whichTrackedFX.BusIndex)):
+		AudioServer.get_bus_effect(whichTrackedFX.BusIndex,i)
 
 
 

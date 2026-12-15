@@ -33,8 +33,10 @@ func _exit_tree() -> void:
 func _process(delta: float) -> void:
 	if(playerinzone):
 		UpdateValue()
-		print(VALUE)
-	pass
+		
+		#print(VALUE)
+	else:
+		pass
 
 func UpdateValue():
 	if(!playerinzone):
@@ -51,7 +53,7 @@ func UpdateValue():
 	else:
 		var ABS = abs((MinExtentCollisionShape.global_position.distance_to(pPos)))-abs(radiusmin)
 		VALUE = 1- (ABS/(radiusmax))
-		#VALUE = 1-MinExtentCollisionShape.global_position.distance_to(pPos)/(MaximumExtent-MinimumExtent).length()
+		#VALUE = 1	-MinExtentCollisionShape.global_position.distance_to(pPos)/(MaximumExtent-MinimumExtent).length()
 
 func UpdateShapes():
 	MinExtentCollisionShape.shape.size = Vector2.ONE* MinimumExtent

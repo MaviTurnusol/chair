@@ -4,9 +4,14 @@ extends Node
 @onready var anim_player := $PlayerInventoryDisplayer/AnimationPlayer
 var ToggleTween : Tween
 
+signal ShowInventorySignal
+signal HideInventorySignal
+
 func ShowInventory():
 	if(ToggleTween):
 		ToggleTween.kill()
+	
+	ShowInventorySignal.emit()
 	
 	if(TimeTween):
 		TimeTween.kill()
@@ -32,6 +37,8 @@ var TimeTween : Tween
 func HideInventory():
 	if(ToggleTween):
 		ToggleTween.kill()
+	
+	HideInventorySignal.emit()
 	
 	if(TimeTween):
 		TimeTween.kill()
@@ -62,7 +69,60 @@ func ToggleInventory():
 
 func _ready() -> void:
 	IsActive = player_inventory_displayer.visible
+	baseBGCol = Background.modulate
+	ShowInventorySignal.connect(FadeBGIn)
+	HideInventorySignal.connect(FadeBGOut)
+	
+	ShowInventorySignal.connect(TweenHandHeldSlotsIn)
+	HideInventorySignal.connect(TweenHandHeldSlotsOut)
+	
 	HideInventory()
 
 func _exit_tree() -> void:
 	Engine.time_scale = 1
+
+func SetPositionForLocker():
+	pass
+
+@export var Background : Control
+var BGFadeTween : Tween
+var baseBGCol : Color
+func FadeBGIn():
+	if(BGFadeTween):
+		BGFadeTween.kill()
+	BGFadeTween = get_tree().create_tween()
+	BGFadeTween.tween_property(Background,"modulate",baseBGCol,0.5)
+
+func FadeBGOut():
+	if(BGFadeTween):
+		BGFadeTween.kill()
+	BGFadeTween = get_tree().create_tween()
+	BGFadeTween.tween_property(Background,"modulate",Color.TRANSPARENT,0.3)
+
+@export var HandheldSlotsToTween : Array[HandHeldItemSlot]
+@export var HandheldSlotTargetLine : Marker2D
+var HandHeldSlotTween : Tween
+func TweenHandHeldSlotsIn():
+	if(HandHeldSlotTween):
+		HandHeldSlotTween.kill()
+	HandHeldSlotTween = get_tree().create_tween()
+	HandHeldSlotTween.set_parallel()
+	HandHeldSlotTween.set_ease(Tween.EASE_OUT)
+	HandHeldSlotTween.set_trans(Tween.TRANS_SPRING)
+	var duradd : float = 0.5
+	for i in HandheldSlotsToTween:
+		#duradd += randf_range(-0.15,0.15)
+		HandHeldSlotTween.tween_property(i,"position:y",HandheldSlotTargetLine.position.y,duradd)
+
+const HandheldSlotOffscreenOffset = 312
+func TweenHandHeldSlotsOut():
+	if(HandHeldSlotTween):
+		HandHeldSlotTween.kill()
+	HandHeldSlotTween = get_tree().create_tween()
+	HandHeldSlotTween.set_parallel()
+	HandHeldSlotTween.set_ease(Tween.EASE_IN)
+	HandHeldSlotTween.set_trans(Tween.TRANS_SINE)
+	var duradd : float = 0.15 
+	for i in HandheldSlotsToTween:
+		#duradd +=  randf_range(-0.1,0.15)
+		HandHeldSlotTween.tween_property(i,"position:y",HandheldSlotTargetLine.position.y+HandheldSlotOffscreenOffset,duradd)
