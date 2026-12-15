@@ -96,7 +96,7 @@ func DialogueTaperAudio(DecimalPercentage : float):
 
 func DialogueUntaperAudio():
 	var musicmasteridx = AudioServer.get_bus_index("MusicMaster")
-	AudioServer.remove_bus_effect(musicmasteridx,-1)
+	AudioServer.remove_bus_effect(musicmasteridx,AudioServer.get_bus_effect_count(musicmasteridx)-1)
 
 
 

@@ -23,6 +23,10 @@
 [ext_resource type="PackedScene" uid="uid://bdiv1dfw0nrg0" path="res://Common/Objects/Actionable.tscn" id="21_y184k"]
 [ext_resource type="Resource" uid="uid://dagfrcxcu3gjg" path="res://Dialogues/Dialogue/Xochihaus/Desk.dialogue" id="22_y184k"]
 [ext_resource type="Texture2D" uid="uid://d2wi5tl1myxoo" path="res://Dialogues/Characters/hatsunemiku.png" id="23_gkjxy"]
+[ext_resource type="Texture2D" uid="uid://dujuhunqn0gjo" path="res://MADDIE/XochiHouse/WizardGuyyy.png" id="24_gkjxy"]
+[ext_resource type="Resource" uid="uid://bllxjnbvryah6" path="res://Items/Mavilous.tres" id="25_2vms5"]
+[ext_resource type="Texture2D" uid="uid://dxucogj22drw6" path="res://MADDIE/XochiHouse/WizardGuyyy2.png" id="25_vtbkv"]
+[ext_resource type="PackedScene" uid="uid://52s8lsucji0v" path="res://Systems/Inventory/Scenes/PickupableItem.tscn" id="26_vtbkv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6refc"]
 size = Vector2(2187.25, 98.08472)
@@ -44,6 +48,92 @@ shader_parameter/vignette_color = Color(0, 0, 0, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vtbkv"]
 size = Vector2(1308.5815, 1102.5062)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2vms5"]
+atlas = ExtResource("24_gkjxy")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tua5x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2vms5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_vtbkv")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_gkjxy"]
+resource_name = "Hover"
+length = 3.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-4.999939, -3.0517578e-05), Vector2(-4.999939, -20.000015), Vector2(-14.999939, 16.99997)]
+}
+
+[sub_resource type="Animation" id="Animation_vtbkv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(893, 252.99998)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_2vms5"]
+resource_name = "Wobble"
+length = 1.7
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 4
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.563028),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.2617994, 0.2617994]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2vms5"]
+_data = {
+&"Hover": SubResource("Animation_gkjxy"),
+&"RESET": SubResource("Animation_vtbkv"),
+&"Wobble": SubResource("Animation_2vms5")
+}
 
 [node name="XochiHouse_BedRoom" type="Node2D" unique_id=775964121]
 script = ExtResource("1_4m2ad")
@@ -218,5 +308,28 @@ texture = ExtResource("23_gkjxy")
 
 [node name="Marker2D" type="Marker2D" parent="Dialoguable" unique_id=687404174]
 position = Vector2(185.46844, 350.32898)
+
+[node name="PickupableItem" parent="." unique_id=1324268814 instance=ExtResource("26_vtbkv")]
+z_index = 1
+position = Vector2(919, 256)
+WhatItemAmI = ExtResource("25_2vms5")
+
+[node name="Sprite2D2" type="AnimatedSprite2D" parent="PickupableItem" unique_id=350976978]
+z_index = -1
+position = Vector2(893, 252.99998)
+scale = Vector2(0.1, 0.1)
+sprite_frames = SubResource("SpriteFrames_tua5x")
+autoplay = "default"
+frame_progress = 0.94714826
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PickupableItem/Sprite2D2" unique_id=996041558]
+root_node = NodePath("../../Sprite2D2")
+libraries/ = SubResource("AnimationLibrary_2vms5")
+autoplay = &"Hover"
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="PickupableItem/Sprite2D2" unique_id=976721039]
+root_node = NodePath("../../Sprite2D2")
+libraries/ = SubResource("AnimationLibrary_2vms5")
+autoplay = &"Hover"
 
 [editable path="RealDoor2"]

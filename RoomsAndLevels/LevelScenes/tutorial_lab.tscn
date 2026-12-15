@@ -8,6 +8,9 @@
 [ext_resource type="Script" uid="uid://ck2swh1t3dvvm" path="res://Systems/RoomSystem/DoorScreamer.gd" id="6_jrbt2"]
 [ext_resource type="PackedScene" uid="uid://cdw5aopwktgrm" path="res://Common/Objects/RealDoor.tscn" id="7_w4k5v"]
 [ext_resource type="Resource" uid="uid://cuvp1uirbquo0" path="res://RoomsAndLevels/Transitions/TransTree.tres" id="8_s3d30"]
+[ext_resource type="Script" uid="uid://bclscgrvglgbv" path="res://Systems/AudioSystem/MusicPlayOnSceneLoad.gd" id="9_xq6fk"]
+[ext_resource type="Resource" uid="uid://cv22nwmg42ri5" path="res://Audio/Music/Overtime.tres" id="10_638vb"]
+[ext_resource type="Script" uid="uid://dj35x1kyxrbgs" path="res://Common/Helpers/OnSceneLoadCall.gd" id="11_hlyin"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jrbt2"]
 shader = ExtResource("2_cau51")
@@ -108,3 +111,13 @@ position = Vector2(344, 340)
 TargetSceneName = "Lab"
 transitionData = ExtResource("8_s3d30")
 DoSetPositionAtNewScene = true
+
+[node name="MusicPlayOnSceneLoad" type="Node" parent="." unique_id=1793323480]
+script = ExtResource("9_xq6fk")
+Track = ExtResource("10_638vb")
+FadeTime = 1.0
+
+[node name="SceneLoadCall" type="Node" parent="MusicPlayOnSceneLoad" unique_id=1819689157 node_paths=PackedStringArray("ObjectToCall")]
+script = ExtResource("11_hlyin")
+ObjectToCall = NodePath("..")
+FunctionName = "OnLoad"

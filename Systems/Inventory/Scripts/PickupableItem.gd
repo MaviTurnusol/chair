@@ -6,6 +6,7 @@ extends Node2D
 
 @export var WhatItemAmI : InventoryItem
 @onready var sprite : Sprite2D = $Sprite2D
+
 var pickedup : bool = false
 func _ready() -> void:
 	if(pickedup):

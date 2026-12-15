@@ -2,16 +2,6 @@ extends Node
 
 var VoiceoverEnabled : bool = true
 
-## we should make a spreadsheet for this stuffsf
-##because preloading stuff is probably bad
-const SAM = preload("uid://ihffm2352pmj")
-const SAM1 = preload("uid://4cco2b5mg1tt")
-const SAM2 = preload("uid://cfrpaw5clp0wn")
-const SAM3 = preload("uid://d4evalcbrkxq6")
-const SAM4 = preload("uid://dndt37xyko7mc")
-const SAM5 = preload("uid://cbgclgvoup5bb")
-const SAM6 = preload("uid://bhhao35mw386w")
-
 #Easy name, path
 var AudioDict : Dictionary[String,String]
 
@@ -26,14 +16,15 @@ func GetAllAudioFiles(path:String):
 		if(subdir.ends_with("/")):
 			GetAllAudioFiles(subdir)
 		
-		
 		for file in DirAccess.get_files_at(path+subdir):
+			#print(path+subdir+file)
 			if(file.ends_with(".import")):
-				continue
-			var lod = ResourceLoader.load(path+subdir+file)
-			if(lod is AudioStream):
-				res_loads.append(path+subdir+file)
-				print("Yes")
+				file = file.replace(".import",'')
+				
+				var lod = ResourceLoader.load(path+subdir+file)
+				if(lod is AudioStream):
+					res_loads.append(path+subdir+file)
+
 	if(res_loads):
 		AddToAudioDict(res_loads)
 

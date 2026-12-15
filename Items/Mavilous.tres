@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="InventoryItem" format=3 uid="uid://bllxjnbvryah6"]
+
+[ext_resource type="Texture2D" uid="uid://dujuhunqn0gjo" path="res://MADDIE/XochiHouse/WizardGuyyy.png" id="1_mbnpy"]
+[ext_resource type="Script" uid="uid://oa7fh5t141yt" path="res://Systems/Inventory/Scripts/InventoryItem.gd" id="1_wd2gs"]
+
+[resource]
+script = ExtResource("1_wd2gs")
+ItemName = "Wizard Guyyy"
+ItemDescription = "the only wizard guyyy ever"
+inventory_tex = ExtResource("1_mbnpy")
+inv_scalemulti = 0.25
+ShapePoints = Array[Vector2i]([Vector2i(0, 0), Vector2i(0, 1)])
+metadata/_custom_type_script = "uid://oa7fh5t141yt"
