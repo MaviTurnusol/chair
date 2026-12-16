@@ -46,6 +46,7 @@ enum ItemAttribute{
 	Ammo,
 	Quest,
 	Tool,
+	Accessory,
 }
 
 enum MeleeAnimation{
@@ -62,6 +63,9 @@ var MeleeAnimationDict : Dictionary[MeleeAnimation,String]={
 	MeleeAnimation.idk:"thrust1",
 	MeleeAnimation.KnifeSlash1:"knifeslash1"
 }
+
+var PlayerAccesories : Array[String]
+signal EquippedAccesoriesChanged
 
 #####Make this better sometime, these are signals for dialogue events
 signal NanaDialogueEndedBossFightStart

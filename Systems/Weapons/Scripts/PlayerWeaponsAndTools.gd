@@ -36,6 +36,14 @@ func GetAllRangedWeapons()->Array[InventoryItem]:
 			rangedweapons.append(i)
 	return rangedweapons
 
+func GetAllAccessories():
+	var invgrid : InventoryGrid = PlayerInventoryComponent.OwnInventoryGrid
+	var accessories : Array[InventoryItem]
+	for i in invgrid.ItemsInInv:
+		if(UnlimitedRulebook.ItemAttribute.Accessory in i.ItemAttributes):
+			accessories.append(i)
+	return accessories
+
 func GetAmmoItemsInInventory()->Array[InventoryItem]:
 	var invgrid : InventoryGrid = PlayerInventoryComponent.OwnInventoryGrid
 	var ammoItems : Array[InventoryItem]
@@ -74,6 +82,15 @@ func _ready() -> void:
 	UnlimitedRulebook.BulletDiscard.connect(RemoveBulletFromInventory)
 	CurrentMeleeWeaponSlot.HandItemChanged.connect(SwitchWeapon)
 	CurrentRangedWeaponSlot.HandItemChanged.connect(SwitchWeapon)
+	PlayerInventoryComponent.ItemAddedToInventory.connect(UpdateRulebookAccessories)
+	PlayerInventoryComponent.ItemRemovedFromInventory.connect(UpdateRulebookAccessories)
+
+func UpdateRulebookAccessories():
+	UnlimitedRulebook.PlayerAccesories.clear()
+	for i in GetAllAccessories():
+		UnlimitedRulebook.PlayerAccesories.append(i.ItemName)
+	print(UnlimitedRulebook.PlayerAccesories)
+	UnlimitedRulebook.EquippedAccesoriesChanged.emit()
 
 func CheckIfCanAttack():
 	if(PlayerStateMachine.currentState in MeleeableStates):
