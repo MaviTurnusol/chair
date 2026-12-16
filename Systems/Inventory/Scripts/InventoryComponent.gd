@@ -9,6 +9,7 @@ var BodyRef : Node2D
 @export var StartItems : Array[InventoryItem]
 @export var OwnerBody : Node2D
 signal ItemAddedToInventory
+signal ItemRemovedFromInventory
 
 func _ready() -> void:
 	#if(!LoadedInv):
@@ -49,18 +50,25 @@ func AddItemToInventory(_NewItem : InventoryItem):
 	
 
 func DropItem(_WhatItem : InventoryItem):
+	if(_WhatItem.DoDropReturnToLast):
+		OwnInventoryGrid.AddItemAtPosition(_WhatItem,_WhatItem.LastPosition)
+		_WhatItem.DoDropReturnToLast = false
+		return
 	if(_WhatItem in OwnInventoryGrid.ItemsInInv):
 		OwnInventoryGrid.ItemsInInv.erase(_WhatItem)
+		
 	var NewPickupable = PickupableItemScene.instantiate()
 	NewPickupable.WhatItemAmI = _WhatItem
 	NewPickupable.global_position = OwnerBody.global_position #get_parent().global_position
 	#get_parent().add_sibling(NewPickupable)
+	ItemRemovedFromInventory.emit()
 	OwnerBody.add_sibling(NewPickupable)
 	Refresh()
 
 func RemoveItem(_WhatItem : InventoryItem):
 	if(_WhatItem in OwnInventoryGrid.ItemsInInv):
 		OwnInventoryGrid.ItemsInInv.erase(_WhatItem)
+		ItemRemovedFromInventory.emit()
 	Refresh()
 #func ReleaseItem(_where : Vector2i):
 	#HeldItem.Position = _whereAddItemToInventory()

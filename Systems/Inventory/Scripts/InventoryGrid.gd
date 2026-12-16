@@ -20,6 +20,7 @@ func UpdateInventoryDict():
 	#print("AM I DONE")
 	for item in ItemsInInv:
 		#print("done")
+		item.LastPosition = item.Position
 		for point in item.ShapePoints:
 			#if(InventoryDict[item.Position + point] == null):
 			InventoryDict[item.Position + point] = item

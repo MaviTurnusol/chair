@@ -25,6 +25,8 @@ var AmmoCount : int
 var Position : Vector2i
 var BaseShapePoints = null
 var RotationState : Rotations = Rotations.ZERO
+var DoDropReturnToLast : bool = false
+var LastPosition : Vector2
 
 enum Rotations{
 	ZERO = 0,
