@@ -76,6 +76,9 @@ func _ready() -> void:
 	ShowInventorySignal.connect(TweenHandHeldSlotsIn)
 	HideInventorySignal.connect(TweenHandHeldSlotsOut)
 	
+	ShowInventorySignal.connect(TweenXochi3DIn)
+	HideInventorySignal.connect(TweenXochi3DOut)
+	
 	HideInventory()
 
 func _exit_tree() -> void:
@@ -126,3 +129,22 @@ func TweenHandHeldSlotsOut():
 	for i in HandheldSlotsToTween:
 		#duradd +=  randf_range(-0.1,0.15)
 		HandHeldSlotTween.tween_property(i,"position:y",HandheldSlotTargetLine.position.y+HandheldSlotOffscreenOffset,duradd)
+
+@export var Xochi3DControl : Control
+var Xochi3DTween : Tween
+func TweenXochi3DIn():
+	if(Xochi3DTween):
+		Xochi3DTween.kill()
+	Xochi3DTween = get_tree().create_tween()
+	Xochi3DTween.set_ease(Tween.EASE_OUT)
+	Xochi3DTween.set_trans(Tween.TRANS_SPRING)
+	Xochi3DTween.tween_property(Xochi3DControl,"scale",Vector2(1.25,1.25),0.5)
+
+func TweenXochi3DOut():
+	if(Xochi3DTween):
+		Xochi3DTween.kill()
+	Xochi3DTween = get_tree().create_tween()
+	Xochi3DTween.set_parallel()
+	Xochi3DTween.set_ease(Tween.EASE_IN)
+	Xochi3DTween.set_trans(Tween.TRANS_SINE)
+	Xochi3DTween.tween_property(Xochi3DControl,"scale",Vector2.ZERO,0.3)

@@ -62,6 +62,7 @@
 [ext_resource type="FontFile" uid="uid://diyoot1ev4778" path="res://Fonts/Mayan.ttf" id="56_dgtyq"]
 [ext_resource type="Script" uid="uid://b1yost3pdgtal" path="res://Systems/Inventory/Scripts/HandheldItemSlot.gd" id="57_apkq6"]
 [ext_resource type="Script" uid="uid://dgnv0o7of087s" path="res://Common/FX/hitflash_player.gd" id="58_haqj0"]
+[ext_resource type="PackedScene" uid="uid://b0wh0atg4ty45" path="res://MADDIE/Xochitl/3DXochitl.tscn" id="59_lrtq7"]
 [ext_resource type="PackedScene" uid="uid://bxh6qah1msvlw" path="res://Systems/Statuses/status_comp.tscn" id="62_6manm"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3foey"]
@@ -1697,11 +1698,12 @@ CurrentRangedWeaponSlot = NodePath("../PlayerInventory/PlayerInventoryDisplayer/
 [node name="StaminaComp" type="Node" parent="." unique_id=2040095792]
 script = ExtResource("35_c6x0f")
 
-[node name="PlayerInventory" type="Node" parent="." unique_id=818656536 node_paths=PackedStringArray("Background", "HandheldSlotsToTween", "HandheldSlotTargetLine")]
+[node name="PlayerInventory" type="Node" parent="." unique_id=818656536 node_paths=PackedStringArray("Background", "HandheldSlotsToTween", "HandheldSlotTargetLine", "Xochi3DControl")]
 script = ExtResource("40_6pogt")
 Background = NodePath("PlayerInventoryDisplayer/Control/BGCol")
 HandheldSlotsToTween = [NodePath("PlayerInventoryDisplayer/Control/HeldItemSlot"), NodePath("PlayerInventoryDisplayer/Control/HeldItemSlot2")]
 HandheldSlotTargetLine = NodePath("PlayerInventoryDisplayer/Control/HandheldSlotMarker")
+Xochi3DControl = NodePath("PlayerInventoryDisplayer/Control/XochiVogue")
 
 [node name="PlayerInventoryDisplayer" type="CanvasLayer" parent="PlayerInventory" unique_id=51025741 node_paths=PackedStringArray("_InventoryComponent", "iteminfoshower")]
 script = ExtResource("36_qs4pp")
@@ -1867,6 +1869,31 @@ color = Color(0.08627451, 0.08627451, 0.08627451, 0.35686275)
 
 [node name="HandheldSlotMarker" type="Marker2D" parent="PlayerInventory/PlayerInventoryDisplayer/Control" unique_id=2095122639]
 position = Vector2(901, 772)
+
+[node name="XochiVogue" type="Control" parent="PlayerInventory/PlayerInventoryDisplayer/Control" unique_id=1896385955]
+anchors_preset = 0
+offset_left = 135.0
+offset_top = 221.00005
+offset_right = 385.0
+offset_bottom = 721.00006
+scale = Vector2(1e-05, 1e-05)
+pivot_offset = Vector2(129, 242.99995)
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="PlayerInventory/PlayerInventoryDisplayer/Control/XochiVogue" unique_id=1106708315]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewport" type="SubViewport" parent="PlayerInventory/PlayerInventoryDisplayer/Control/XochiVogue/SubViewportContainer" unique_id=918298482]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+render_target_update_mode = 4
+
+[node name="Node3D" parent="PlayerInventory/PlayerInventoryDisplayer/Control/XochiVogue/SubViewportContainer/SubViewport" unique_id=1286948454 instance=ExtResource("59_lrtq7")]
 
 [node name="borders" type="Control" parent="PlayerInventory/PlayerInventoryDisplayer" unique_id=1743030423]
 layout_mode = 3

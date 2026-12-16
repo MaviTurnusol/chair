@@ -24,8 +24,8 @@
 [ext_resource type="Resource" uid="uid://dagfrcxcu3gjg" path="res://Dialogues/Dialogue/Xochihaus/Desk.dialogue" id="22_y184k"]
 [ext_resource type="Texture2D" uid="uid://d2wi5tl1myxoo" path="res://Dialogues/Characters/hatsunemiku.png" id="23_gkjxy"]
 [ext_resource type="Texture2D" uid="uid://dujuhunqn0gjo" path="res://MADDIE/XochiHouse/WizardGuyyy.png" id="24_gkjxy"]
-[ext_resource type="Resource" uid="uid://bllxjnbvryah6" path="res://Items/Mavilous.tres" id="25_2vms5"]
 [ext_resource type="Texture2D" uid="uid://dxucogj22drw6" path="res://MADDIE/XochiHouse/WizardGuyyy2.png" id="25_vtbkv"]
+[ext_resource type="Script" uid="uid://oa7fh5t141yt" path="res://Systems/Inventory/Scripts/InventoryItem.gd" id="26_2vms5"]
 [ext_resource type="PackedScene" uid="uid://52s8lsucji0v" path="res://Systems/Inventory/Scenes/PickupableItem.tscn" id="26_vtbkv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6refc"]
@@ -48,6 +48,15 @@ shader_parameter/vignette_color = Color(0, 0, 0, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vtbkv"]
 size = Vector2(1308.5815, 1102.5062)
+
+[sub_resource type="Resource" id="Resource_tua5x"]
+script = ExtResource("26_2vms5")
+ItemName = "Wizard Guyyy"
+ItemDescription = "the only wizard guyyy ever"
+inventory_tex = ExtResource("24_gkjxy")
+inv_scalemulti = 0.25
+ShapePoints = Array[Vector2i]([Vector2i(0, 0), Vector2i(0, 1)])
+metadata/_custom_type_script = "uid://oa7fh5t141yt"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2vms5"]
 atlas = ExtResource("24_gkjxy")
@@ -312,7 +321,7 @@ position = Vector2(185.46844, 350.32898)
 [node name="PickupableItem" parent="." unique_id=1324268814 instance=ExtResource("26_vtbkv")]
 z_index = 1
 position = Vector2(919, 256)
-WhatItemAmI = ExtResource("25_2vms5")
+WhatItemAmI = SubResource("Resource_tua5x")
 
 [node name="Sprite2D2" type="AnimatedSprite2D" parent="PickupableItem" unique_id=350976978]
 z_index = -1
@@ -330,6 +339,6 @@ autoplay = &"Hover"
 [node name="AnimationPlayer2" type="AnimationPlayer" parent="PickupableItem/Sprite2D2" unique_id=976721039]
 root_node = NodePath("../../Sprite2D2")
 libraries/ = SubResource("AnimationLibrary_2vms5")
-autoplay = &"Hover"
+autoplay = &"Wobble"
 
 [editable path="RealDoor2"]
