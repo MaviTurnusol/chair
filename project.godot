@@ -32,6 +32,7 @@ AudioSystem="*uid://ccyp82i2p677e"
 SaveManager="*uid://b3y53b6av2ajd"
 Cursor="*uid://rvsw7x1a420u"
 Voiceover="*uid://doh1slhlm25np"
+Achievements="*uid://ckcd5bkpsm724"
 
 [display]
 
@@ -45,7 +46,7 @@ project/assembly_name="Chair"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg")
+enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg", "res://addons/godotsteam/plugin.cfg")
 
 [file_customization]
 
