@@ -1623,6 +1623,7 @@ canOnlyTransitionTo = PackedStringArray("idle", "gunWalk", "roll", "jump", "Mele
 [node name="MeleeAttack" parent="StateMachine" unique_id=1923569428 instance=ExtResource("25_8viyr")]
 script = ExtResource("27_efx54")
 canOnlyTransitionTo = PackedStringArray("idle", "meleeAttack")
+regenStaminaOnEnd = true
 
 [node name="Hook" parent="StateMachine" unique_id=1990031089 instance=ExtResource("36_f4lon")]
 

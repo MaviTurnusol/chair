@@ -3,6 +3,8 @@ extends State
 func Start():
 	#stateOwner.flip()
 	#var markerdir = stateOwner.marker_2d.scale.x
+	print("attack king")
+	
 	if(Input.get_axis("left","right")):
 		stateOwner.marker_2d.scale.x = Input.get_axis("left","right")
 		stateOwner.dir = stateOwner.marker_2d.scale.x

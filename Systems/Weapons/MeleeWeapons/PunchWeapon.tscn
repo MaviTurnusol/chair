@@ -76,6 +76,7 @@ TimeUntilAttackCanBeQueued = 0.5
 AttackChainTime = 0.0
 AttackAnimation = 4
 AttackShouldLastAnimationDurationOverride = true
+StaminaCost = 33.0
 OnHitFX = Array[ExtResource("3_0xbwc")]([ExtResource("4_fxq0v")])
 PositionInPathOverAttackTime = SubResource("Curve_y8hdp")
 ScaleOverAttackTime = SubResource("Curve_lj0cf")
@@ -90,7 +91,7 @@ curve = SubResource("Curve2D_xo53j")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="MeleeAttack/AttackPath" unique_id=402669630]
 position = Vector2(-0.5, -0.5)
-rotation = 0.021273386
+rotation = 0.021273388
 loop = false
 
 [node name="BodyPath" type="Path2D" parent="MeleeAttack" unique_id=36384264]
