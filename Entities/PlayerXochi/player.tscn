@@ -1874,6 +1874,7 @@ offset_right = 684.0
 offset_bottom = 831.00006
 scale = Vector2(1e-05, 1e-05)
 pivot_offset = Vector2(307, 307)
+mouse_filter = 2
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="PlayerInventory/PlayerInventoryDisplayer/Control/XochiVogue" unique_id=1106708315]
 layout_mode = 1

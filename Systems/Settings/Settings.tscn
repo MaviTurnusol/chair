@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://d3shg0myviu48" path="res://Systems/Settings/KeybindPresetButton.gd" id="4_qc3li"]
 [ext_resource type="Script" uid="uid://clbw834853auk" path="res://Localization/ForceLocale.gd" id="6_lug2x"]
 [ext_resource type="Script" uid="uid://dpxld4y7crmw1" path="res://Systems/Settings/QuitButton.gd" id="7_58h8k"]
+[ext_resource type="Script" uid="uid://blbtayhvujoft" path="res://Systems/Settings/BugReport.gd" id="8_jams6"]
 
 [node name="Settings" type="Node" unique_id=1752606228]
 process_mode = 3
@@ -324,3 +325,121 @@ accessibility_name = "Quit Application Confirmation"
 ok_button_text = "Quit "
 dialog_text = "Are you sure you want to quit?
 Unsaved data will be lost."
+
+[node name="BUG REPORTER" type="Control" parent="SettingsCanvasLayer/settingscontrol" unique_id=728066052 node_paths=PackedStringArray("SubmitButton", "WhatHappenedInput", "ReproductionStepsInput", "SeverityInput")]
+z_index = 1
+anchors_preset = 0
+offset_left = 46.0
+offset_top = 36.0
+offset_right = 546.0
+offset_bottom = 1036.0
+mouse_filter = 1
+script = ExtResource("8_jams6")
+SubmitButton = NodePath("Button")
+WhatHappenedInput = NodePath("VBoxContainer/Text Input Field2/VBoxContainer/TextEdit")
+ReproductionStepsInput = NodePath("VBoxContainer/Text Input Field3/VBoxContainer/TextEdit")
+SeverityInput = NodePath("VBoxContainer/Text Input Field4/VBoxContainer/OptionButton")
+
+[node name="ColorRect" type="ColorRect" parent="SettingsCanvasLayer/settingscontrol/BUG REPORTER" unique_id=1134114656]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.39215687, 0.4, 0.38039216, 0.7176471)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsCanvasLayer/settingscontrol/BUG REPORTER" unique_id=341987960]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="SettingsCanvasLayer/settingscontrol/BUG REPORTER/VBoxContainer" unique_id=1284847241]
+layout_mode = 2
+theme_override_font_sizes/font_size = 31
+text = "Endless Nameless is unfinished.
+Please submit bug reports below
+^-^ :) <3"
+
+[node name="Text Input Field2" type="Control" parent="SettingsCanvasLayer/settingscontrol/BUG REPORTER/VBoxContainer" unique_id=1243812647]
+custom_minimum_size = Vector2(0, 250)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsCanvasLayer/settingscontrol/BUG REPORTER/VBoxContainer/Text Input Field2" unique_id=1855098124]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label3" type="Label" parent="SettingsCanvasLayer/settingscontrol/BUG REPORTER/VBoxContainer/Text Input Field2/VBoxContainer" unique_id=1051734022]
+layout_mode = 2
+text = "What happened "
+
+[node name="TextEdit" type="TextEdit" parent="SettingsCanvasLayer/settingscontrol/BUG REPORTER/VBoxContainer/Text Input Field2/VBoxContainer" unique_id=1464303875]
+custom_minimum_size = Vector2(0, 225)
+layout_mode = 2
+
+[node name="Text Input Field3" type="Control" parent="SettingsCanvasLayer/settingscontrol/BUG REPORTER/VBoxContainer" unique_id=1688699689]
+custom_minimum_size = Vector2(0, 250)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsCanvasLayer/settingscontrol/BUG REPORTER/VBoxContainer/Text Input Field3" unique_id=1277039153]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label3" type="Label" parent="SettingsCanvasLayer/settingscontrol/BUG REPORTER/VBoxContainer/Text Input Field3/VBoxContainer" unique_id=1756308116]
+layout_mode = 2
+text = "Steps to reproduce"
+
+[node name="TextEdit" type="TextEdit" parent="SettingsCanvasLayer/settingscontrol/BUG REPORTER/VBoxContainer/Text Input Field3/VBoxContainer" unique_id=571772435]
+custom_minimum_size = Vector2(0, 225)
+layout_mode = 2
+
+[node name="Text Input Field4" type="Control" parent="SettingsCanvasLayer/settingscontrol/BUG REPORTER/VBoxContainer" unique_id=1294752126]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsCanvasLayer/settingscontrol/BUG REPORTER/VBoxContainer/Text Input Field4" unique_id=1736804037]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 7.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label3" type="Label" parent="SettingsCanvasLayer/settingscontrol/BUG REPORTER/VBoxContainer/Text Input Field4/VBoxContainer" unique_id=586401904]
+layout_mode = 2
+text = "How Severe is the Bug"
+
+[node name="OptionButton" type="OptionButton" parent="SettingsCanvasLayer/settingscontrol/BUG REPORTER/VBoxContainer/Text Input Field4/VBoxContainer" unique_id=1436490401]
+layout_mode = 2
+item_count = 3
+popup/item_0/text = "Minor"
+popup/item_0/id = 1
+popup/item_1/text = "Major"
+popup/item_1/id = 2
+popup/item_2/text = "Critical"
+popup/item_2/id = 3
+
+[node name="Button" type="Button" parent="SettingsCanvasLayer/settingscontrol/BUG REPORTER" unique_id=1954964350]
+layout_mode = 0
+offset_left = 249.0
+offset_top = 896.0
+offset_right = 499.0
+offset_bottom = 996.0
+text = "Click to submit bug report"
+
+[node name="AcceptDialog" type="AcceptDialog" parent="SettingsCanvasLayer/settingscontrol/BUG REPORTER" unique_id=1955976517]
+dialog_text = "Bug Report Submitted Successfully!
+Thank you very much :)!!"

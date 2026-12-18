@@ -1,4 +1,6 @@
 extends Node
 
+@export var AchievementName : String
+
 func UnlockAchievement():
-	Achievements.set_achievement("Hospital_Reached")
+	Achievements.set_achievement(AchievementName)
