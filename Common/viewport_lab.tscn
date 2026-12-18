@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://dgmaeuy80dq2c" path="res://Environments/ui/HUD/rightdragon0000.png" id="11_yihwo"]
 [ext_resource type="Texture2D" uid="uid://cxas7q3nvpj6v" path="res://Environments/ui/HUD/rightdragon0001.png" id="12_yb8l6"]
 [ext_resource type="Texture2D" uid="uid://bwaxhe1eqr6up" path="res://Environments/ui/HUD/rightdragon0002.png" id="13_i25fj"]
+[ext_resource type="Script" uid="uid://cwg1g1gt31luv" path="res://Common/stamina_display.gd" id="14_1n6ed"]
 [ext_resource type="Script" uid="uid://dgfhr5513mehw" path="res://Common/PlayerAmmoCountDisplayer.gd" id="14_t3jq8"]
 [ext_resource type="Shader" uid="uid://cy1sbc26lcbgq" path="res://Common/FX/Shaders/Posterize.gdshader" id="15_cgfrk"]
 
@@ -210,6 +211,29 @@ sprite_frames = SubResource("SpriteFrames_4rsxg")
 autoplay = "default"
 frame_progress = 0.546913
 offset = Vector2(128, 0)
+
+[node name="Label" type="Label" parent="PlayerHud/HPBar" unique_id=397550247]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 94.0
+offset_right = 70.0
+offset_bottom = 117.0
+text = "Stamina"
+
+[node name="staminaDisplay" type="ProgressBar" parent="PlayerHud/HPBar" unique_id=321749219]
+layout_mode = 0
+offset_left = 76.0
+offset_top = 91.0
+offset_right = 262.0
+offset_bottom = 118.0
+script = ExtResource("14_1n6ed")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PlayerHud/HPBar" unique_id=440600051]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 73.0
+offset_right = 196.0
+offset_bottom = 138.0
 
 [node name="AmmoCounts" type="Control" parent="PlayerHud" unique_id=1794685523]
 visible = false

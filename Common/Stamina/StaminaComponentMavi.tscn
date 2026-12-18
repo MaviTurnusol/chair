@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://lcc60c5d7a3j"]
+
+[ext_resource type="Script" uid="uid://pbvktxg7axh" path="res://Common/Stamina/stamina_component_mavi.gd" id="1_axstk"]
+
+[node name="StaminaComponent2" type="Node" unique_id=599362393]
+script = ExtResource("1_axstk")
+
+[node name="regenCooldown" type="Timer" parent="." unique_id=1191771029]
+one_shot = true
+
+[connection signal="timeout" from="regenCooldown" to="." method="_on_regen_cooldown_timeout"]
