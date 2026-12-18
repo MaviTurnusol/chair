@@ -20,6 +20,8 @@ class_name MeleeAttack
 @export var AttackAnimation : UnlimitedRulebook.MeleeAnimation
 @export var AttackShouldLastAnimationDurationOverride : bool = false
 
+@export var StaminaCost : float = 0.0
+
 @export_category("On Hit FX")
 @export var OnHitFX : Array[StatusEffect]
 

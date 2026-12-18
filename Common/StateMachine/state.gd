@@ -13,7 +13,18 @@ var machine
 @export var cantTransitionTo : PackedStringArray
 @export var canOnlyTransitionTo : PackedStringArray
 
+@export var staminaCost = 0.0
+@export var staminaCooldown = 0.0
+@export var regenStaminaOnEnd = false
+@export var regenStaminaOnStart = false
+
 func SuperStart():
+	if stateOwner:
+		if stateOwner.has_node("StaminaComponent2"):
+			if staminaCost != 0.0:
+				stateOwner.stamina_component.reduce_stamina(staminaCost, staminaCooldown)
+				if regenStaminaOnStart:
+					stateOwner.stamina_component.regenerate_stamina = true
 	if animOnStart:
 		if stateOwner:
 			if is_instance_valid(stateOwner.anima):
@@ -45,6 +56,10 @@ func AnimSuperEnd():
 				if stateOwner.anima.visible:
 					machine.change_state_to(machine.initialState.name.to_lower())
 				
+func SuperEnd():
+	if regenStaminaOnEnd:
+		stateOwner.stamina_component.regenerate_stamina = true
+		
 func Process(delta):
 	pass
 

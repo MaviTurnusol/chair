@@ -48,7 +48,6 @@
 [ext_resource type="Script" uid="uid://c7o4y8mpif3tv" path="res://Entities/PlayerXochi/States/Hurt.gd" id="28_bkaby"]
 [ext_resource type="Script" uid="uid://vpyes2l8c0s6" path="res://Entities/PlayerXochi/States/Hide.gd" id="30_haqj0"]
 [ext_resource type="Script" uid="uid://cswibj42kh6rk" path="res://Common/StateMachine/state.gd" id="32_qs4pp"]
-[ext_resource type="Script" uid="uid://cj5jewgd12t6" path="res://Obsolete/debug_deletethiswithnocrucialeffectbossfightstart.gd" id="35_c6x0f"]
 [ext_resource type="PackedScene" uid="uid://mu6favus5m8y" path="res://Entities/PlayerXochi/States/Hook.tscn" id="36_f4lon"]
 [ext_resource type="Script" uid="uid://b5jve74l872gw" path="res://Systems/Inventory/Scripts/InventoryComponent.gd" id="36_jp1hh"]
 [ext_resource type="Script" uid="uid://bj3j7fsh4325h" path="res://Systems/Inventory/Scripts/Inventory.gd" id="36_qs4pp"]
@@ -64,6 +63,7 @@
 [ext_resource type="Script" uid="uid://dgnv0o7of087s" path="res://Common/FX/hitflash_player.gd" id="58_haqj0"]
 [ext_resource type="PackedScene" uid="uid://b0wh0atg4ty45" path="res://MADDIE/Xochitl/3DXochitl.tscn" id="59_lrtq7"]
 [ext_resource type="PackedScene" uid="uid://bxh6qah1msvlw" path="res://Systems/Statuses/status_comp.tscn" id="62_6manm"]
+[ext_resource type="PackedScene" uid="uid://lcc60c5d7a3j" path="res://Common/Stamina/StaminaComponentMavi.tscn" id="65_gfeww"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3foey"]
 shader = ExtResource("4_dexac")
@@ -1384,6 +1384,10 @@ height = 66.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gpjlu"]
 size = Vector2(42, 69)
 
+[sub_resource type="GDScript" id="GDScript_lrtq7"]
+script/source = "extends Node
+"
+
 [sub_resource type="Theme" id="Theme_lrtq7"]
 default_font = ExtResource("56_dgtyq")
 RichTextLabel/fonts/normal_font = ExtResource("56_dgtyq")
@@ -1619,6 +1623,7 @@ canOnlyTransitionTo = PackedStringArray("idle", "gunWalk", "roll", "jump", "Mele
 [node name="MeleeAttack" parent="StateMachine" unique_id=1923569428 instance=ExtResource("25_8viyr")]
 script = ExtResource("27_efx54")
 canOnlyTransitionTo = PackedStringArray("idle", "meleeAttack")
+regenStaminaOnEnd = true
 
 [node name="Hook" parent="StateMachine" unique_id=1990031089 instance=ExtResource("36_f4lon")]
 
@@ -1694,7 +1699,7 @@ CurrentMeleeWeaponSlot = NodePath("../PlayerInventory/PlayerInventoryDisplayer/C
 CurrentRangedWeaponSlot = NodePath("../PlayerInventory/PlayerInventoryDisplayer/Control/HeldItemSlot2")
 
 [node name="StaminaComp" type="Node" parent="." unique_id=2040095792]
-script = ExtResource("35_c6x0f")
+script = SubResource("GDScript_lrtq7")
 
 [node name="PlayerInventory" type="Node" parent="." unique_id=818656536 node_paths=PackedStringArray("Background", "HandheldSlotsToTween", "HandheldSlotTargetLine", "Xochi3DControl")]
 script = ExtResource("40_6pogt")
@@ -1979,5 +1984,8 @@ TargetNodes = [NodePath("../Marker2D/anima")]
 father = NodePath("..")
 
 [node name="PlayerSkills" type="Node" parent="." unique_id=1570267875]
+
+[node name="StaminaComponent2" parent="." unique_id=599362393 node_paths=PackedStringArray("guyyy") instance=ExtResource("65_gfeww")]
+guyyy = NodePath("..")
 
 [editable path="IKArmPlayer"]

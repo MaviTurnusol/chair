@@ -1,6 +1,16 @@
 extends State
 
 func Start():
+	#if !UnlimitedRulebook.Stamenough():
+		#End()
+		#if machine.get_previous_state() != machine.get_state():
+			#machine.change_state_to(machine.get_previous_state())
+		#else:
+			#machine.change_state_to("idle")
+		#return
+	
+	#UnlimitedRulebook.player.stamina_component.reduce_stamina(20.0, -1.0)
+	
 	if Input.is_action_pressed("right"):
 		stateOwner.velocity.x = 320
 		stateOwner.flip("right")

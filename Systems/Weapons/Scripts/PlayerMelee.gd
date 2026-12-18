@@ -104,6 +104,8 @@ func Use():
 func CheckIfCanShoot():
 	if(UnlimitedRulebook.player.machine.get_state() in ["talk","cutscene"]):
 		return false
+	if CurrentAttack.StaminaCost > 0.0 && !UnlimitedRulebook.Stamenough():
+		return false
 	if(CanChain):
 		return true
 	if(TimeSinceShot>=TimeBetweenShots):
@@ -128,6 +130,7 @@ func WindUp():
 
 func Attack():
 	CurrentAttack.Hit_Box.monitoring = true
+	UnlimitedRulebook.player.stamina_component.reduce_stamina(CurrentAttack.StaminaCost, -1.0)
 	get_tree().create_timer(CurrentAttack.AttackTime).timeout.connect(Recovery)
 	#if(AttackIndex<Attacks.size()):
 		#CanChainAttack = true

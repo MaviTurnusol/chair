@@ -21,6 +21,8 @@ signal hook_ender
 signal KeybindChanged
 signal inventory_activated
 
+var stamina_bar
+
 #0: Character Name, 1: Textbox Color
 var char_archive = {
 	"hatsunemiku": ["Hatsune Miku", "94d0cc"],
@@ -147,3 +149,15 @@ func FindClosestEnemy(enemyArray):
 			continue
 	
 	return closest_enemy
+
+func Stamenough():
+	if !player:
+		return false
+	if !is_instance_valid(player):
+		return false
+	if !player.stamina_component:
+		return false
+	if !is_instance_valid(player.stamina_component):
+		return false
+	if player.stamina_component.stamina > 0.0:
+		return true

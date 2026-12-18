@@ -10,6 +10,8 @@ func set_state(value):
 		return
 	if !value || !is_instance_valid(value):
 		return
+	if value.staminaCost != 0 && !UnlimitedRulebook.Stamenough():
+		return
 	if currentState:
 		var foo = str(currentState.name)
 		if currentState.cantTransitionTo.has(value.name):
@@ -26,6 +28,7 @@ func set_state(value):
 	if currentState:
 		prevState = currentState
 		currentState.End()
+		currentState.SuperEnd()
 	currentState = value
 	StateChanged.emit()
 
