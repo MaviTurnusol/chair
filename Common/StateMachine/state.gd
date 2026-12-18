@@ -20,7 +20,7 @@ var machine
 
 func SuperStart():
 	if stateOwner:
-		if stateOwner.stamina_component:
+		if stateOwner.has_node("StaminaComponent2"):
 			if staminaCost != 0.0:
 				stateOwner.stamina_component.reduce_stamina(staminaCost, staminaCooldown)
 				if regenStaminaOnStart:
