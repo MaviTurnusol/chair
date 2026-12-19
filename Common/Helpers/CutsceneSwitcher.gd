@@ -5,12 +5,14 @@ extends Node
 @export var transitionData : TransitionData
 @export var DoSetPositionAtNewScene : bool = false
 @export var waittime : float = 5
+@export var ChangeAfterWaitTime : bool = true
 func _ready() -> void:
 	if(transitionData):
 		transitionData = transitionData.duplicate()
 		transitionData.DoSetPosition = DoSetPositionAtNewScene
-	await get_tree().create_timer(waittime).timeout
-	Switch()
+	if(ChangeAfterWaitTime):
+		await get_tree().create_timer(waittime).timeout
+		Switch()
 
 func Switch():
 	if(transitionData == null):

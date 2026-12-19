@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://d2c6ptunagxpp"
+path="res://.godot/imported/OpeneingCutscene1.dialogue-3065b3133b3846910a8b07592ea2644a.tres"
+
+[deps]
+
+source_file="res://Dialogues/Dialogue/OpeningCutscene/OpeneingCutscene1.dialogue"
+dest_files=["res://.godot/imported/OpeneingCutscene1.dialogue-3065b3133b3846910a8b07592ea2644a.tres"]
+
+[params]
+
+defaults=true

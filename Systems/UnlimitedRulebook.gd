@@ -161,3 +161,8 @@ func Stamenough():
 		return false
 	if player.stamina_component.stamina > 0.0:
 		return true
+
+signal Cutscene_Next_Signal
+func Cutscene_Next():
+	Cutscene_Next_Signal.emit()
+	pass

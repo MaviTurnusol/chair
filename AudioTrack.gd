@@ -40,6 +40,16 @@ func PlayTrack(FromWhere : float=0,WhichLayers : Array[int]=[-1]):
 	for layer in WhichLayers:
 		AudioPlayers[layer].play(FromWhere)
 
+func SetLayers(WhichLayers : Array[int]=[-1]):
+	var getpos : float = InferPlaybackPosition()
+
+	for layer in WhichLayers:
+		AddLayerToPlaying(layer)
+		for idx in range(0,AudioPlayers.size()-1):
+			if(!idx in WhichLayers):
+				RemoveLayerFromPlaying(idx)
+
+
 func AddLayerToPlaying(_layer : int,DoFade:bool = true):
 	AudioPlayers[_layer].play(InferPlaybackPosition())
 	print("Track " + str(_layer) + " Added")
@@ -71,9 +81,9 @@ func AddEffect(NewEffect : AudioEffect):
 	pass
 
 func Destroy():
-	ClearAudioFX()
 	for AP in AudioPlayers:
 		AP.queue_free()
+	ClearAudioFX()
 
 func ClearAudioFX():
 	for fxidx in range(AudioServer.get_bus_effect_count(MyDeckIndex)):

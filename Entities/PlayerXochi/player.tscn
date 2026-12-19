@@ -1384,10 +1384,6 @@ height = 66.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gpjlu"]
 size = Vector2(42, 69)
 
-[sub_resource type="GDScript" id="GDScript_lrtq7"]
-script/source = "extends Node
-"
-
 [sub_resource type="Theme" id="Theme_lrtq7"]
 default_font = ExtResource("56_dgtyq")
 RichTextLabel/fonts/normal_font = ExtResource("56_dgtyq")
@@ -1697,9 +1693,6 @@ MeleeableStates = [NodePath("../StateMachine/Idle"), NodePath("../StateMachine/W
 RangeeableStates = [NodePath("../StateMachine/GunIdle"), NodePath("../StateMachine/GunWalk")]
 CurrentMeleeWeaponSlot = NodePath("../PlayerInventory/PlayerInventoryDisplayer/Control/HeldItemSlot")
 CurrentRangedWeaponSlot = NodePath("../PlayerInventory/PlayerInventoryDisplayer/Control/HeldItemSlot2")
-
-[node name="StaminaComp" type="Node" parent="." unique_id=2040095792]
-script = SubResource("GDScript_lrtq7")
 
 [node name="PlayerInventory" type="Node" parent="." unique_id=818656536 node_paths=PackedStringArray("Background", "HandheldSlotsToTween", "HandheldSlotTargetLine", "Xochi3DControl")]
 script = ExtResource("40_6pogt")

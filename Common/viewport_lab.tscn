@@ -130,7 +130,7 @@ scale = Vector2(3, 3)
 script = ExtResource("1_68xj2")
 plyr = NodePath("../Player")
 camer = NodePath("../Camera2D2")
-StartingLoadedRoom = "Elevator1"
+StartingLoadedRoom = "CS_NanaDies1"
 
 [node name="UI" type="Node" parent="." unique_id=118202750]
 script = ExtResource("2_fqrem")
@@ -277,6 +277,7 @@ script = ExtResource("14_t3jq8")
 AmmoType = 1
 
 [node name="FullScreenFX" type="CanvasLayer" parent="." unique_id=1447701788]
+visible = false
 
 [node name="PosterizeColourRect" type="ColorRect" parent="FullScreenFX" unique_id=937225691]
 visible = false

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bi541uejugr8r"]
 
-[ext_resource type="Script" uid="uid://cg7mkg8f2oosk" path="res://RoomsAndLevels/LevelScenes/test_xochi_house_bedroom.gd" id="1_4m2ad"]
+[ext_resource type="Script" path="res://RoomsAndLevels/LevelScenes/test_xochi_house_bedroom.gd" id="1_4m2ad"]
 [ext_resource type="Texture2D" uid="uid://cxv2btsn3s11b" path="res://Environments/Street/BGTest.png" id="1_nm7vo"]
 [ext_resource type="Texture2D" uid="uid://brjjnf7jehiaq" path="res://Environments/LabSprites/koridor5w1.png" id="1_yc8od"]
 [ext_resource type="Texture2D" uid="uid://ceuvqnhcwpdle" path="res://Environments/LabSprites/koridor5w1_n.png" id="2_4ts47"]
@@ -49,7 +49,7 @@ shader_parameter/vignette_color = Color(0, 0, 0, 1)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vtbkv"]
 size = Vector2(1308.5815, 1102.5062)
 
-[sub_resource type="Resource" id="Resource_tua5x"]
+[sub_resource type="Resource" id="Resource_2vms5"]
 script = ExtResource("26_2vms5")
 ItemName = "Wizard Guyyy"
 ItemDescription = "the only wizard guyyy ever"
@@ -322,7 +322,7 @@ position = Vector2(185.46844, 350.32898)
 [node name="PickupableItem" parent="." unique_id=1324268814 instance=ExtResource("26_vtbkv")]
 z_index = 1
 position = Vector2(919, 256)
-WhatItemAmI = SubResource("Resource_tua5x")
+WhatItemAmI = SubResource("Resource_2vms5")
 
 [node name="Sprite2D2" type="AnimatedSprite2D" parent="PickupableItem" unique_id=350976978]
 z_index = -1

@@ -21,7 +21,7 @@ func LoadSave():
 		SaveManager.LoadSaveFile("user://save_game"+str(Index)+"_geo_.tres")
 	else:
 		SaveManager.CreateSaveFile("user://save_game"+str(Index)+"_geo_.tres")
-		print("FUCK YOU")
+		#print("FUCK YOU")
 	StartGame()
 
 func StartGame():

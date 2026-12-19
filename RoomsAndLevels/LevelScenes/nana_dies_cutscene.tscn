@@ -1,20 +1,279 @@
-[gd_scene format=3 uid="uid://bynflucb6f5y1"]
+[gd_scene format=4 uid="uid://bynflucb6f5y1"]
 
 [ext_resource type="Texture2D" uid="uid://cra7se8f2piie" path="res://Environments/BusOutSprites/temporarynana.png" id="1_hgkgc"]
-[ext_resource type="Texture2D" uid="uid://5827efl7epj" path="res://Entities/Teccizlabcoat/Teccizlabcoat.png" id="2_jpvrk"]
-[ext_resource type="Texture2D" uid="uid://dc2equihckg2b" path="res://Entities/PlayerXochi/Animations/hurtFromBehind.png" id="3_k02gr"]
+[ext_resource type="Script" uid="uid://8nquyrt544j" path="res://Common/FX/CameraShake/camerashake.gd" id="1_r8arv"]
+[ext_resource type="Script" uid="uid://cnnsxsyeb6e03" path="res://Common/FX/CameraShake/shake_profile.gd" id="2_ii35h"]
+[ext_resource type="Texture2D" uid="uid://vcj75wysmexp" path="res://Environments/BusOutSprites/icon.svg" id="2_r83q0"]
+[ext_resource type="Script" uid="uid://btre1xiack35" path="res://Common/FX/CameraShake/camera_shake.gd" id="2_s1ngv"]
+[ext_resource type="Texture2D" uid="uid://d3lr2uas6ax8v" path="res://addons/dialogue_manager/assets/icon.svg" id="3_qgew0"]
+[ext_resource type="Texture2D" uid="uid://bpw7nkc56ku0j" path="res://Entities/Teccizlabcoat/teccizIdle-Sheet.png" id="4_f3xhw"]
 [ext_resource type="Texture2D" uid="uid://rmghv121cmw7" path="res://MADDIE/TlalocBad.png" id="4_k02gr"]
-[ext_resource type="Script" uid="uid://chylvsc88ajmv" path="res://Common/Helpers/CutsceneSwitcher.gd" id="5_m6xea"]
 [ext_resource type="Resource" uid="uid://c3efbeh1jkkdo" path="res://RoomsAndLevels/Transitions/CrashBlack1.tres" id="6_44n4o"]
+[ext_resource type="Resource" uid="uid://d2c6ptunagxpp" path="res://Dialogues/Dialogue/OpeningCutscene/OpeneingCutscene1.dialogue" id="10_lx1xm"]
+[ext_resource type="Script" uid="uid://dj35x1kyxrbgs" path="res://Common/Helpers/OnSceneLoadCall.gd" id="11_lx1xm"]
+[ext_resource type="Texture2D" uid="uid://ckbrm8g1dbotl" path="res://TilemapExporter/GreyboxTiles/GreyboxTiles.png" id="12_uosqd"]
+[ext_resource type="Script" uid="uid://e6s2uxh3jkud" path="res://MADDIE/Pathfinding/RoomTilesAStar.gd" id="13_f3xhw"]
+[ext_resource type="Texture2D" uid="uid://34scis1uuc7t" path="res://MADDIE/Temple1.png" id="14_f3xhw"]
+[ext_resource type="Resource" uid="uid://c5wtm7ttdvg1k" path="res://Audio/Music/Outcry.tres" id="15_mjfpv"]
+[ext_resource type="Texture2D" uid="uid://s576r45bok74" path="res://Entities/PlayerXochi/Animations/idleNew-Sheet.png" id="15_r8arv"]
+[ext_resource type="Script" uid="uid://b7muttg58ok68" path="res://CutsceneSystem/Modules/CS_PlayMusicTrack.gd" id="16_yfff0"]
+[ext_resource type="Script" uid="uid://cc2lcqh2q0tkc" path="res://CutsceneSystem/Modules/CS_Wait.gd" id="20_g5av1"]
+[ext_resource type="Script" uid="uid://8flgk31r1j4h" path="res://CutsceneSystem/CutsceneSystem.gd" id="20_svf4w"]
+[ext_resource type="Script" uid="uid://b02t0tfwvvipr" path="res://CutsceneSystem/Modules/CS_SetMusicLayers.gd" id="20_yfff0"]
+[ext_resource type="Script" uid="uid://beruu7niyfsm1" path="res://CutsceneSystem/OneTimeUseCutsceneScripts/nana_dies_intensityscalar.gd" id="21_5ddi0"]
+[ext_resource type="Script" uid="uid://bwhliodsvu8qw" path="res://CutsceneSystem/CutsceneEvent.gd" id="21_7ancu"]
+[ext_resource type="Script" uid="uid://r2btvobf6xfi" path="res://CutsceneSystem/Modules/CS_StartDialogue.gd" id="21_g5av1"]
+[ext_resource type="Script" uid="uid://txxjwjc3idrj" path="res://CutsceneSystem/Modules/CS_CallMethod.gd" id="21_mjfpv"]
+[ext_resource type="Script" uid="uid://cs40bma2wrj8c" path="res://CutsceneSystem/Modules/CS_ChangeScene.gd" id="23_gy3qq"]
+[ext_resource type="Resource" uid="uid://c7iprfkghpbk3" path="res://Audio/Music/DependentTensionAmbience.tres" id="24_c1nty"]
+[ext_resource type="Script" uid="uid://crmgtqioxpvsr" path="res://Obsolete/testprint.gd" id="25_yfff0"]
 
-[sub_resource type="Gradient" id="Gradient_en0ep"]
-offsets = PackedFloat32Array(1)
-colors = PackedColorArray(0.45490196, 0.49803922, 0.61960787, 1)
+[sub_resource type="Resource" id="Resource_ipb7h"]
+script = ExtResource("2_ii35h")
+intensity = 15.0
+decay_rate = 0.0
+metadata/_custom_type_script = "uid://cnnsxsyeb6e03"
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_aaq75"]
-gradient = SubResource("Gradient_en0ep")
-width = 635
-height = 266
+[sub_resource type="Animation" id="Animation_m6xea"]
+resource_name = "CameraTilt"
+length = 10.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 4
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 5, 6.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.2617993877991494, -0.2617994, 0.11190809]
+}
+
+[sub_resource type="Animation" id="Animation_44n4o"]
+resource_name = "CameraWobble"
+length = 6.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3.5, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-25, -26), Vector2(44, 40), Vector2(4, -25), Vector2(-12, 18)]
+}
+
+[sub_resource type="Animation" id="Animation_r83q0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_r83q0"]
+_data = {
+&"CameraTilt": SubResource("Animation_m6xea"),
+&"CameraWobble": SubResource("Animation_44n4o"),
+&"RESET": SubResource("Animation_r83q0")
+}
+
+[sub_resource type="Gradient" id="Gradient_m6xea"]
+colors = PackedColorArray(0.581094, 0.13580155, 0.22050947, 1, 0.56078434, 0.25882354, 0.08235294, 0.5294118)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_44n4o"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_r83q0"]
+width = 12
+height = 12
+noise = SubResource("FastNoiseLite_44n4o")
+color_ramp = SubResource("Gradient_m6xea")
+
+[sub_resource type="Curve" id="Curve_44n4o"]
+_limits = [-360.0, 360.0, 0.0, 1.0]
+_data = [Vector2(0, -360), 0.0, 0.0, 0, 0, Vector2(0.99999, 360), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_r83q0"]
+curve = SubResource("Curve_44n4o")
+
+[sub_resource type="Gradient" id="Gradient_qgew0"]
+offsets = PackedFloat32Array(0, 0.66849816, 0.8076923)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_gt0cv"]
+gradient = SubResource("Gradient_qgew0")
+
+[sub_resource type="Curve" id="Curve_m6xea"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5816994, 0.79005814), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_44n4o"]
+curve = SubResource("Curve_m6xea")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_r83q0"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(40, 1, 1)
+angle_min = 1.0728835e-05
+angle_max = 1.0000107
+angle_curve = SubResource("CurveTexture_r83q0")
+gravity = Vector3(0, -98, 0)
+scale_min = 0.29999998
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_44n4o")
+color_ramp = SubResource("GradientTexture1D_gt0cv")
+hue_variation_min = -0.010000022
+hue_variation_max = 0.009999977
+anim_speed_max = 1.3
+turbulence_enabled = true
+turbulence_influence_min = 0.0
+turbulence_influence_max = 0.0
+turbulence_initial_displacement_min = 37.000004
+turbulence_initial_displacement_max = 37.000004
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_f3xhw"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(7.08, 1, 1)
+angle_min = 1.0728835e-05
+angle_max = 1.0000107
+angle_curve = SubResource("CurveTexture_r83q0")
+gravity = Vector3(0, -98, 0)
+scale_min = 0.29999998
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_44n4o")
+color_ramp = SubResource("GradientTexture1D_gt0cv")
+hue_variation_min = -0.010000022
+hue_variation_max = 0.009999977
+anim_speed_max = 1.3
+turbulence_enabled = true
+turbulence_influence_min = 0.0
+turbulence_influence_max = 0.0
+turbulence_initial_displacement_min = 37.000004
+turbulence_initial_displacement_max = 37.000004
+
+[sub_resource type="Animation" id="Animation_qgew0"]
+resource_name = "DayNight"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5, 3.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.45490196, 0.49803922, 0.61960787, 1), Color(0.085339405, 0.043713264, 0.06214968, 1), Color(0.085339405, 0.043713264, 0.06214968, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_lx1xm"]
+resource_name = "DayNightSunMoon"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Path2D/PathFollow2D:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.5, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_d1q28"]
+resource_name = "Daynight2"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PathFollow2D:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.5, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_gt0cv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.45490196, 0.49803922, 0.61960787, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Path2D/PathFollow2D:progress_ratio")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PathFollow2D:progress_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.34928566]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lx1xm"]
+_data = {
+&"DayNight": SubResource("Animation_qgew0"),
+&"DayNightSunMoon": SubResource("Animation_lx1xm"),
+&"Daynight2": SubResource("Animation_d1q28"),
+&"RESET": SubResource("Animation_gt0cv")
+}
 
 [sub_resource type="Gradient" id="Gradient_5u3yx"]
 offsets = PackedFloat32Array(0.5745192, 1)
@@ -50,6 +309,12 @@ color_ramp = SubResource("Gradient_5u3yx")
 seamless = true
 seamless_blend_skirt = 0.84
 
+[sub_resource type="Curve2D" id="Curve2D_m6xea"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 176, -174, 0, 0, 0, 0, 16, -230, 0, 0, 0, 0, -212, -185, 0, 0, 0, 0, -380, -50, 0, 0, 0, 0, -466, 183, 0, 0, 0, 0, -412, 409, 0, 0, 0, 0, -252, 625, 0, 0, 0, 0, 30, 623, 0, 0, 0, 0, 261, 544, 0, 0, 0, 0, 445, 417, 0, 0, 0, 0, 489, 162, 0, 0, 0, 0, 423, -31, 0, 0, 0, 0, 176, -174)
+}
+point_count = 13
+
 [sub_resource type="Gradient" id="Gradient_vr7ih"]
 offsets = PackedFloat32Array(1)
 colors = PackedColorArray(0.7019608, 0.41960785, 0.21176471, 1)
@@ -65,22 +330,309 @@ colors = PackedColorArray(0.49019608, 0.3647059, 0.32941177, 1, 0.7019608, 0.419
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_g0o1k"]
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_gt0cv"]
-width = 640
-height = 133
+width = 1280
+height = 532
 noise = SubResource("FastNoiseLite_g0o1k")
 color_ramp = SubResource("Gradient_88jox")
 seamless = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r8arv"]
+atlas = ExtResource("4_f3xhw")
+region = Rect2(0, 0, 128, 129)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k7mha"]
+atlas = ExtResource("4_f3xhw")
+region = Rect2(128, 0, 128, 129)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1durq"]
+atlas = ExtResource("4_f3xhw")
+region = Rect2(256, 0, 128, 129)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q0o30"]
+atlas = ExtResource("4_f3xhw")
+region = Rect2(384, 0, 128, 129)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ewj0k"]
+atlas = ExtResource("4_f3xhw")
+region = Rect2(512, 0, 128, 129)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bxbwv"]
+atlas = ExtResource("4_f3xhw")
+region = Rect2(640, 0, 128, 129)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0mo15"]
+atlas = ExtResource("4_f3xhw")
+region = Rect2(768, 0, 128, 129)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0f1x2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r8arv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k7mha")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1durq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q0o30")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ewj0k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bxbwv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0mo15")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s1ngv"]
+atlas = ExtResource("15_r8arv")
+region = Rect2(0, 0, 64, 103)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ii35h"]
+atlas = ExtResource("15_r8arv")
+region = Rect2(64, 0, 64, 103)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ipb7h"]
+atlas = ExtResource("15_r8arv")
+region = Rect2(128, 0, 64, 103)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w4fbj"]
+atlas = ExtResource("15_r8arv")
+region = Rect2(192, 0, 64, 103)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_svf4w"]
+atlas = ExtResource("15_r8arv")
+region = Rect2(256, 0, 64, 103)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ddi0"]
+atlas = ExtResource("15_r8arv")
+region = Rect2(320, 0, 64, 103)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ancu"]
+atlas = ExtResource("15_r8arv")
+region = Rect2(384, 0, 64, 103)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g5av1"]
+atlas = ExtResource("15_r8arv")
+region = Rect2(448, 0, 64, 103)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gy3qq"]
+atlas = ExtResource("15_r8arv")
+region = Rect2(512, 0, 64, 103)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mjfpv"]
+atlas = ExtResource("15_r8arv")
+region = Rect2(576, 0, 64, 103)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yfff0"]
+atlas = ExtResource("15_r8arv")
+region = Rect2(640, 0, 64, 103)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c1nty"]
+atlas = ExtResource("15_r8arv")
+region = Rect2(704, 0, 64, 103)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k7mha"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s1ngv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ii35h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ipb7h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w4fbj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_svf4w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ddi0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ancu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g5av1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gy3qq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mjfpv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yfff0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c1nty")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_r8arv"]
+texture = ExtResource("12_uosqd")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSet" id="TileSet_s1ngv"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 5
+physics_layer_0/collision_mask = 5
+sources/0 = SubResource("TileSetAtlasSource_r8arv")
+
+[sub_resource type="Resource" id="Resource_1durq"]
+script = ExtResource("16_yfff0")
+Track = ExtResource("15_mjfpv")
+Layers = Array[int]([0])
+metadata/_custom_type_script = "uid://b7muttg58ok68"
+
+[sub_resource type="Resource" id="Resource_mjfpv"]
+script = ExtResource("20_g5av1")
+WaitTime = 5.0
+metadata/_custom_type_script = "uid://cc2lcqh2q0tkc"
+
+[sub_resource type="Resource" id="Resource_gy3qq"]
+script = ExtResource("21_g5av1")
+dialogue_resource = ExtResource("10_lx1xm")
+metadata/_custom_type_script = "uid://r2btvobf6xfi"
+
+[sub_resource type="Resource" id="Resource_q0o30"]
+script = ExtResource("20_yfff0")
+Layers = Array[int]([1])
+metadata/_custom_type_script = "uid://b02t0tfwvvipr"
+
+[sub_resource type="Resource" id="Resource_g5av1"]
+script = ExtResource("20_g5av1")
+WaitTime = 3.0
+metadata/_custom_type_script = "uid://cc2lcqh2q0tkc"
+
+[sub_resource type="Resource" id="Resource_k7mha"]
+script = ExtResource("21_mjfpv")
+TargetNode = NodePath("../SunMoonIntensity")
+MethodName = "TweenUpIntensity"
+metadata/_custom_type_script = "uid://txxjwjc3idrj"
+
+[sub_resource type="Resource" id="Resource_c1nty"]
+script = ExtResource("20_g5av1")
+WaitTime = 7.0
+metadata/_custom_type_script = "uid://cc2lcqh2q0tkc"
+
+[sub_resource type="Resource" id="Resource_yfff0"]
+script = ExtResource("23_gy3qq")
+TargetSceneName = "CS_TeccizExpo"
+transitionData = ExtResource("6_44n4o")
+metadata/_custom_type_script = "uid://cs40bma2wrj8c"
+
+[sub_resource type="Resource" id="Resource_ewj0k"]
+script = ExtResource("16_yfff0")
+Track = ExtResource("24_c1nty")
+Layers = Array[int]([1, 2])
+metadata/_custom_type_script = "uid://b7muttg58ok68"
 
 [node name="NanaDiesCutscene" type="Node2D" unique_id=385257095]
 z_index = 10
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1752684481]
+ignore_rotation = false
+position_smoothing_enabled = true
+rotation_smoothing_enabled = true
+script = ExtResource("1_r8arv")
+CameraShakeProfile = SubResource("Resource_ipb7h")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Camera2D" unique_id=1784624935]
+libraries/ = SubResource("AnimationLibrary_r83q0")
+autoplay = &"CameraWobble"
+speed_scale = 0.5
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="Camera2D" unique_id=1898500796]
+libraries/ = SubResource("AnimationLibrary_r83q0")
+autoplay = &"CameraTilt"
+speed_scale = 0.5
+
+[node name="CameraShake" type="Node" parent="Camera2D" unique_id=259370440]
+script = ExtResource("2_s1ngv")
+
+[node name="GPUParticles2D3" type="GPUParticles2D" parent="Camera2D" unique_id=2005429178]
+self_modulate = Color(1, 1, 1, 0.23137255)
+z_index = -1
+position = Vector2(42, 120)
+amount = 256
+texture = SubResource("NoiseTexture2D_r83q0")
+lifetime = 2.0
+preprocess = 3.0
+local_coords = true
+trail_enabled = true
+trail_lifetime = 6.47
+trail_sections = 12
+process_material = SubResource("ParticleProcessMaterial_r83q0")
+
+[node name="GPUParticles2D4" type="GPUParticles2D" parent="Camera2D" unique_id=19177225]
+self_modulate = Color(1, 1, 1, 0.23137255)
+z_index = -1
+position = Vector2(-31, 119)
+amount = 256
+texture = SubResource("NoiseTexture2D_r83q0")
+lifetime = 2.0
+preprocess = 3.0
+local_coords = true
+trail_enabled = true
+trail_lifetime = 6.47
+trail_sections = 12
+process_material = SubResource("ParticleProcessMaterial_r83q0")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Camera2D" unique_id=2108686176]
+self_modulate = Color(1, 1, 1, 0.23137255)
+z_index = -1
+position = Vector2(7, 112)
+amount = 512
+texture = SubResource("NoiseTexture2D_r83q0")
+lifetime = 3.0
+preprocess = 3.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_r83q0")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="Camera2D" unique_id=621503618]
+self_modulate = Color(1, 1, 1, 0.23137255)
+z_index = -1
+position = Vector2(1, 60)
+amount = 512
+texture = SubResource("NoiseTexture2D_r83q0")
+lifetime = 3.0
+preprocess = 3.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_f3xhw")
 
 [node name="Sky" type="Node2D" parent="." unique_id=1300415016]
+z_index = -2
 
-[node name="HorizonSky" type="Sprite2D" parent="Sky" unique_id=1839358509]
-position = Vector2(0, -66)
-texture = SubResource("GradientTexture2D_aaq75")
+[node name="HorizonSky" type="ColorRect" parent="Sky" unique_id=1668271209]
+offset_left = -1002.0
+offset_top = -1000.0
+offset_right = 998.0
+offset_bottom = 1000.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+color = Color(0.45490196, 0.49803922, 0.61960787, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sky/HorizonSky" unique_id=1911631714]
+libraries/ = SubResource("AnimationLibrary_lx1xm")
+autoplay = &"DayNight"
 
 [node name="Parallax2D2" type="Parallax2D" parent="Sky" unique_id=1989001567]
 scroll_offset = Vector2(0, 10)
@@ -108,33 +660,151 @@ position = Vector2(315, -54)
 scale = Vector2(0.09, 0.082)
 texture = ExtResource("1_hgkgc")
 
+[node name="Path2D" type="Path2D" parent="Sky" unique_id=785090170]
+curve = SubResource("Curve2D_m6xea")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Sky/Path2D" unique_id=173912597]
+position = Vector2(176, -174)
+rotation = -0.60413027
+rotates = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Sky/Path2D/PathFollow2D" unique_id=1064382160]
+texture = ExtResource("2_r83q0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sky/Path2D" unique_id=1462519736]
+libraries/ = SubResource("AnimationLibrary_lx1xm")
+autoplay = &"DayNightSunMoon"
+
+[node name="Path2D2" type="Path2D" parent="Sky" unique_id=1819469733]
+position = Vector2(0, 418.77)
+rotation = 3.1415927
+curve = SubResource("Curve2D_m6xea")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Sky/Path2D2" unique_id=570010789]
+position = Vector2(-434.66226, 314.15414)
+rotation = -0.60413027
+progress = 1000.6459
+rotates = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Sky/Path2D2/PathFollow2D" unique_id=1479967651]
+texture = ExtResource("3_qgew0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sky/Path2D2" unique_id=666648113]
+libraries/ = SubResource("AnimationLibrary_lx1xm")
+autoplay = &"Daynight2"
+
 [node name="Ground" type="Node2D" parent="." unique_id=556429785]
+visible = false
 
 [node name="HorizonGround" type="Sprite2D" parent="Ground" unique_id=20367424]
 position = Vector2(0, 134)
 texture = SubResource("GradientTexture2D_qgew0")
 
 [node name="Sprite2D" type="Sprite2D" parent="Ground" unique_id=138904310]
-position = Vector2(0, 134)
+position = Vector2(35, 324)
 texture = SubResource("NoiseTexture2D_gt0cv")
 
 [node name="Node" type="Node2D" parent="." unique_id=1330689290]
 z_index = 1
 
-[node name="Teccizlabcoat" type="Sprite2D" parent="Node" unique_id=265699855]
-z_index = 1
-position = Vector2(-136, 85)
-texture = ExtResource("2_jpvrk")
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Node" unique_id=965004495]
+position = Vector2(-145.56, 22.215)
+scale = Vector2(0.67, 0.67)
+sprite_frames = SubResource("SpriteFrames_0f1x2")
+autoplay = "default"
 
-[node name="HurtFromBehind" type="Sprite2D" parent="Node" unique_id=1982141837]
-position = Vector2(-79, 96)
-texture = ExtResource("3_k02gr")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node" unique_id=36868599]
+position = Vector2(-113.56, 30.215)
+scale = Vector2(0.67, 0.67)
+sprite_frames = SubResource("SpriteFrames_k7mha")
+autoplay = "default"
 
 [node name="TlalocBad" type="Sprite2D" parent="Node" unique_id=912176749]
-position = Vector2(-192, 91)
+position = Vector2(-188.56, 26.215)
+scale = Vector2(0.67, 0.67)
 texture = ExtResource("4_k02gr")
 
-[node name="CutscceneSceneSwitcher" type="Node" parent="." unique_id=896326600]
-script = ExtResource("5_m6xea")
-TargetSceneName = "CS_TeccizExpo"
-transitionData = ExtResource("6_44n4o")
+[node name="RoomTiles" type="TileMapLayer" parent="." unique_id=1771467032 groups=["RoomTiles"]]
+visible = false
+z_index = 5
+tile_map_data = PackedByteArray("AAD3//v/AAAAAAAAAAD3//z/AAAAAAAAAAD3//3/AAAAAAAAAAD3//7/AAAAAAAAAAD3////AAAAAAAAAAD3/wAAAAAAAAAAAAD3/wEAAAAAAAAAAAD3/wIAAAAAAAAAAAD4//v/AAAAAAAAAAD4//z/AAAAAAAAAAD4//3/AAAAAAAAAAD4//7/AAAAAAAAAAD4////AAAAAAAAAAD4/wAAAAAAAAAAAAD4/wEAAAAAAAAAAAD4/wIAAAAAAAAAAAD5//v/AAAAAAAAAAD5//z/AAAAAAAAAAD5//3/AAAAAAAAAAD5//7/AAAAAAAAAAD5////AAAAAAAAAAD5/wAAAAAAAAAAAAD5/wEAAAAAAAAAAAD5/wIAAAAAAAAAAAD6//v/AAAAAAAAAAD6//z/AAAAAAAAAAD6//3/AAAAAAAAAAD6//7/AAAAAAAAAAD6////AAAAAAAAAAD6/wAAAAAAAAAAAAD6/wEAAAAAAAAAAAD6/wIAAAAAAAAAAAD7//v/AAAAAAAAAAD7//z/AAAAAAAAAAD7//3/AAAAAAAAAAD7//7/AAAAAAAAAAD7////AAAAAAAAAAD7/wAAAAAAAAAAAAD7/wEAAAAAAAAAAAD7/wIAAAAAAAAAAAD8//v/AAAAAAAAAAD8//z/AAAAAAAAAAD8//3/AAAAAAAAAAD8//7/AAAAAAAAAAD8////AAAAAAAAAAD8/wAAAAAAAAAAAAD8/wEAAAAAAAAAAAD8/wIAAAAAAAAAAAD9//v/AAAAAAAAAAD9//z/AAAAAAAAAAD9//3/AAAAAAAAAAD9//7/AAAAAAAAAAD9////AAAAAAAAAAD9/wAAAAAAAAAAAAD9/wEAAAAAAAAAAAD9/wIAAAAAAAAAAAD+//v/AAAAAAAAAAD+//z/AAAAAAAAAAD+//3/AAAAAAAAAAD+//7/AAAAAAAAAAD+////AAAAAAAAAAD+/wAAAAAAAAAAAAD+/wEAAAAAAAAAAAD+/wIAAAAAAAAAAAD///v/AAAAAAAAAAD///z/AAAAAAAAAAD///3/AAAAAAAAAAD///7/AAAAAAAAAAD/////AAAAAAAAAAD//wAAAAAAAAAAAAD//wEAAAAAAAAAAAD//wIAAAAAAAAAAAAAAPv/AAAAAAAAAAAAAPz/AAAAAAAAAAAAAP3/AAAAAAAAAAAAAP7/AAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAABAPv/AAAAAAAAAAABAPz/AAAAAAAAAAABAP3/AAAAAAAAAAABAP7/AAAAAAAAAAABAP//AAAAAAAAAAABAAAAAAAAAAAAAAABAAEAAAAAAAAAAAABAAIAAAAAAAAAAAACAPv/AAAAAAAAAAACAPz/AAAAAAAAAAACAP3/AAAAAAAAAAACAP7/AAAAAAAAAAACAP//AAAAAAAAAAACAAAAAAAAAAAAAAACAAEAAAAAAAAAAAACAAIAAAAAAAAAAAADAPv/AAAAAAAAAAADAPz/AAAAAAAAAAADAP3/AAAAAAAAAAADAP7/AAAAAAAAAAADAP//AAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAAAAAAAAAADAAIAAAAAAAAAAAAEAPv/AAAAAAAAAAAEAPz/AAAAAAAAAAAEAP3/AAAAAAAAAAAEAP7/AAAAAAAAAAAEAP//AAAAAAAAAAAEAAAAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAIAAAAAAAAAAAAFAPv/AAAAAAAAAAAFAPz/AAAAAAAAAAAFAP3/AAAAAAAAAAAFAP7/AAAAAAAAAAAFAP//AAAAAAAAAAAFAAAAAAAAAAAAAAAFAAEAAAAAAAAAAAAFAAIAAAAAAAAAAAAGAPv/AAAAAAAAAAAGAPz/AAAAAAAAAAAGAP3/AAAAAAAAAAAGAP7/AAAAAAAAAAAGAP//AAAAAAAAAAAGAAAAAAAAAAAAAAAGAAEAAAAAAAAAAAAGAAIAAAAAAAAAAAAHAPv/AAAAAAAAAAAHAPz/AAAAAAAAAAAHAP3/AAAAAAAAAAAHAP7/AAAAAAAAAAAHAP//AAAAAAAAAAAHAAAAAAAAAAAAAAAHAAEAAAAAAAAAAAAHAAIAAAAAAAAAAAAIAPv/AAAAAAAAAAAIAPz/AAAAAAAAAAAIAP3/AAAAAAAAAAAIAP7/AAAAAAAAAAAIAP//AAAAAAAAAAAIAAAAAAAAAAAAAAAIAAEAAAAAAAAAAAAIAAIAAAAAAAAAAAAJAPv/AAAAAAAAAAAJAPz/AAAAAAAAAAAJAP3/AAAAAAAAAAAJAP7/AAAAAAAAAAAJAP//AAAAAAAAAAAJAAAAAAAAAAAAAAAJAAEAAAAAAAAAAAAJAAIAAAAAAAAAAAD3//r/AAAAAAAAAAD4//r/AAAAAAAAAAD5//r/AAAAAAAAAAD6//r/AAAAAAAAAAD7//r/AAAAAAAAAAD8//r/AAAAAAAAAAD9//r/AAAAAAAAAAD+//r/AAAAAAAAAAD///r/AAAAAAAAAAAAAPr/AAAAAAAAAAABAPr/AAAAAAAAAAACAPr/AAAAAAAAAAADAPr/AAAAAAAAAAAEAPr/AAAAAAAAAAAFAPr/AAAAAAAAAAAGAPr/AAAAAAAAAAAHAPr/AAAAAAAAAAAIAPr/AAAAAAAAAAAJAPr/AAAAAAAAAAD3//j/AAAAAAAAAAD3//n/AAAAAAAAAAD4//j/AAAAAAAAAAD4//n/AAAAAAAAAAD5//j/AAAAAAAAAAD5//n/AAAAAAAAAAD6//j/AAAAAAAAAAD6//n/AAAAAAAAAAD7//j/AAAAAAAAAAD7//n/AAAAAAAAAAD8//j/AAAAAAAAAAD8//n/AAAAAAAAAAD9//j/AAAAAAAAAAD9//n/AAAAAAAAAAD+//j/AAAAAAAAAAD+//n/AAAAAAAAAAD///j/AAAAAAAAAAD///n/AAAAAAAAAAAAAPj/AAAAAAAAAAAAAPn/AAAAAAAAAAABAPj/AAAAAAAAAAABAPn/AAAAAAAAAAACAPj/AAAAAAAAAAACAPn/AAAAAAAAAAADAPj/AAAAAAAAAAADAPn/AAAAAAAAAAAEAPj/AAAAAAAAAAAEAPn/AAAAAAAAAAAFAPj/AAAAAAAAAAAFAPn/AAAAAAAAAAAGAPj/AAAAAAAAAAAGAPn/AAAAAAAAAAAHAPj/AAAAAAAAAAAHAPn/AAAAAAAAAAAIAPj/AAAAAAAAAAAIAPn/AAAAAAAAAAAJAPj/AAAAAAAAAAAJAPn/AAAAAAAAAAD3/wMAAAAAAAAAAAD3/wQAAAAAAAAAAAD3/wUAAAAAAAAAAAD4/wMAAAAAAAAAAAD4/wQAAAAAAAAAAAD4/wUAAAAAAAAAAAD5/wMAAAAAAAAAAAD5/wQAAAAAAAAAAAD5/wUAAAAAAAAAAAD6/wMAAAAAAAAAAAD6/wQAAAAAAAAAAAD6/wUAAAAAAAAAAAD7/wMAAAAAAAAAAAD7/wQAAAAAAAAAAAD7/wUAAAAAAAAAAAD8/wMAAAAAAAAAAAD8/wQAAAAAAAAAAAD8/wUAAAAAAAAAAAD9/wMAAAAAAAAAAAD9/wQAAAAAAAAAAAD9/wUAAAAAAAAAAAD+/wMAAAAAAAAAAAD+/wQAAAAAAAAAAAD+/wUAAAAAAAAAAAD//wMAAAAAAAAAAAD//wQAAAAAAAAAAAD//wUAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAABAAMAAAAAAAAAAAABAAQAAAAAAAAAAAABAAUAAAAAAAAAAAACAAMAAAAAAAAAAAACAAQAAAAAAAAAAAACAAUAAAAAAAAAAAADAAMAAAAAAAAAAAADAAQAAAAAAAAAAAADAAUAAAAAAAAAAAAEAAMAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAUAAAAAAAAAAAAFAAMAAAAAAAAAAAAFAAQAAAAAAAAAAAAFAAUAAAAAAAAAAAAGAAMAAAAAAAAAAAAGAAQAAAAAAAAAAAAGAAUAAAAAAAAAAAAHAAMAAAAAAAAAAAAHAAQAAAAAAAAAAAAHAAUAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAQAAAAAAAAAAAAIAAUAAAAAAAAAAAAJAAMAAAAAAAAAAAAJAAQAAAAAAAAAAAAJAAUAAAAAAAAAAAD0//j/AAAAAAAAAAD0//n/AAAAAAAAAAD0//r/AAAAAAAAAAD0//v/AAAAAAAAAAD0//z/AAAAAAAAAAD0//3/AAAAAAAAAAD0//7/AAAAAAAAAAD0////AAAAAAAAAAD0/wAAAAAAAAAAAAD0/wEAAAAAAAAAAAD0/wIAAAAAAAAAAAD0/wMAAAAAAAAAAAD0/wQAAAAAAAAAAAD0/wUAAAAAAAAAAAD1//j/AAAAAAAAAAD1//n/AAAAAAAAAAD1//r/AAAAAAAAAAD1//v/AAAAAAAAAAD1//z/AAAAAAAAAAD1//3/AAAAAAAAAAD1//7/AAAAAAAAAAD1////AAAAAAAAAAD1/wAAAAAAAAAAAAD1/wEAAAAAAAAAAAD1/wIAAAAAAAAAAAD1/wMAAAAAAAAAAAD1/wQAAAAAAAAAAAD1/wUAAAAAAAAAAAD2//j/AAAAAAAAAAD2//n/AAAAAAAAAAD2//r/AAAAAAAAAAD2//v/AAAAAAAAAAD2//z/AAAAAAAAAAD2//3/AAAAAAAAAAD2//7/AAAAAAAAAAD2////AAAAAAAAAAD2/wAAAAAAAAAAAAD2/wEAAAAAAAAAAAD2/wIAAAAAAAAAAAD2/wMAAAAAAAAAAAD2/wQAAAAAAAAAAAD2/wUAAAAAAAAAAAAKAPj/AAAAAAAAAAAKAPn/AAAAAAAAAAAKAPr/AAAAAAAAAAAKAPv/AAAAAAAAAAAKAPz/AAAAAAAAAAAKAP3/AAAAAAAAAAAKAP7/AAAAAAAAAAAKAP//AAAAAAAAAAAKAAAAAAAAAAAAAAAKAAEAAAAAAAAAAAAKAAIAAAAAAAAAAAAKAAMAAAAAAAAAAAAKAAQAAAAAAAAAAAAKAAUAAAAAAAAAAAALAPj/AAAAAAAAAAALAPn/AAAAAAAAAAALAPr/AAAAAAAAAAALAPv/AAAAAAAAAAALAPz/AAAAAAAAAAALAP3/AAAAAAAAAAALAP7/AAAAAAAAAAALAP//AAAAAAAAAAALAAAAAAAAAAAAAAALAAEAAAAAAAAAAAALAAIAAAAAAAAAAAALAAMAAAAAAAAAAAALAAQAAAAAAAAAAAALAAUAAAAAAAAAAAAMAPj/AAAAAAAAAAAMAPn/AAAAAAAAAAAMAPr/AAAAAAAAAAAMAPv/AAAAAAAAAAAMAPz/AAAAAAAAAAAMAP3/AAAAAAAAAAAMAP7/AAAAAAAAAAAMAP//AAAAAAAAAAAMAAAAAAAAAAAAAAAMAAEAAAAAAAAAAAAMAAIAAAAAAAAAAAAMAAMAAAAAAAAAAAAMAAQAAAAAAAAAAAAMAAUAAAAAAAAAAAD0/wYAAAAAAAAAAAD0/wcAAAAAAAAAAAD1/wYAAAAAAAAAAAD1/wcAAAAAAAAAAAD2/wYAAAAAAAAAAAD2/wcAAAAAAAAAAAD3/wYAAAAAAAAAAAD3/wcAAAAAAAAAAAD4/wYAAAAAAAAAAAD4/wcAAAAAAAAAAAD5/wYAAAAAAAAAAAD5/wcAAAAAAAAAAAD6/wYAAAAAAAAAAAD6/wcAAAAAAAAAAAD7/wYAAAAAAAAAAAD7/wcAAAAAAAAAAAD8/wYAAAAAAAAAAAD8/wcAAAAAAAAAAAD9/wYAAAAAAAAAAAD9/wcAAAAAAAAAAAD+/wYAAAAAAAAAAAD+/wcAAAAAAAAAAAD//wYAAAAAAAAAAAD//wcAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAABAAYAAAAAAAAAAAABAAcAAAAAAAAAAAACAAYAAAAAAAAAAAACAAcAAAAAAAAAAAADAAYAAAAAAAAAAAADAAcAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAYAAAAAAAAAAAAGAAcAAAAAAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAAAAAAAAAKAAYAAAAAAAAAAAAKAAcAAAAAAAAAAAALAAYAAAAAAAAAAAALAAcAAAAAAAAAAAAMAAYAAAAAAAAAAAAMAAcAAAAAAAAAAAD0/wgAAAAAAAAAAAD1/wgAAAAAAAAAAAD2/wgAAAAAAAAAAAD3/wgAAAAAAAAAAAD4/wgAAAAAAAAAAAD5/wgAAAAAAAAAAAD6/wgAAAAAAAAAAAD7/wgAAAAAAAAAAAD8/wgAAAAAAAAAAAD9/wgAAAAAAAAAAAD+/wgAAAAAAAAAAAD//wgAAAAAAAAAAAAAAAgAAAAAAAAAAAABAAgAAAAAAAAAAAACAAgAAAAAAAAAAAADAAgAAAAAAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAAKAAgAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAgAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_s1ngv")
+navigation_enabled = false
+script = ExtResource("13_f3xhw")
+
+[node name="Temple1" type="Sprite2D" parent="." unique_id=580349194]
+position = Vector2(1, 35)
+texture = ExtResource("14_f3xhw")
+
+[node name="GPUParticles2D3" type="GPUParticles2D" parent="." unique_id=635368297]
+self_modulate = Color(1, 1, 1, 0.23137255)
+z_index = 1
+position = Vector2(43, 60)
+amount = 256
+texture = SubResource("NoiseTexture2D_r83q0")
+lifetime = 2.0
+preprocess = 3.0
+local_coords = true
+trail_enabled = true
+trail_lifetime = 6.47
+trail_sections = 12
+process_material = SubResource("ParticleProcessMaterial_r83q0")
+
+[node name="GPUParticles2D4" type="GPUParticles2D" parent="." unique_id=483803537]
+self_modulate = Color(1, 1, 1, 0.23137255)
+z_index = 1
+position = Vector2(-30, 59)
+amount = 256
+texture = SubResource("NoiseTexture2D_r83q0")
+lifetime = 2.0
+preprocess = 3.0
+local_coords = true
+trail_enabled = true
+trail_lifetime = 6.47
+trail_sections = 12
+process_material = SubResource("ParticleProcessMaterial_r83q0")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=917399447]
+self_modulate = Color(1, 1, 1, 0.23137255)
+z_index = 1
+position = Vector2(8, 52)
+amount = 512
+texture = SubResource("NoiseTexture2D_r83q0")
+lifetime = 3.0
+preprocess = 3.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_r83q0")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="." unique_id=2065347959]
+self_modulate = Color(1, 1, 1, 0.23137255)
+z_index = 1
+position = Vector2(2, -68)
+amount = 512
+texture = SubResource("NoiseTexture2D_r83q0")
+lifetime = 3.0
+preprocess = 3.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_f3xhw")
+
+[node name="CutsceneSystem" type="Node" parent="." unique_id=1868630718]
+script = ExtResource("20_svf4w")
+CutsceneEventSequence = Array[ExtResource("21_7ancu")]([SubResource("Resource_1durq"), SubResource("Resource_mjfpv"), SubResource("Resource_gy3qq"), SubResource("Resource_q0o30"), SubResource("Resource_g5av1"), SubResource("Resource_k7mha"), SubResource("Resource_c1nty"), SubResource("Resource_yfff0"), SubResource("Resource_ewj0k")])
+
+[node name="SceneLoadCall" type="Node" parent="CutsceneSystem" unique_id=1160364260 node_paths=PackedStringArray("ObjectToCall")]
+script = ExtResource("11_lx1xm")
+ObjectToCall = NodePath("..")
+FunctionName = "StartCutscene"
+onreadyinstead = true
+
+[node name="SunMoonIntensity" type="Node" parent="." unique_id=1813716974 node_paths=PackedStringArray("SunAnimationPlayer", "MoonAnimationPlayer", "SkyAnimationPlayer", "CameraWobblePlayer", "CameraTiltPlayer", "ActiveCamera")]
+script = ExtResource("21_5ddi0")
+HowFuckedLevel = 0.01
+SunAnimationPlayer = NodePath("../Sky/Path2D/AnimationPlayer")
+MoonAnimationPlayer = NodePath("../Sky/Path2D2/AnimationPlayer")
+SkyAnimationPlayer = NodePath("../Sky/HorizonSky/AnimationPlayer")
+CameraWobblePlayer = NodePath("../Camera2D/AnimationPlayer")
+CameraTiltPlayer = NodePath("../Camera2D/AnimationPlayer2")
+ActiveCamera = NodePath("../Camera2D")
+
+[node name="Testing Cutscene Call Method" type="Node" parent="." unique_id=1730494693]
+script = ExtResource("25_yfff0")

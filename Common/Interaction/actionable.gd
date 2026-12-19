@@ -17,7 +17,7 @@ func action() -> void:
 			UnlimitedRulebook.got_on_the_talking_point.connect(players_on_the_point)
 
 func players_on_the_point():
-	DialogueManager.show_dialogue_balloon_scene(load("res://Dialogues/SpeechBubbies/dialogue_balloon.tscn"), dialogue_resource, dialogue_start)
+	ShowDialogue()
 	
 	if UnlimitedRulebook.player:
 		if is_instance_valid(UnlimitedRulebook.player):
@@ -27,3 +27,6 @@ func players_on_the_point():
 			var midpoint = (UnlimitedRulebook.player.global_position + global_position)/2 + Vector2(0, 0)
 			UnlimitedRulebook.cam.current_target = midpoint
 			UnlimitedRulebook.got_on_the_talking_point.disconnect(players_on_the_point)
+
+func ShowDialogue():
+	DialogueManager.show_dialogue_balloon_scene(load("res://Dialogues/SpeechBubbies/dialogue_balloon.tscn"), dialogue_resource, dialogue_start)

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AudioTrack" format=3 uid="uid://c5wtm7ttdvg1k"]
+
+[ext_resource type="AudioStream" uid="uid://dlg1ph7yklwro" path="res://Audio/Music/MusicFiles/Outcry.mp3" id="1_8j3or"]
+[ext_resource type="AudioStream" uid="uid://cgoof7pseln2h" path="res://Audio/Music/MusicFiles/Call.mp3" id="1_fv03g"]
+[ext_resource type="Script" uid="uid://u18nsylfik2c" path="res://AudioTrack.gd" id="1_k15rb"]
+
+[resource]
+script = ExtResource("1_k15rb")
+Layers = Array[AudioStream]([ExtResource("1_fv03g"), ExtResource("1_8j3or")])
+metadata/_custom_type_script = "uid://u18nsylfik2c"

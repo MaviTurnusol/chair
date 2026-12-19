@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="AudioTrack" format=3 uid="uid://dynjdehhcvik8"]
+
+[ext_resource type="Script" uid="uid://u18nsylfik2c" path="res://AudioTrack.gd" id="1_na05v"]
+[ext_resource type="AudioStream" uid="uid://cwve01yi4ff71" path="res://Audio/Music/MusicFiles/Our Place.mp3" id="1_nv1av"]
+
+[resource]
+script = ExtResource("1_na05v")
+Layers = Array[AudioStream]([ExtResource("1_nv1av"), null])
+metadata/_custom_type_script = "uid://u18nsylfik2c"
