@@ -7,8 +7,8 @@
 [ext_resource type="Script" uid="uid://btre1xiack35" path="res://Common/FX/CameraShake/camera_shake.gd" id="2_s1ngv"]
 [ext_resource type="Texture2D" uid="uid://d3lr2uas6ax8v" path="res://addons/dialogue_manager/assets/icon.svg" id="3_qgew0"]
 [ext_resource type="Texture2D" uid="uid://bpw7nkc56ku0j" path="res://Entities/Teccizlabcoat/teccizIdle-Sheet.png" id="4_f3xhw"]
-[ext_resource type="Texture2D" uid="uid://rmghv121cmw7" path="res://MADDIE/TlalocBad.png" id="4_k02gr"]
 [ext_resource type="Resource" uid="uid://c3efbeh1jkkdo" path="res://RoomsAndLevels/Transitions/CrashBlack1.tres" id="6_44n4o"]
+[ext_resource type="Texture2D" uid="uid://vopvv54743h5" path="res://Entities/Tlaloc/TlalocIdle1.png" id="9_c1nty"]
 [ext_resource type="Resource" uid="uid://d2c6ptunagxpp" path="res://Dialogues/Dialogue/OpeningCutscene/OpeneingCutscene1.dialogue" id="10_lx1xm"]
 [ext_resource type="Script" uid="uid://dj35x1kyxrbgs" path="res://Common/Helpers/OnSceneLoadCall.gd" id="11_lx1xm"]
 [ext_resource type="Texture2D" uid="uid://ckbrm8g1dbotl" path="res://TilemapExporter/GreyboxTiles/GreyboxTiles.png" id="12_uosqd"]
@@ -485,6 +485,35 @@ animations = [{
 "speed": 12.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_0f1x2"]
+atlas = ExtResource("9_c1nty")
+region = Rect2(0, 0, 64, 102)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k0som"]
+atlas = ExtResource("9_c1nty")
+region = Rect2(64, 0, 64, 102)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mlvb1"]
+atlas = ExtResource("9_c1nty")
+region = Rect2(128, 0, 64, 102)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i2xix"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0f1x2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k0som")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mlvb1")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_r8arv"]
 texture = ExtResource("12_uosqd")
 texture_region_size = Vector2i(32, 32)
@@ -516,6 +545,7 @@ metadata/_custom_type_script = "uid://r2btvobf6xfi"
 [sub_resource type="Resource" id="Resource_q0o30"]
 script = ExtResource("20_yfff0")
 Layers = Array[int]([1])
+fadeouttime = 8.0
 metadata/_custom_type_script = "uid://b02t0tfwvvipr"
 
 [sub_resource type="Resource" id="Resource_g5av1"]
@@ -719,10 +749,12 @@ scale = Vector2(0.67, 0.67)
 sprite_frames = SubResource("SpriteFrames_k7mha")
 autoplay = "default"
 
-[node name="TlalocBad" type="Sprite2D" parent="Node" unique_id=912176749]
-position = Vector2(-188.56, 26.215)
+[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="Node" unique_id=237146512]
+position = Vector2(-187, 27)
 scale = Vector2(0.67, 0.67)
-texture = ExtResource("4_k02gr")
+sprite_frames = SubResource("SpriteFrames_i2xix")
+autoplay = "default"
+frame_progress = 0.79237694
 
 [node name="RoomTiles" type="TileMapLayer" parent="." unique_id=1771467032 groups=["RoomTiles"]]
 visible = false

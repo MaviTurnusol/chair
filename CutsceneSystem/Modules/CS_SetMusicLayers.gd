@@ -6,5 +6,8 @@ func DoAction():
 
 @export var Layers : Array[int] = [-1]
 
+@export var fadeouttime : float = 1 
+@export var fadeintime : float = 1
+
 func SetTrackLayers():
-	AudioSystem.GetActiveTrack().SetLayers(Layers)
+	AudioSystem.GetActiveTrack().SetLayers(Layers,fadeouttime,fadeintime)

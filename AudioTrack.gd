@@ -40,32 +40,32 @@ func PlayTrack(FromWhere : float=0,WhichLayers : Array[int]=[-1]):
 	for layer in WhichLayers:
 		AudioPlayers[layer].play(FromWhere)
 
-func SetLayers(WhichLayers : Array[int]=[-1]):
+func SetLayers(WhichLayers : Array[int]=[-1],fadeouttime : float = 1, fadeintime : float = 1):
 	var getpos : float = InferPlaybackPosition()
 
 	for layer in WhichLayers:
-		AddLayerToPlaying(layer)
+		AddLayerToPlaying(layer,true,fadeintime)
 		for idx in range(0,AudioPlayers.size()-1):
 			if(!idx in WhichLayers):
-				RemoveLayerFromPlaying(idx)
+				RemoveLayerFromPlaying(idx,true,fadeouttime)
 
 
-func AddLayerToPlaying(_layer : int,DoFade:bool = true):
+func AddLayerToPlaying(_layer : int,DoFade:bool = true,timetofade : float =1):
 	AudioPlayers[_layer].play(InferPlaybackPosition())
 	print("Track " + str(_layer) + " Added")
 	if(DoFade):
 		var ref = AudioPlayers[_layer]
 		ref.volume_db = -48
 		var FadeIn : Tween = AudioSystem.create_tween()
-		FadeIn.tween_property(ref,"volume_db",0,1)
+		FadeIn.tween_property(ref,"volume_db",0,timetofade)
 
-func RemoveLayerFromPlaying(_layer : int,DoFade:bool = true):
+func RemoveLayerFromPlaying(_layer : int,DoFade:bool = true,timetofade : float =1):
 	print("Track " + str(_layer) + " Removed")
 	if(DoFade):
 		var ref = AudioPlayers[_layer]
 		ref.volume_db = 0
 		var FadeIn : Tween = AudioSystem.create_tween()
-		FadeIn.tween_property(ref,"volume_db",-48,1)
+		FadeIn.tween_property(ref,"volume_db",-48,timetofade)
 		FadeIn.finished.connect(ref.stop)
 	else:
 		AudioPlayers[_layer].stop()
@@ -82,7 +82,8 @@ func AddEffect(NewEffect : AudioEffect):
 
 func Destroy():
 	for AP in AudioPlayers:
-		AP.queue_free()
+		if(is_instance_valid(AP)):
+			AP.queue_free()
 	ClearAudioFX()
 
 func ClearAudioFX():

@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cqh873l2h3mlk"]
 
+[ext_resource type="Texture2D" uid="uid://uice2vrimi4a" path="res://Environments/Placeholder/spongebobtimecard.png" id="1_3q42t"]
 [ext_resource type="Script" uid="uid://n46n8mn0pj2l" path="res://Common/Helpers/TypeMe.gd" id="1_8gwtn"]
 [ext_resource type="Script" uid="uid://chylvsc88ajmv" path="res://Common/Helpers/CutsceneSwitcher.gd" id="2_xws4r"]
 [ext_resource type="Resource" uid="uid://c3efbeh1jkkdo" path="res://RoomsAndLevels/Transitions/CrashBlack1.tres" id="3_dd3ed"]
@@ -27,6 +28,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
+
+[node name="ColorRect2" type="TextureRect" parent="CanvasLayer/Control" unique_id=2108918638]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_3q42t")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Control" unique_id=1474664720]
 layout_mode = 1
