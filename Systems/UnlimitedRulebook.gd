@@ -26,8 +26,9 @@ var stamina_bar
 #0: Character Name, 1: Textbox Color
 var char_archive = {
 	"hatsunemiku": ["Hatsune Miku", "94d0cc"],
-	"flowerguyy": ["Flower Guyy", "b58dd6"],
-	"nana": ["Nanāhuātzin","FF0000"],
+	"Xochitl": ["Xochi", "b58dd6"],
+	"Nanāhuātzin": ["Nana","FF0000"],
+	"Tecciztecatl" : ["Tecciz","00FF00"],
 }
 
 var AmmoCounts : Dictionary[AmmoTypes,int]
