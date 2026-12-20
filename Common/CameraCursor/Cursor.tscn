@@ -78,6 +78,7 @@ animations = [{
 
 [node name="Cursor" type="CanvasLayer" unique_id=1113554543]
 process_mode = 3
+layer = 101
 script = ExtResource("1_kc6ch")
 
 [node name="mouser" type="Marker2D" parent="." unique_id=1527742927]

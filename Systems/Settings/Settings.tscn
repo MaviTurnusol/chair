@@ -14,6 +14,7 @@ process_mode = 3
 script = ExtResource("1_ajxtv")
 
 [node name="SettingsCanvasLayer" type="CanvasLayer" parent="." unique_id=629402265]
+layer = 100
 visible = false
 
 [node name="settingscontrol" type="Control" parent="SettingsCanvasLayer" unique_id=363449170]
@@ -25,6 +26,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="SettingsCanvasLayer/settingscontrol" unique_id=434551759]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09411765, 0.09803922, 0.08235294, 0.78431374)
 
 [node name="Volume" type="Control" parent="SettingsCanvasLayer/settingscontrol" unique_id=2025636501]
 anchors_preset = 0
