@@ -61,6 +61,17 @@ func _process(delta: float) -> void:
 		TimeSinceShot += delta
 	else:
 		AttackSigmaDelta += delta
+		for meleesfx in CurrentAttack.SFXPoints:
+			if(meleesfx.timepoint <= AttackSigmaDelta):
+				if(!meleesfx.hasPlayed):
+					meleesfx.hasPlayed = true
+					
+					var newaudioplayer : AudioStreamPlayer = AudioStreamPlayer.new()
+					newaudioplayer.bus = "SFXMaster"
+					newaudioplayer.stream = meleesfx.stream
+					newaudioplayer.autoplay = true
+					add_child(newaudioplayer)
+					newaudioplayer.finished.connect(DestroySoundEffectPlayer.bind(newaudioplayer))
 		
 		CurrentAttack.BodyAttackPathFollow.progress_ratio = CurrentAttack.BodyPositionInPathOverAttackTime.sample_baked(AttackSigmaDelta)/(CurrentAttack.WindUpTime+CurrentAttack.RecoveryTime+CurrentAttack.AttackTime)
 		if(AttackSigmaDelta<CurrentAttack.WindUpTime+CurrentAttack.RecoveryTime+CurrentAttack.AttackTime):
@@ -117,6 +128,7 @@ func CheckIfCanShoot():
 
 func Shoot():
 	#print(AttackIndex)
+	CurrentAttack.UpdateSFXPoints()
 	CurrentAttack.Hit_Box.harmed.connect(HitTarget)
 	CurrentAttack.Hit_Box.OnHitFX = CurrentAttack.OnHitFX
 	TimeSinceShot = 0
@@ -198,3 +210,8 @@ func HitTarget(dmg):
 
 func CycleAttack(towhichattack : int):
 	CurrentAttack = Attacks[towhichattack]
+
+func DestroySoundEffectPlayer(which : AudioStreamPlayer2D):
+	if(!which.playing):
+		which.queue_free()
+		pass

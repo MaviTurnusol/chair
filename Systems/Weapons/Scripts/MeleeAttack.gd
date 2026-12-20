@@ -22,6 +22,12 @@ class_name MeleeAttack
 
 @export var StaminaCost : float = 0.0
 
+@export var SFXPoints : Array[MeleeSFX]
+func UpdateSFXPoints():
+	for i in SFXPoints:
+		i.hasPlayed = false
+
+
 @export_category("On Hit FX")
 @export var OnHitFX : Array[StatusEffect]
 
