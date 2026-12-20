@@ -14,6 +14,7 @@ var jumpVelocity = -440.0
 @onready var inventory_mator := $PlayerInventory/PlayerInventoryDisplayer/AnimationPlayer
 
 @onready var stamina_component : StaminaCompMav = $StaminaComponent2
+@onready var actionable_finder : ActionableFinder = $ActionableFinder
 
 var dir = 1.0
 

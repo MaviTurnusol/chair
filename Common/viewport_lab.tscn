@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://cwg1g1gt31luv" path="res://Common/stamina_display.gd" id="14_1n6ed"]
 [ext_resource type="Script" uid="uid://dgfhr5513mehw" path="res://Common/PlayerAmmoCountDisplayer.gd" id="14_t3jq8"]
 [ext_resource type="Shader" uid="uid://cy1sbc26lcbgq" path="res://Common/FX/Shaders/Posterize.gdshader" id="15_cgfrk"]
+[ext_resource type="Script" uid="uid://j46bwc073pnb" path="res://Common/PlayerPromptHud.gd" id="16_yihwo"]
 
 [sub_resource type="Gradient" id="Gradient_pem85"]
 interpolation_mode = 1
@@ -275,6 +276,25 @@ theme_override_font_sizes/font_size = 60
 text = "asd"
 script = ExtResource("14_t3jq8")
 AmmoType = 1
+
+[node name="PromptLabel" type="Control" parent="PlayerHud" unique_id=1269129857]
+layout_mode = 3
+anchors_preset = 0
+offset_top = 932.0
+offset_right = 800.0
+offset_bottom = 1082.0
+script = ExtResource("16_yihwo")
+
+[node name="Label" type="Label" parent="PlayerHud/PromptLabel" unique_id=1496666491]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 93.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
 
 [node name="FullScreenFX" type="CanvasLayer" parent="." unique_id=1447701788]
 visible = false

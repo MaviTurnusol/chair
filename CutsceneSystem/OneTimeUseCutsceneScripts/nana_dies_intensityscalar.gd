@@ -5,7 +5,7 @@ extends Node
 @export var SunAnimationPlayer : AnimationPlayer
 @export var MoonAnimationPlayer : AnimationPlayer#
 @export var SkyAnimationPlayer : AnimationPlayer#
-
+@export var SkyAnimationPlayer2 : AnimationPlayer#
 @export var CameraWobblePlayer : AnimationPlayer
 @export var CameraTiltPlayer : AnimationPlayer
 
@@ -16,6 +16,8 @@ func _process(delta: float) -> void:
 	SunAnimationPlayer.speed_scale = 1*HowFuckedLevel 
 	MoonAnimationPlayer.speed_scale = 1*HowFuckedLevel 
 	SkyAnimationPlayer.speed_scale = 1*HowFuckedLevel
+	SkyAnimationPlayer2.speed_scale = 1*HowFuckedLevel
+	
 	
 	CameraWobblePlayer.speed_scale = 0.25*HowFuckedLevel
 	CameraTiltPlayer.speed_scale = 0.25*HowFuckedLevel

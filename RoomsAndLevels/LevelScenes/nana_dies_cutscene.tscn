@@ -3,11 +3,12 @@
 [ext_resource type="Texture2D" uid="uid://cra7se8f2piie" path="res://Environments/BusOutSprites/temporarynana.png" id="1_hgkgc"]
 [ext_resource type="Script" uid="uid://8nquyrt544j" path="res://Common/FX/CameraShake/camerashake.gd" id="1_r8arv"]
 [ext_resource type="Script" uid="uid://cnnsxsyeb6e03" path="res://Common/FX/CameraShake/shake_profile.gd" id="2_ii35h"]
-[ext_resource type="Texture2D" uid="uid://vcj75wysmexp" path="res://Environments/BusOutSprites/icon.svg" id="2_r83q0"]
 [ext_resource type="Script" uid="uid://btre1xiack35" path="res://Common/FX/CameraShake/camera_shake.gd" id="2_s1ngv"]
-[ext_resource type="Texture2D" uid="uid://d3lr2uas6ax8v" path="res://addons/dialogue_manager/assets/icon.svg" id="3_qgew0"]
 [ext_resource type="Texture2D" uid="uid://bpw7nkc56ku0j" path="res://Entities/Teccizlabcoat/teccizIdle-Sheet.png" id="4_f3xhw"]
+[ext_resource type="Texture2D" uid="uid://b1hdmje40fx65" path="res://MADDIE/parallax3spriteSheet.png" id="4_k7mha"]
+[ext_resource type="Texture2D" uid="uid://cvqlcd34t0jqn" path="res://MADDIE/sun.jpg" id="5_c1nty"]
 [ext_resource type="Resource" uid="uid://c3efbeh1jkkdo" path="res://RoomsAndLevels/Transitions/CrashBlack1.tres" id="6_44n4o"]
+[ext_resource type="Texture2D" uid="uid://b235a8f181s1j" path="res://MADDIE/crescent.png" id="6_c1nty"]
 [ext_resource type="Texture2D" uid="uid://vopvv54743h5" path="res://Entities/Tlaloc/TlalocIdle1.png" id="9_c1nty"]
 [ext_resource type="Resource" uid="uid://d2c6ptunagxpp" path="res://Dialogues/Dialogue/OpeningCutscene/OpeneingCutscene1.dialogue" id="10_lx1xm"]
 [ext_resource type="Script" uid="uid://dj35x1kyxrbgs" path="res://Common/Helpers/OnSceneLoadCall.gd" id="11_lx1xm"]
@@ -211,6 +212,23 @@ tracks/0/keys = {
 "values": [0.0, 0.5, 1.0]
 }
 
+[sub_resource type="Animation" id="Animation_k7mha"]
+resource_name = "DayNight_2"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.1333334, 2.47, 3.5, 3.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
 [sub_resource type="Animation" id="Animation_d1q28"]
 resource_name = "Daynight2"
 length = 5.0
@@ -266,11 +284,24 @@ tracks/2/keys = {
 "update": 0,
 "values": [0.34928566]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_lx1xm"]
 _data = {
 &"DayNight": SubResource("Animation_qgew0"),
 &"DayNightSunMoon": SubResource("Animation_lx1xm"),
+&"DayNight_2": SubResource("Animation_k7mha"),
 &"Daynight2": SubResource("Animation_d1q28"),
 &"RESET": SubResource("Animation_gt0cv")
 }
@@ -664,6 +695,19 @@ color = Color(0.45490196, 0.49803922, 0.61960787, 1)
 libraries/ = SubResource("AnimationLibrary_lx1xm")
 autoplay = &"DayNight"
 
+[node name="HorizonSky2" type="TextureRect" parent="Sky" unique_id=2036597837]
+offset_left = -1927.0
+offset_top = -968.0
+offset_right = 1913.0
+offset_bottom = 1032.0
+scale = Vector2(0.35, 0.35)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("4_k7mha")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sky/HorizonSky2" unique_id=1955805133]
+libraries/ = SubResource("AnimationLibrary_lx1xm")
+autoplay = &"DayNight_2"
+
 [node name="Parallax2D2" type="Parallax2D" parent="Sky" unique_id=1989001567]
 scroll_offset = Vector2(0, 10)
 repeat_size = Vector2(1280, 0)
@@ -699,7 +743,8 @@ rotation = -0.60413027
 rotates = false
 
 [node name="Sprite2D" type="Sprite2D" parent="Sky/Path2D/PathFollow2D" unique_id=1064382160]
-texture = ExtResource("2_r83q0")
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("5_c1nty")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Sky/Path2D" unique_id=1462519736]
 libraries/ = SubResource("AnimationLibrary_lx1xm")
@@ -717,7 +762,9 @@ progress = 1000.6459
 rotates = false
 
 [node name="Sprite2D" type="Sprite2D" parent="Sky/Path2D2/PathFollow2D" unique_id=1479967651]
-texture = ExtResource("3_qgew0")
+rotation = -2.6179938
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_c1nty")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Sky/Path2D2" unique_id=666648113]
 libraries/ = SubResource("AnimationLibrary_lx1xm")
@@ -828,12 +875,13 @@ ObjectToCall = NodePath("..")
 FunctionName = "StartCutscene"
 onreadyinstead = true
 
-[node name="SunMoonIntensity" type="Node" parent="." unique_id=1813716974 node_paths=PackedStringArray("SunAnimationPlayer", "MoonAnimationPlayer", "SkyAnimationPlayer", "CameraWobblePlayer", "CameraTiltPlayer", "ActiveCamera")]
+[node name="SunMoonIntensity" type="Node" parent="." unique_id=1813716974 node_paths=PackedStringArray("SunAnimationPlayer", "MoonAnimationPlayer", "SkyAnimationPlayer", "SkyAnimationPlayer2", "CameraWobblePlayer", "CameraTiltPlayer", "ActiveCamera")]
 script = ExtResource("21_5ddi0")
 HowFuckedLevel = 0.01
 SunAnimationPlayer = NodePath("../Sky/Path2D/AnimationPlayer")
 MoonAnimationPlayer = NodePath("../Sky/Path2D2/AnimationPlayer")
 SkyAnimationPlayer = NodePath("../Sky/HorizonSky/AnimationPlayer")
+SkyAnimationPlayer2 = NodePath("../Sky/HorizonSky2/AnimationPlayer")
 CameraWobblePlayer = NodePath("../Camera2D/AnimationPlayer")
 CameraTiltPlayer = NodePath("../Camera2D/AnimationPlayer2")
 ActiveCamera = NodePath("../Camera2D")

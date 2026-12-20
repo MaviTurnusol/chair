@@ -12,9 +12,9 @@ var selectidx : int = 0
 var IsSelectingFromPrompts : bool = false
 
 var CanAction : bool = true
+
+var targ : Array
 func _unhandled_input(event: InputEvent) -> void:
-	
-	
 	if event.is_action_pressed(&"interact"):
 		get_tree().root.get_viewport().set_input_as_handled()
 		if(!IsSelectingFromPrompts):
@@ -22,11 +22,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 		var actionables : Array#= get_overlapping_areas()
 		var foundactionables = get_overlapping_areas()
+		
 		for i in foundactionables:
 			if(i.has_method("action")):
 				actionables.append(i)
-		
-		print(actionables)
+		targ = actionables
 		
 		if actionables.size() > 0:
 			if(actionables.size()==1||IsSelectingFromPrompts):
@@ -81,3 +81,27 @@ func _input(event: InputEvent) -> void:
 
 func _ready() -> void:
 	SelectArrow.visible = false
+	area_entered.connect(a_area_entered)
+	area_exited.connect(a_area_exited)
+
+var actionablesinarea : Array
+
+func a_area_entered(area : Node):
+	var actionables : Array#= get_overlapping_areas()
+	var foundactionables = get_overlapping_areas()
+
+	for i in foundactionables:
+		if(i.has_method("action")):
+			actionables.append(i)
+	
+	actionablesinarea = actionables
+
+func a_area_exited(area :Node):
+	var actionables : Array#= get_overlapping_areas()
+	var foundactionables = get_overlapping_areas()
+
+	for i in foundactionables:
+		if(i.has_method("action")):
+			actionables.append(i)
+	
+	actionablesinarea = actionables
