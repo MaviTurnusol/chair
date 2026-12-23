@@ -88,6 +88,11 @@ func SetPromptToActionKey():
 		if(event is InputEventKey):
 			keyname = OS.get_keycode_string(event.physical_keycode)
 			prompt_label.text = keyname
+		elif(event is InputEventJoypadButton):
+			keyname =  UnlimitedRulebook.SurfaceButtonNames[event.button_index]
+			prompt_label.text = keyname
+		else:
+			prompt_label.text = "ur weird custom control"
 
 func action():
 	if(InteractObject == self):

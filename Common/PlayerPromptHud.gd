@@ -26,3 +26,8 @@ func GetActionKey():
 			keyname = OS.get_keycode_string(event.physical_keycode)
 			var actionkey : String = keyname
 			return actionkey
+		if(event is InputEventJoypadButton):
+			return UnlimitedRulebook.SurfaceButtonNames[event.button_index]
+
+		return "ur weird custom control"
+			

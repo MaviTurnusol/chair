@@ -58,18 +58,22 @@ func SetLabelToAction():
 						keyname = "MMB"
 			if(event is InputEventJoypadMotion):
 				event = event as InputEventJoypadMotion
-				if(event.axis == 0):
-					if(event.axis_value < 0):
-						keyname = "JS1_Left"
-					if(event.axis_value > 0):
-						keyname = "JS1_Right"
-				if(event.axis == 1):
-					if(event.axis_value < 0):
-						keyname = "JS1_Up"
-					if(event.axis_value > 0):
-						keyname = "JS1_Down"
+				var n_axis = event.axis
+				if(event.axis_value < 0):
+					if(n_axis%2 == 0):
+						keyname = "JS"+str(n_axis/2)+" Left"
+					if(n_axis%2 == 1):
+						keyname = "JS"+str(n_axis/2)+" Up"
+				if(event.axis_value > 0):
+					if(n_axis%2 == 0):
+						keyname = "JS"+str(n_axis/2)+" Right"
+					if(n_axis%2 == 1):
+						keyname = "JS"+str(n_axis/2)+ "Down"
 			if(event is InputEventJoypadButton):
-				keyname = "CONTROLLER BUTTON "
+				event = event as InputEventJoypadButton
+				#print(event.button_index)
+				keyname = "JP "+UnlimitedRulebook.SurfaceButtonNames[event.button_index]
+				#keyname = "CONTROLLER BUTTON "
 			start_rebind_button.text = keyname
 
 
