@@ -171,6 +171,14 @@ text = "ZXCV"
 script = ExtResource("4_qc3li")
 KeybindFilePath = "res://KeybindPresets/PLAT_Keybind.ini"
 
+[node name="PresetButton3" type="Button" parent="SettingsCanvasLayer/settingscontrol/Keys/KeyPresest" unique_id=1292476408]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 62
+text = "CTRL"
+script = ExtResource("4_qc3li")
+KeybindFilePath = "res://KeybindPresets/CTRL_Keykbind_Layout_1.ini"
+
 [node name="VBoxContainer" type="VBoxContainer" parent="SettingsCanvasLayer/settingscontrol/Keys" unique_id=304349773]
 layout_mode = 1
 anchors_preset = 15

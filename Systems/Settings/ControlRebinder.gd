@@ -44,9 +44,10 @@ func SetLabelToAction():
 		var keyname : String
 		for event in input_events:
 			if(event is InputEventKey):
-				keyname = OS.get_keycode_string(event.physical_keycode)
-				start_rebind_button.text = keyname
+					event = event as InputEventKey
+					keyname = OS.get_keycode_string(event.physical_keycode)
 			if(event is InputEventMouseButton):
+				event = event as InputEventMouseButton
 				keyname = "Mouse" + str(event.button_index)
 				match event.button_index:
 					1:
@@ -55,7 +56,21 @@ func SetLabelToAction():
 						keyname = "RMB"
 					3:
 						keyname = "MMB"
-				start_rebind_button.text = keyname
+			if(event is InputEventJoypadMotion):
+				event = event as InputEventJoypadMotion
+				if(event.axis == 0):
+					if(event.axis_value < 0):
+						keyname = "JS1_Left"
+					if(event.axis_value > 0):
+						keyname = "JS1_Right"
+				if(event.axis == 1):
+					if(event.axis_value < 0):
+						keyname = "JS1_Up"
+					if(event.axis_value > 0):
+						keyname = "JS1_Down"
+			if(event is InputEventJoypadButton):
+				keyname = "CONTROLLER BUTTON "
+			start_rebind_button.text = keyname
 
 
 func GetActionKeyFromDefs(WhatAction : String)-> String:
