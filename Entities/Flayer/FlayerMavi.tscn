@@ -13,12 +13,12 @@
 [ext_resource type="Texture2D" uid="uid://otdxqimcvvys" path="res://Entities/Flayer/Sprites/flayerHand.png" id="8_3u1mq"]
 [ext_resource type="PackedScene" uid="uid://dxe2xunoeds0f" path="res://Entities/PlayerXochi/States/Idle.tscn" id="8_ri8b3"]
 [ext_resource type="Script" uid="uid://bu4ajqfwda0u7" path="res://Entities/Flayer/States/Flayer_Idle.gd" id="9_3u1mq"]
-[ext_resource type="Script" path="res://Entities/Flayer/States/Flayer_Patrol.gd" id="10_acrc3"]
+[ext_resource type="Script" uid="uid://khh0ujcnlafr" path="res://Entities/Flayer/States/Flayer_Patrol.gd" id="10_acrc3"]
 [ext_resource type="PackedScene" uid="uid://drjyjbj4ap1pl" path="res://Entities/PlayerXochi/States/Walk.tscn" id="11_8c3hc"]
 [ext_resource type="Script" uid="uid://bao2r5o1kjm3x" path="res://Entities/Flayer/States/Flayer_Chase.gd" id="12_6q2t2"]
-[ext_resource type="Script" path="res://Entities/Flayer/States/Flayer_Attack.gd" id="13_dxwkt"]
-[ext_resource type="PackedScene" uid="uid://7yo7k04hjfge" path="res://Common/Stealth/eye_comp.tscn" id="14_re2oi"]
-[ext_resource type="PackedScene" uid="uid://bh71dpkape3xo" path="res://Common/Stealth/ear_comp.tscn" id="15_sunkl"]
+[ext_resource type="Script" uid="uid://3de6v5ppx7mo" path="res://Entities/Flayer/States/Flayer_Attack.gd" id="13_dxwkt"]
+[ext_resource type="PackedScene" uid="uid://7yo7k04hjfge" path="res://Systems/Stealth/eye_comp.tscn" id="14_re2oi"]
+[ext_resource type="PackedScene" uid="uid://bh71dpkape3xo" path="res://Systems/Stealth/ear_comp.tscn" id="15_sunkl"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_s3ler"]
 resource_local_to_scene = true

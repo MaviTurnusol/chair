@@ -27,6 +27,7 @@ StartItems = Array[ExtResource("3_cnfnm")]([ExtResource("4_xwsmt"), ExtResource(
 OwnerBody = NodePath("..")
 
 [node name="LockerInventoryDisplayer" type="CanvasLayer" parent="." unique_id=568854709 node_paths=PackedStringArray("_InventoryComponent")]
+layer = 2
 script = ExtResource("6_w7sn5")
 _InventoryComponent = NodePath("../InventoryComponent")
 

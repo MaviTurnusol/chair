@@ -9,7 +9,7 @@ func _ready() -> void:
 	CreateGroundedASTAR()
 	CreateFlightASTAR()
 	CreateFreeFlightASTAR()
-	#ViusaliseAstar(FreeFlight_ASTAR)
+	ViusaliseAstar(Grounded_ASTAR)
 	pass
 
 func CreateGroundedASTAR():
