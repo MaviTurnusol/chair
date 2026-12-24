@@ -12,6 +12,7 @@
 [ext_resource type="Theme" uid="uid://44ekro1icl8t" path="res://Dialogues/SpeechBubbies/colorlesstheme.tres" id="10_oq5t2"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/dialogue_responses_menu.gd" id="10_wbp80"]
 [ext_resource type="PackedScene" uid="uid://de1kjc2atwchw" path="res://Dialogues/SpeechBubbies/response_template.tscn" id="12_wb0qk"]
+[ext_resource type="Script" uid="uid://icywy1xmwnap" path="res://MADDIE/ControllerMakeGoNext.gd" id="13_nmpjj"]
 
 [sub_resource type="Animation" id="Animation_7hjy8"]
 length = 0.001
@@ -141,6 +142,7 @@ _data = {
 }
 
 [node name="DialogueBalloon" type="CanvasLayer" unique_id=1305944457]
+layer = 5
 script = ExtResource("1_tlfrf")
 dialogue_resource = ExtResource("2_2eq46")
 start_from_title = "start"
@@ -229,6 +231,7 @@ unique_name_in_owner = true
 clip_contents = false
 layout_mode = 2
 size_flags_vertical = 3
+focus_mode = 1
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.23529412)
 theme_override_constants/shadow_outline_size = 10
 theme_override_constants/shadow_offset_x = 0
@@ -291,6 +294,9 @@ autoplay = &"appear"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=19023753]
 unique_name_in_owner = true
+
+[node name="controllersupport" type="Node" parent="." unique_id=1324971380]
+script = ExtResource("13_nmpjj")
 
 [connection signal="gui_input" from="Balloon" to="." method="_on_balloon_gui_input"]
 [connection signal="response_selected" from="Balloon/ResponsesMenu" to="." method="_on_responses_menu_response_selected"]

@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://i4nblmy0glcm" path="res://Systems/Settings/Volume.gd" id="2_6ih6q"]
 [ext_resource type="PackedScene" uid="uid://c3l1lunehtnn2" path="res://Systems/Settings/ControlRebind.tscn" id="2_x37td"]
 [ext_resource type="Script" uid="uid://d3shg0myviu48" path="res://Systems/Settings/KeybindPresetButton.gd" id="4_qc3li"]
+[ext_resource type="Script" uid="uid://csxqhhgesbl3c" path="res://Systems/Settings/ControllerScrollableScrollbar.gd" id="5_73qvq"]
 [ext_resource type="Script" uid="uid://clbw834853auk" path="res://Localization/ForceLocale.gd" id="6_lug2x"]
 [ext_resource type="Script" uid="uid://dpxld4y7crmw1" path="res://Systems/Settings/QuitButton.gd" id="7_58h8k"]
 [ext_resource type="Script" uid="uid://blbtayhvujoft" path="res://Systems/Settings/BugReport.gd" id="8_jams6"]
@@ -112,6 +113,7 @@ horizontal_alignment = 1
 
 [node name="VoiceoverVolume" type="HSlider" parent="SettingsCanvasLayer/settingscontrol/Volume/VBoxContainer" unique_id=1989909709]
 layout_mode = 2
+focus_neighbor_bottom = NodePath("../../../Keys/VBoxContainer/ScrollContainer/GridContainer/ControlRebind2/StartRebind")
 max_value = 1.0
 step = 0.05
 
@@ -206,65 +208,87 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.23541039, 0.12895271, 0.09409664, 1)
 
-[node name="GridContainer" type="GridContainer" parent="SettingsCanvasLayer/settingscontrol/Keys/VBoxContainer" unique_id=1125857916]
+[node name="ScrollContainer" type="ScrollContainer" parent="SettingsCanvasLayer/settingscontrol/Keys/VBoxContainer" unique_id=1379202316]
+custom_minimum_size = Vector2(0, 620)
+layout_mode = 2
+focus_mode = 2
+script = ExtResource("5_73qvq")
+
+[node name="GridContainer" type="GridContainer" parent="SettingsCanvasLayer/settingscontrol/Keys/VBoxContainer/ScrollContainer" unique_id=1125857916]
 custom_minimum_size = Vector2(0, 500)
 layout_mode = 2
 columns = 2
 
-[node name="ControlRebind2" parent="SettingsCanvasLayer/settingscontrol/Keys/VBoxContainer/GridContainer" unique_id=2020197390 instance=ExtResource("2_x37td")]
+[node name="ControlRebind2" parent="SettingsCanvasLayer/settingscontrol/Keys/VBoxContainer/ScrollContainer/GridContainer" unique_id=2020197390 instance=ExtResource("2_x37td")]
 layout_mode = 2
 DisplayActionName = "Equip"
 RebindActionName = "equip"
 
-[node name="ControlRebind" parent="SettingsCanvasLayer/settingscontrol/Keys/VBoxContainer/GridContainer" unique_id=907569080 instance=ExtResource("2_x37td")]
+[node name="StartRebind" parent="SettingsCanvasLayer/settingscontrol/Keys/VBoxContainer/ScrollContainer/GridContainer/ControlRebind2" index="0" unique_id=1791073536]
+text = "R"
+
+[node name="ActionName" parent="SettingsCanvasLayer/settingscontrol/Keys/VBoxContainer/ScrollContainer/GridContainer/ControlRebind2" index="2" unique_id=1082169871]
+text = "Equip"
+
+[node name="ControlRebind" parent="SettingsCanvasLayer/settingscontrol/Keys/VBoxContainer/ScrollContainer/GridContainer" unique_id=907569080 instance=ExtResource("2_x37td")]
 layout_mode = 2
 DisplayActionName = "Roll"
 RebindActionName = "roll"
 
-[node name="ControlRebind3" parent="SettingsCanvasLayer/settingscontrol/Keys/VBoxContainer/GridContainer" unique_id=954384278 instance=ExtResource("2_x37td")]
+[node name="ControlRebind3" parent="SettingsCanvasLayer/settingscontrol/Keys/VBoxContainer/ScrollContainer/GridContainer" unique_id=954384278 instance=ExtResource("2_x37td")]
 layout_mode = 2
 DisplayActionName = "Left"
 RebindActionName = "left"
 
-[node name="ControlRebind4" parent="SettingsCanvasLayer/settingscontrol/Keys/VBoxContainer/GridContainer" unique_id=204027290 instance=ExtResource("2_x37td")]
+[node name="ControlRebind4" parent="SettingsCanvasLayer/settingscontrol/Keys/VBoxContainer/ScrollContainer/GridContainer" unique_id=204027290 instance=ExtResource("2_x37td")]
 layout_mode = 2
 DisplayActionName = "Right"
 RebindActionName = "right"
 
-[node name="ControlRebind5" parent="SettingsCanvasLayer/settingscontrol/Keys/VBoxContainer/GridContainer" unique_id=1984564771 instance=ExtResource("2_x37td")]
+[node name="ControlRebind5" parent="SettingsCanvasLayer/settingscontrol/Keys/VBoxContainer/ScrollContainer/GridContainer" unique_id=1984564771 instance=ExtResource("2_x37td")]
 layout_mode = 2
 DisplayActionName = "Attack"
 RebindActionName = "attack"
 
-[node name="ControlRebind6" parent="SettingsCanvasLayer/settingscontrol/Keys/VBoxContainer/GridContainer" unique_id=1650879858 instance=ExtResource("2_x37td")]
+[node name="ControlRebind6" parent="SettingsCanvasLayer/settingscontrol/Keys/VBoxContainer/ScrollContainer/GridContainer" unique_id=1650879858 instance=ExtResource("2_x37td")]
 layout_mode = 2
 DisplayActionName = "Parry"
 RebindActionName = "Parry"
 
-[node name="ControlRebind7" parent="SettingsCanvasLayer/settingscontrol/Keys/VBoxContainer/GridContainer" unique_id=1947044715 instance=ExtResource("2_x37td")]
+[node name="ControlRebind7" parent="SettingsCanvasLayer/settingscontrol/Keys/VBoxContainer/ScrollContainer/GridContainer" unique_id=1947044715 instance=ExtResource("2_x37td")]
 layout_mode = 2
 DisplayActionName = "Swap Tool"
 RebindActionName = "cyclenextweapon"
 
-[node name="ControlRebind8" parent="SettingsCanvasLayer/settingscontrol/Keys/VBoxContainer/GridContainer" unique_id=1109655499 instance=ExtResource("2_x37td")]
+[node name="ControlRebind8" parent="SettingsCanvasLayer/settingscontrol/Keys/VBoxContainer/ScrollContainer/GridContainer" unique_id=1109655499 instance=ExtResource("2_x37td")]
 layout_mode = 2
 DisplayActionName = "Jump"
 RebindActionName = "jump"
 
-[node name="ControlRebind9" parent="SettingsCanvasLayer/settingscontrol/Keys/VBoxContainer/GridContainer" unique_id=204466527 instance=ExtResource("2_x37td")]
+[node name="ControlRebind9" parent="SettingsCanvasLayer/settingscontrol/Keys/VBoxContainer/ScrollContainer/GridContainer" unique_id=204466527 instance=ExtResource("2_x37td")]
 layout_mode = 2
 DisplayActionName = "Interact"
 RebindActionName = "interact"
 
-[node name="ControlRebind10" parent="SettingsCanvasLayer/settingscontrol/Keys/VBoxContainer/GridContainer" unique_id=1576504133 instance=ExtResource("2_x37td")]
+[node name="ControlRebind10" parent="SettingsCanvasLayer/settingscontrol/Keys/VBoxContainer/ScrollContainer/GridContainer" unique_id=1576504133 instance=ExtResource("2_x37td")]
 layout_mode = 2
 DisplayActionName = "Rotate"
 RebindActionName = "RotateItem"
 
-[node name="ControlRebind11" parent="SettingsCanvasLayer/settingscontrol/Keys/VBoxContainer/GridContainer" unique_id=463576235 instance=ExtResource("2_x37td")]
+[node name="ControlRebind11" parent="SettingsCanvasLayer/settingscontrol/Keys/VBoxContainer/ScrollContainer/GridContainer" unique_id=463576235 instance=ExtResource("2_x37td")]
 layout_mode = 2
 DisplayActionName = "Sprint"
 RebindActionName = "shift"
+
+[node name="ControlRebind12" parent="SettingsCanvasLayer/settingscontrol/Keys/VBoxContainer/ScrollContainer/GridContainer" unique_id=1095886346 instance=ExtResource("2_x37td")]
+layout_mode = 2
+DisplayActionName = "Settings"
+RebindActionName = "Settings"
+
+[node name="ControlRebind13" parent="SettingsCanvasLayer/settingscontrol/Keys/VBoxContainer/ScrollContainer/GridContainer" unique_id=1577153687 instance=ExtResource("2_x37td")]
+layout_mode = 2
+DisplayActionName = "Inventory"
+RebindActionName = "InventoryToggle"
 
 [node name="Languages" type="Control" parent="SettingsCanvasLayer/settingscontrol" unique_id=1893101683]
 layout_mode = 1
@@ -462,3 +486,5 @@ text = "Click to submit bug report"
 [node name="AcceptDialog" type="AcceptDialog" parent="SettingsCanvasLayer/settingscontrol/BUG REPORTER" unique_id=1955976517]
 dialog_text = "Bug Report Submitted Successfully!
 Thank you very much :)!!"
+
+[editable path="SettingsCanvasLayer/settingscontrol/Keys/VBoxContainer/ScrollContainer/GridContainer/ControlRebind2"]

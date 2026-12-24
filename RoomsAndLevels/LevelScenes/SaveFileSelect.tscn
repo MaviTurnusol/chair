@@ -72,6 +72,8 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 8.0
 grow_horizontal = 2
+focus_neighbor_right = NodePath("../../SaveSlot2/LoadSave")
+focus_neighbor_bottom = NodePath("../ClearSave")
 theme_override_font_sizes/font_size = 67
 text = "Create / Load"
 
@@ -84,6 +86,8 @@ anchor_bottom = 1.0
 offset_top = -150.0
 offset_right = 150.0
 grow_vertical = 0
+focus_neighbor_top = NodePath("../LoadSave")
+focus_neighbor_right = NodePath("../../SaveSlot2/ClearSave")
 theme_override_font_sizes/font_size = 44
 text = "Clear"
 
@@ -140,6 +144,9 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 8.0
 grow_horizontal = 2
+focus_neighbor_left = NodePath("../../SaveSlot/LoadSave")
+focus_neighbor_right = NodePath("../../SaveSlot3/LoadSave")
+focus_neighbor_bottom = NodePath("../ClearSave")
 theme_override_font_sizes/font_size = 67
 text = "Create / Load"
 
@@ -152,6 +159,9 @@ anchor_bottom = 1.0
 offset_top = -150.0
 offset_right = 150.0
 grow_vertical = 0
+focus_neighbor_left = NodePath("../../SaveSlot/ClearSave")
+focus_neighbor_top = NodePath("../LoadSave")
+focus_neighbor_right = NodePath("../../SaveSlot3/ClearSave")
 theme_override_font_sizes/font_size = 44
 text = "Clear"
 
@@ -208,6 +218,8 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 8.0
 grow_horizontal = 2
+focus_neighbor_left = NodePath("../../SaveSlot2/LoadSave")
+focus_neighbor_bottom = NodePath("../ClearSave")
 theme_override_font_sizes/font_size = 67
 text = "Create / Load"
 
@@ -220,6 +232,8 @@ anchor_bottom = 1.0
 offset_top = -150.0
 offset_right = 150.0
 grow_vertical = 0
+focus_neighbor_left = NodePath("../../SaveSlot2/ClearSave")
+focus_neighbor_top = NodePath("../LoadSave")
 theme_override_font_sizes/font_size = 44
 text = "Clear"
 

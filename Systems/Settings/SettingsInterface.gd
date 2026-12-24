@@ -18,6 +18,8 @@ func ShowSettings():
 	settings_canvas_layer.visible = true
 	IsSettingsActive = true
 	get_tree().paused = true
+	if(UnlimitedRulebook.IsControllerConnected):
+		get_node("SettingsCanvasLayer/settingscontrol/Volume/VBoxContainer/MasterVolume").grab_focus()
 
 func HideSettings():
 	settings_canvas_layer.visible = false

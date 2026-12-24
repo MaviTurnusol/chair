@@ -16,6 +16,7 @@ func _ready() -> void:
 	ClearConfirmationDialogue.connect("canceled",ClearConfirmationDialogueChoice.bind(0))
 	load_save.pressed.connect(LoadSave)
 
+
 func LoadSave():
 	if(FileAccess.file_exists("user://save_game"+str(Index)+"_geo_.tres")):
 		SaveManager.LoadSaveFile("user://save_game"+str(Index)+"_geo_.tres")

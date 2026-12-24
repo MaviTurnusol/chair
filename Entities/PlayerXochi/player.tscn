@@ -1742,6 +1742,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 0
+metadata/_edit_use_anchors_ = true
 
 [node name="ItemInfo" type="Control" parent="PlayerInventory/PlayerInventoryDisplayer/Control/Inventory" unique_id=736850284 node_paths=PackedStringArray("invHud")]
 anchors_preset = 0

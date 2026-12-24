@@ -48,7 +48,7 @@ var IsRebinding : bool = false
 var CurrentReboundActionName : String = ""
 signal KeyReboundSignal
 
-@onready var ControlRebindParent: GridContainer = $VBoxContainer/GridContainer
+@onready var ControlRebindParent: GridContainer = $VBoxContainer/ScrollContainer/GridContainer
 var ControlRebinders : Array[ControlRebinder]
 func _ready() -> void:
 	promptstring = keytext.text

@@ -4,6 +4,7 @@ var weapon
 
 func Start():
 	#weapon = stateOwner.weaponHolder.get_child(0)
+	Cursor.Controller_UI_Cursor = true
 	pass
 
 func Process(delta):
@@ -26,4 +27,6 @@ func Process(delta):
 	stateOwner.get_node("Marker2D").scale.x = sign(stateOwner.get_global_mouse_position().x - stateOwner.global_position.x)
 	
 	stateOwner.move_and_slide()
-	
+
+func End():
+	Cursor.Controller_UI_Cursor = false

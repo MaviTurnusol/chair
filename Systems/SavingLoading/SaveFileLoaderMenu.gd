@@ -8,3 +8,6 @@ func _ready() -> void:
 		index += 1
 		saveslot.Index = index
 		saveslot.save_slot_label.text = saveslot.tprompt + str(index)
+		if(UnlimitedRulebook.IsControllerConnected):
+			if(index == 1):
+				saveslot.load_save.grab_focus()

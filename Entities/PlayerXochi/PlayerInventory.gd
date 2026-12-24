@@ -12,7 +12,7 @@ func ShowInventory():
 		ToggleTween.kill()
 	
 	ShowInventorySignal.emit()
-	
+	Cursor.Controller_UI_Cursor = true
 	if(TimeTween):
 		TimeTween.kill()
 	TimeTween = get_tree().create_tween()
@@ -39,6 +39,8 @@ func HideInventory():
 		ToggleTween.kill()
 	
 	HideInventorySignal.emit()
+	
+	Cursor.Controller_UI_Cursor = false
 	
 	if(TimeTween):
 		TimeTween.kill()

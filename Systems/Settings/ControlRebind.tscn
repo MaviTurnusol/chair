@@ -6,6 +6,7 @@
 custom_minimum_size = Vector2(500, 100)
 layout_mode = 3
 anchors_preset = 0
+focus_behavior_recursive = 2
 script = ExtResource("1_dsxss")
 
 [node name="StartRebind" type="Button" parent="." unique_id=1791073536]
@@ -16,7 +17,6 @@ anchor_bottom = 1.0
 offset_left = 300.0
 grow_horizontal = 2
 grow_vertical = 2
-focus_mode = 0
 theme_override_font_sizes/font_size = 50
 text = "E"
 

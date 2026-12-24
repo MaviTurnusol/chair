@@ -15,7 +15,7 @@ class_name ControlRebinder
 			SetLabelToAction()
 
 
-@onready var KeyRebindParent : KeyRebinderParent =  $"../../.."
+@onready var KeyRebindParent : KeyRebinderParent =  $"../../../.."
 @onready var start_rebind_button: Button = $StartRebind
 @onready var action_name_label: RichTextLabel = $ActionName
 
@@ -26,6 +26,7 @@ func _ready() -> void:
 		return
 	start_rebind_button.pressed.connect(StartRebind)
 	KeyRebindParent.KeyReboundSignal.connect(SetLabelToAction)
+	start_rebind_button.grab_focus()
 
 func StartRebind():
 	KeyRebindParent.CurrentReboundActionName = RebindActionName

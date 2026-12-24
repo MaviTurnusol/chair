@@ -8,8 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://d2wi5tl1myxoo" path="res://Dialogues/Characters/hatsunemiku.png" id="7_b6emh"]
 [ext_resource type="PackedScene" uid="uid://s276hxsynqwg" path="res://Common/Objects/locker.tscn" id="8_vfr4p"]
 [ext_resource type="PackedScene" uid="uid://cdw5aopwktgrm" path="res://Common/Objects/RealDoor.tscn" id="9_3cjrj"]
-[ext_resource type="Resource" uid="uid://dagfrcxcu3gjg" path="res://Dialogues/Dialogue/Xochihaus/Desk.dialogue" id="10_8sxpo"]
 [ext_resource type="PackedScene" uid="uid://52s8lsucji0v" path="res://Systems/Inventory/Scenes/PickupableItem.tscn" id="10_r58iw"]
+[ext_resource type="Resource" uid="uid://s140yh7sr7ie" path="res://Dialogues/Dialogue/testDialogue.dialogue" id="10_xm06i"]
 [ext_resource type="PackedScene" uid="uid://df4j7gu4thxps" path="res://Systems/Weapons/MeleeWeapons/PunchWeapon.tscn" id="11_3l8j0"]
 [ext_resource type="Texture2D" uid="uid://dfs61lrph6ljq" path="res://Entities/Nana/nana1.png" id="12_rdico"]
 [ext_resource type="Script" uid="uid://oa7fh5t141yt" path="res://Systems/Inventory/Scripts/InventoryItem.gd" id="13_4ma8g"]
@@ -81,7 +81,7 @@ shader_parameter/vignette_color = Color(0, 0, 0, 1)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ynjs4"]
 size = Vector2(1308.5815, 1102.5062)
 
-[sub_resource type="Resource" id="Resource_xm06i"]
+[sub_resource type="Resource" id="Resource_jpunb"]
 script = ExtResource("13_4ma8g")
 ItemName = "example"
 ItemDescription = "Nanahuatizin tiem item imte
@@ -93,7 +93,7 @@ ShapePoints = Array[Vector2i]([Vector2i(0, 0), Vector2i(0, 1), Vector2i(0, 0)])
 ItemAttributes = Array[int]([1])
 AssociatedScene = ExtResource("11_3l8j0")
 
-[sub_resource type="Resource" id="Resource_jpunb"]
+[sub_resource type="Resource" id="Resource_rlna7"]
 script = ExtResource("13_4ma8g")
 ItemName = "Gun1"
 ItemDescription = "Beautiful OP Gun Worm"
@@ -300,7 +300,7 @@ position = Vector2(848, 274)
 position = Vector2(417.66666, 227.66667)
 scale = Vector2(0.09705162, 0.097051635)
 Prompt_Text = "Miku"
-dialogue_resource = ExtResource("10_8sxpo")
+dialogue_resource = ExtResource("10_xm06i")
 talking_point = Vector2(354, 282)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Dialoguable" unique_id=1718363251]
@@ -316,7 +316,7 @@ texture = ExtResource("7_b6emh")
 
 [node name="PickupableItem" parent="Interactables" unique_id=1324268814 instance=ExtResource("10_r58iw")]
 position = Vector2(113, 229)
-WhatItemAmI = SubResource("Resource_xm06i")
+WhatItemAmI = SubResource("Resource_jpunb")
 
 [node name="SaveLoad" type="Node" parent="Interactables/PickupableItem" unique_id=1426517932 node_paths=PackedStringArray("ObjToSave")]
 script = ExtResource("19_dhn3p")
@@ -339,7 +339,7 @@ metadata/_custom_type_script = "uid://da5lprft6mb74"
 
 [node name="PickupableItem2" parent="Interactables" unique_id=1100030553 instance=ExtResource("10_r58iw")]
 position = Vector2(645, 225)
-WhatItemAmI = SubResource("Resource_jpunb")
+WhatItemAmI = SubResource("Resource_rlna7")
 
 [node name="SaveLoad" type="Node" parent="Interactables/PickupableItem2" unique_id=1457399991 node_paths=PackedStringArray("ObjToSave")]
 script = ExtResource("19_dhn3p")

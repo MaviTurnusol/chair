@@ -16,10 +16,20 @@ func set_mode(value):
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
-	pass
 
+var controller_mouse_speed : float = 750
+var Controller_UI_Cursor : bool = false
 func _process(_delta: float) -> void:
-	mouser.global_position = mouser.get_global_mouse_position()
+	if(UnlimitedRulebook.IsControllerConnected):
+		if(Controller_UI_Cursor):
+			var mouse_move_dir = Input.get_vector("left","right","up","down")
+			mouse_move_dir = mouse_move_dir.normalized() * controller_mouse_speed / Engine.time_scale
+			mouser.global_position += mouse_move_dir*_delta
+			get_viewport().warp_mouse(mouser.global_position)
+		else:
+			mouser.global_position = mouser.get_global_mouse_position()
+	else:
+		mouser.global_position = mouser.get_global_mouse_position()
 	
 	match cursor_mode:
 		MODES.DEFAULT:
@@ -40,7 +50,7 @@ func _process(_delta: float) -> void:
 				cursor_mode = MODES.ATTACK_DEF
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion || event is InputEventMouseButton:
+	if event is InputEventMouseMotion || event is InputEventMouseButton || event is InputEventJoypadMotion:
 		$RestTimer.start()
 		mouser.modulate = Color.WHITE
 

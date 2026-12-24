@@ -1,5 +1,8 @@
 extends State
 
+func Start():
+	Cursor.Controller_UI_Cursor = true
+
 func PhysicsProcess(_delta):
 	var dir = Input.get_axis("left", "right")
 	if dir:
@@ -16,3 +19,6 @@ func PhysicsProcess(_delta):
 			#UnlimitedRulebook.playerWeapon.Use()
 	
 	stateOwner.get_node("Marker2D").scale.x = sign(stateOwner.get_global_mouse_position().x - stateOwner.global_position.x)
+
+func End():
+	Cursor.Controller_UI_Cursor = false
