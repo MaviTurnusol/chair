@@ -127,6 +127,7 @@ AttackTime = 0.8
 RecoveryTime = 0.0
 AttackChainTime = 0.0
 AttackAnimation = 1
+StaminaCost = 30.0
 PositionInPathOverAttackTime = SubResource("Curve_hopsy")
 ScaleOverAttackTime = SubResource("Curve_pm4dr")
 BodyPositionInPathOverAttackTime = SubResource("Curve_2r5r4")

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bqpejlwe017mq"]
 
-[ext_resource type="Texture2D" uid="uid://6qeqxipldjgp" path="res://Environments/Tecciz1BossRoom/tecciz_1_boss_room.png" id="1_2tx20"]
+[ext_resource type="Texture2D" uid="uid://c1lcfp43rnfo0" path="res://Environments/Tecciz1BossRoom/WIP_Night_BG.png" id="1_638vb"]
+[ext_resource type="Texture2D" uid="uid://bacfwbngbxr23" path="res://Environments/Tecciz1BossRoom/tecciz_1_boss_room_2.png" id="1_xq6fk"]
 [ext_resource type="Shader" uid="uid://db7k3gjrpr280" path="res://Common/FX/Shaders/HitFlash.gdshader" id="2_cau51"]
 [ext_resource type="Texture2D" uid="uid://dhjto6k6qb1g4" path="res://Environments/Tecciz1BossRoom/teccizbosscanvas1.png" id="2_pxv66"]
 [ext_resource type="Texture2D" uid="uid://s63egv427rdp" path="res://Environments/Tecciz1BossRoom/teccizbosscanvas2.png" id="3_cau51"]
@@ -50,17 +51,28 @@ size = Vector2(583, 114)
 [node name="Tecciz1BossRoom" type="Node2D" unique_id=374487299]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=660167104]
+visible = false
 offset_left = -178.0
 offset_top = -90.0
 offset_right = 1057.0
 offset_bottom = 546.0
 color = Color(0, 0, 0, 1)
 
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1147526352]
+scroll_scale = Vector2(0.2, 0.2)
+scroll_offset = Vector2(-1143, -204)
+repeat_size = Vector2(1000, 460)
+repeat_times = 10
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1359070198]
+texture = ExtResource("1_638vb")
+
 [node name="Tecciz1BossRoom" type="Sprite2D" parent="." unique_id=1250750063]
 position = Vector2(448, 180)
-texture = ExtResource("1_2tx20")
+texture = ExtResource("1_xq6fk")
 
 [node name="teccizBossRoomCanvas" type="AnimatedSprite2D" parent="." unique_id=722468264]
+visible = false
 z_index = 100
 material = SubResource("ShaderMaterial_jrbt2")
 position = Vector2(0, 36)
@@ -71,6 +83,7 @@ frame_progress = 0.9199348
 centered = false
 
 [node name="ColorRect2" type="ColorRect" parent="." unique_id=327338766]
+visible = false
 offset_right = 896.0
 offset_bottom = 40.0
 color = Color(0, 0, 0, 1)
@@ -107,6 +120,7 @@ script = ExtResource("6_jrbt2")
 DoorIdentifier = "Debug Entrance"
 
 [node name="RealDoor3" parent="." unique_id=696739252 instance=ExtResource("7_w4k5v")]
+visible = false
 position = Vector2(344, 340)
 TargetSceneName = "Lab"
 transitionData = ExtResource("8_s3d30")
