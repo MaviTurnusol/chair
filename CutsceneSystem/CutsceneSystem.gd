@@ -1,5 +1,5 @@
 extends Node
-
+class_name CutsceneSystem
 @export var CutsceneEventSequence : Array[CutsceneEvent]
 var CurrentIndex : int = 0
 

@@ -388,7 +388,7 @@ DoSetPositionAtNewScene = true
 
 [node name="RealDoor3" parent="." unique_id=142294761 instance=ExtResource("19_5ru6t")]
 position = Vector2(675, -10)
-TargetSceneName = "Bus Travel"
+TargetSceneName = "Xochi_BusStreet"
 transitionData = ExtResource("20_glbpw")
 DoSetPositionAtNewScene = true
 

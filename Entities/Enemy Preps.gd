@@ -3,5 +3,6 @@ class_name EnemyPreps
 
 var spider_paths: TileMapLayer
 func _ready() -> void:
-	spider_paths = get_node("SpiderPaths")
+	if(has_node("SpiderPaths")):
+		spider_paths = get_node("SpiderPaths")
 	print("DONE")

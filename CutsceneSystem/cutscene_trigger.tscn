@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dh82m23uwjepx"]
+
+[ext_resource type="Script" uid="uid://dno7883ivik8d" path="res://CutsceneSystem/Cutscene_Trigger.gd" id="1_j4omu"]
+[ext_resource type="Script" uid="uid://8flgk31r1j4h" path="res://CutsceneSystem/CutsceneSystem.gd" id="2_s6bue"]
+[ext_resource type="Script" uid="uid://da5lprft6mb74" path="res://Systems/SavingLoading/SaveLoadProperties.gd" id="3_bxpk7"]
+
+[node name="CutsceneTrigger" type="Area2D" unique_id=943901842 node_paths=PackedStringArray("CutsceneSystemToStart")]
+script = ExtResource("1_j4omu")
+CutsceneSystemToStart = NodePath("CutsceneSystem")
+
+[node name="CutsceneSystem" type="Node" parent="." unique_id=978062969]
+script = ExtResource("2_s6bue")
+metadata/_custom_type_script = "uid://8flgk31r1j4h"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1870976900]
+
+[node name="SaveLoad" type="Node" parent="." unique_id=1064684836 node_paths=PackedStringArray("ObjToSave")]
+script = ExtResource("3_bxpk7")
+ObjToSave = NodePath("..")
+PropertiesToSave = Dictionary[String, String]({
+"CanDo": ""
+})
+QueueSaveWhileUnloaded = false
+metadata/_custom_type_script = "uid://da5lprft6mb74"

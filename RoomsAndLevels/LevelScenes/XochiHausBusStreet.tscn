@@ -1,0 +1,179 @@
+[gd_scene format=4 uid="uid://0wodlhw15f0s"]
+
+[ext_resource type="Texture2D" uid="uid://ckbrm8g1dbotl" path="res://TilemapExporter/GreyboxTiles/GreyboxTiles.png" id="1_e20ql"]
+[ext_resource type="Script" uid="uid://e6s2uxh3jkud" path="res://MADDIE/Pathfinding/RoomTilesAStar.gd" id="2_licrx"]
+[ext_resource type="Script" uid="uid://c88mfhntxcocj" path="res://Entities/Enemy Preps.gd" id="3_oskpx"]
+[ext_resource type="Script" uid="uid://tlokybej5rmk" path="res://Vining/VentRoom.gd" id="5_e618n"]
+[ext_resource type="Texture2D" uid="uid://bcbvi4m532821" path="res://Vining/Vent.png" id="6_xcecf"]
+[ext_resource type="AudioStream" uid="uid://bhoyhpwydrlkt" path="res://Audio/Music/MusicFiles/Shady Place.mp3" id="7_242jd"]
+[ext_resource type="Script" uid="uid://bclscgrvglgbv" path="res://Systems/AudioSystem/MusicPlayOnSceneLoad.gd" id="7_ghl6m"]
+[ext_resource type="Script" uid="uid://u18nsylfik2c" path="res://AudioTrack.gd" id="8_5p8cn"]
+[ext_resource type="Script" uid="uid://dj35x1kyxrbgs" path="res://Common/Helpers/OnSceneLoadCall.gd" id="9_242jd"]
+[ext_resource type="Texture2D" uid="uid://s576r45bok74" path="res://Entities/PlayerXochi/Animations/idleNew-Sheet.png" id="10_5p8cn"]
+[ext_resource type="Script" uid="uid://dno7883ivik8d" path="res://CutsceneSystem/Cutscene_Trigger.gd" id="11_3ptur"]
+[ext_resource type="Script" uid="uid://ck2swh1t3dvvm" path="res://Systems/RoomSystem/DoorScreamer.gd" id="11_qbph1"]
+[ext_resource type="Script" uid="uid://8flgk31r1j4h" path="res://CutsceneSystem/CutsceneSystem.gd" id="12_e618n"]
+[ext_resource type="Script" uid="uid://bwhliodsvu8qw" path="res://CutsceneSystem/CutsceneEvent.gd" id="13_xcecf"]
+[ext_resource type="Script" uid="uid://bmpkmxutte64y" path="res://CutsceneSystem/Modules/CS_Tween.gd" id="14_e618n"]
+[ext_resource type="Script" uid="uid://da5lprft6mb74" path="res://Systems/SavingLoading/SaveLoadProperties.gd" id="14_ghl6m"]
+[ext_resource type="Script" uid="uid://cc2lcqh2q0tkc" path="res://CutsceneSystem/Modules/CS_Wait.gd" id="15_xcecf"]
+[ext_resource type="PackedScene" uid="uid://cdw5aopwktgrm" path="res://Common/Objects/RealDoor.tscn" id="17_2i514"]
+[ext_resource type="Resource" uid="uid://dchngvenktk3v" path="res://RoomsAndLevels/Transitions/FadeBlack1.tres" id="18_242jd"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wwy53"]
+texture = ExtResource("1_e20ql")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSet" id="TileSet_u0ye4"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 5
+physics_layer_0/collision_mask = 5
+sources/0 = SubResource("TileSetAtlasSource_wwy53")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ntc5g"]
+texture = ExtResource("6_xcecf")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSet" id="TileSet_mjvyq"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 16
+physics_layer_0/collision_mask = 16
+sources/0 = SubResource("TileSetAtlasSource_ntc5g")
+
+[sub_resource type="Resource" id="Resource_qbph1"]
+script = ExtResource("8_5p8cn")
+Layers = Array[AudioStream]([ExtResource("7_242jd")])
+metadata/_custom_type_script = "uid://u18nsylfik2c"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_whtdo"]
+atlas = ExtResource("10_5p8cn")
+region = Rect2(0, 0, 64, 0)
+
+[sub_resource type="Resource" id="Resource_xcecf"]
+script = ExtResource("14_e618n")
+TargetNode = NodePath("../../CanvasLayer/Control")
+Property = "modulate"
+StartingValue = null
+EndingValue = Color(1, 1, 1, 1)
+Duration = 3.0
+AwaitTweenFinish = true
+Transition = 1
+metadata/_custom_type_script = "uid://bmpkmxutte64y"
+
+[sub_resource type="Resource" id="Resource_ghl6m"]
+script = ExtResource("15_xcecf")
+WaitTime = 5.0
+metadata/_custom_type_script = "uid://cc2lcqh2q0tkc"
+
+[sub_resource type="Resource" id="Resource_2i514"]
+script = ExtResource("14_e618n")
+TargetNode = NodePath("../../CanvasLayer/Control")
+Property = "modulate"
+StartingValue = null
+EndingValue = Color(1, 1, 1, 0)
+Duration = 1.0
+Transition = 7
+metadata/_custom_type_script = "uid://bmpkmxutte64y"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2i514"]
+size = Vector2(256, 256)
+
+[node name="XochiHausBusStreet" type="Node2D" unique_id=682659036]
+
+[node name="RoomTiles" type="TileMapLayer" parent="." unique_id=1602586222 groups=["RoomTiles"]]
+z_index = 5
+tile_map_data = PackedByteArray("AAD4/wEAAAAAAAAAAAD5/wEAAAAAAAAAAAD6/wEAAAAAAAAAAAD7/wEAAAAAAAAAAAD8/wEAAAAAAAAAAAD9/wEAAAAAAAAAAAD+/wEAAAAAAAAAAAD//wEAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAACAAAAAAAAAAAAAAACAP//AAAAAAAAAAACAP7/AAAAAAAAAAACAP3/AAAAAAAAAAACAPz/AAAAAAAAAAACAPv/AAAAAAAAAAACAPr/AAAAAAAAAAACAPn/AAAAAAAAAAACAPj/AAAAAAAAAAACAPf/AAAAAAAAAAACAPb/AAAAAAAAAAACAPX/AAAAAAAAAAD3/wEAAAAAAAAAAAD2/wEAAAAAAAAAAAD1/wEAAAAAAAAAAAD0/wEAAAAAAAAAAADz/wEAAAAAAAAAAADy/wEAAAAAAAAAAADx/wEAAAAAAAAAAADw/wEAAAAAAAAAAADv/wEAAAAAAAAAAADu/wEAAAAAAAAAAADt/wEAAAAAAAAAAADs/wEAAAAAAAAAAADr/wEAAAAAAAAAAADq/wEAAAAAAAAAAADp/wEAAAAAAAAAAADo/wEAAAAAAAAAAADn/wEAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_u0ye4")
+navigation_enabled = false
+script = ExtResource("2_licrx")
+
+[node name="EnemyPreps" type="Node2D" parent="." unique_id=1098581864]
+script = ExtResource("3_oskpx")
+
+[node name="VentRoom" type="Node2D" parent="." unique_id=844886697]
+script = ExtResource("5_e618n")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="VentRoom" unique_id=1545638911]
+self_modulate = Color(0.57520974, 0.15684047, 0.22424221, 1)
+z_index = 2
+tile_set = SubResource("TileSet_mjvyq")
+
+[node name="VENTBG" type="ColorRect" parent="VentRoom" unique_id=670717802]
+visible = false
+z_index = 1
+offset_left = -2500.0
+offset_top = -2500.0
+offset_right = 2500.0
+offset_bottom = 2500.0
+color = Color(0, 0, 0, 0.61960787)
+
+[node name="MusicPlayOnSceneLoad" type="Node" parent="." unique_id=1228818782]
+script = ExtResource("7_ghl6m")
+Track = SubResource("Resource_qbph1")
+
+[node name="SceneLoadCall" type="Node" parent="MusicPlayOnSceneLoad" unique_id=1273893092 node_paths=PackedStringArray("ObjectToCall")]
+script = ExtResource("9_242jd")
+ObjectToCall = NodePath("..")
+FunctionName = "OnLoad"
+
+[node name="XochiForScale" type="Sprite2D" parent="." unique_id=1081578333]
+texture = SubResource("AtlasTexture_whtdo")
+
+[node name="DoorScreamer" type="Node2D" parent="." unique_id=1134595638]
+position = Vector2(-195, 58)
+script = ExtResource("11_qbph1")
+DoorIdentifier = "Debug Entrance"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=477085664]
+layer = 5
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=109624306]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+
+[node name="Label" type="Label" parent="CanvasLayer/Control" unique_id=842259571]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 60
+text = "ENDLESS NAMELESS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CutsceneTrigger" type="Area2D" parent="." unique_id=943901842 node_paths=PackedStringArray("CutsceneSystemToStart")]
+position = Vector2(-355, -66)
+script = ExtResource("11_3ptur")
+CutsceneSystemToStart = NodePath("CutsceneSystem")
+
+[node name="CutsceneSystem" type="Node" parent="CutsceneTrigger" unique_id=978062969]
+script = ExtResource("12_e618n")
+CutsceneEventSequence = Array[ExtResource("13_xcecf")]([SubResource("Resource_xcecf"), SubResource("Resource_ghl6m"), SubResource("Resource_2i514")])
+metadata/_custom_type_script = "uid://8flgk31r1j4h"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CutsceneTrigger" unique_id=1870976900]
+shape = SubResource("RectangleShape2D_2i514")
+
+[node name="SaveLoad" type="Node" parent="CutsceneTrigger" unique_id=1064684836 node_paths=PackedStringArray("ObjToSave")]
+script = ExtResource("14_ghl6m")
+ObjToSave = NodePath("..")
+PropertiesToSave = Dictionary[String, String]({
+"CanDo": "xh_bs_title_card_1"
+})
+QueueSaveWhileUnloaded = false
+metadata/_custom_type_script = "uid://da5lprft6mb74"
+
+[node name="RealDoor3" parent="." unique_id=696739252 instance=ExtResource("17_2i514")]
+position = Vector2(-691, 40)
+TargetSceneName = "Bus Travel"
+transitionData = ExtResource("18_242jd")
+DoSetPositionAtNewScene = true
