@@ -27,6 +27,7 @@
 [ext_resource type="Script" uid="uid://bwhliodsvu8qw" path="res://CutsceneSystem/CutsceneEvent.gd" id="25_v8yln"]
 [ext_resource type="Script" uid="uid://r2btvobf6xfi" path="res://CutsceneSystem/Modules/CS_StartDialogue.gd" id="26_6kxms"]
 [ext_resource type="Resource" uid="uid://c7euacf85abvc" path="res://Dialogues/Dialogue/Xochihaus/XH_Corridor1.dialogue" id="26_dd1o1"]
+[ext_resource type="Script" uid="uid://cc2lcqh2q0tkc" path="res://CutsceneSystem/Modules/CS_Wait.gd" id="27_etgkg"]
 [ext_resource type="Script" uid="uid://da5lprft6mb74" path="res://Systems/SavingLoading/SaveLoadProperties.gd" id="28_jte4m"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3ne6q"]
@@ -202,6 +203,10 @@ metadata/_custom_type_script = "uid://r2btvobf6xfi"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x8khd"]
 size = Vector2(256, 256)
+
+[sub_resource type="Resource" id="Resource_65un2"]
+script = ExtResource("27_etgkg")
+metadata/_custom_type_script = "uid://cc2lcqh2q0tkc"
 
 [node name="XochiHausCorridor1" type="Node2D" unique_id=1709373385]
 editor_description = "Tutorial for elevator
@@ -403,6 +408,7 @@ DoSetPositionAtNewScene = true
 [node name="RealDoor3" parent="." unique_id=142294761 instance=ExtResource("19_5ru6t")]
 position = Vector2(675, -10)
 TargetSceneName = "Xochi_BusStreet"
+DoorIdentifier = "Corridor To Street"
 transitionData = ExtResource("20_glbpw")
 DoSetPositionAtNewScene = true
 
@@ -450,3 +456,8 @@ PropertiesToSave = Dictionary[String, String]({
 "doneAlready": "XH_Corridor1"
 })
 metadata/_custom_type_script = "uid://da5lprft6mb74"
+
+[node name="CutsceneSystem" type="Node" parent="." unique_id=971952872]
+script = ExtResource("24_65un2")
+CutsceneEventSequence = Array[ExtResource("25_v8yln")]([SubResource("Resource_65un2")])
+metadata/_custom_type_script = "uid://8flgk31r1j4h"

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://drut622x1vvll"
+path="res://.godot/imported/BusDialogue1.dialogue-9f8ad61d67a86fb5f75f265d61d26f4a.tres"
+
+[deps]
+
+source_file="res://Dialogues/Dialogue/Bus/BusDialogue1.dialogue"
+dest_files=["res://.godot/imported/BusDialogue1.dialogue-9f8ad61d67a86fb5f75f265d61d26f4a.tres"]
+
+[params]
+
+defaults=true

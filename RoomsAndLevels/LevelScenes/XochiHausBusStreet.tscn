@@ -172,8 +172,15 @@ PropertiesToSave = Dictionary[String, String]({
 QueueSaveWhileUnloaded = false
 metadata/_custom_type_script = "uid://da5lprft6mb74"
 
-[node name="RealDoor3" parent="." unique_id=696739252 instance=ExtResource("17_2i514")]
-position = Vector2(-691, 40)
-TargetSceneName = "Bus Travel"
+[node name="RealDoor4" parent="." unique_id=696739252 instance=ExtResource("17_2i514")]
+position = Vector2(32, 34)
+TargetSceneName = "Xochi Elevator Corridor"
+DoorIdentifier = "Corridor To Street"
+transitionData = ExtResource("18_242jd")
+DoSetPositionAtNewScene = true
+
+[node name="RealDoor3" parent="." unique_id=766703748 instance=ExtResource("17_2i514")]
+position = Vector2(-710, 29)
+TargetSceneName = "Chapter Name"
 transitionData = ExtResource("18_242jd")
 DoSetPositionAtNewScene = true

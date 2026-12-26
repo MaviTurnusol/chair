@@ -222,7 +222,7 @@ drop_focus={
 [internationalization]
 
 locale/translations=PackedStringArray("res://Localization/Localisation.en.translation", "res://Localization/Localisation.tr.translation")
-locale/translations_pot_files=PackedStringArray("res://Dialogues/Dialogue/testDialogue.dialogue", "res://Dialogues/Dialogue/testnanaboss1.dialogue", "res://Dialogues/Dialogue/Xochihaus/Desk.dialogue", "res://Dialogues/Dialogue/OpeningCutscene/OpeneingCutscene1.dialogue", "res://Dialogues/Dialogue/Xochihaus/XH_Corridor1.dialogue")
+locale/translations_pot_files=PackedStringArray("res://Dialogues/Dialogue/testDialogue.dialogue", "res://Dialogues/Dialogue/testnanaboss1.dialogue", "res://Dialogues/Dialogue/Xochihaus/Desk.dialogue", "res://Dialogues/Dialogue/OpeningCutscene/OpeneingCutscene1.dialogue", "res://Dialogues/Dialogue/Xochihaus/XH_Corridor1.dialogue", "res://Dialogues/Dialogue/Bus/BusDialogue1.dialogue")
 
 [layer_names]
 

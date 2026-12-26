@@ -123,15 +123,18 @@ shader_parameter/dithering = false
 
 [node name="ViewportLab" type="Node2D" unique_id=1582361756]
 
-[node name="RoomGod" type="SubViewportContainer" parent="." unique_id=287254245 node_paths=PackedStringArray("plyr", "camer")]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=837036516]
+
+[node name="RoomGod" type="SubViewportContainer" parent="CanvasLayer" unique_id=287254245 node_paths=PackedStringArray("plyr", "camer")]
 texture_repeat = 2
 offset_right = 640.0
 offset_bottom = 360.0
 scale = Vector2(3, 3)
 script = ExtResource("1_68xj2")
-plyr = NodePath("../Player")
-camer = NodePath("../Camera2D2")
+plyr = NodePath("../../Player")
+camer = NodePath("../../Camera2D2")
 StartingLoadedRoom = "CS_NanaDies1"
+metadata/_edit_use_anchors_ = true
 
 [node name="UI" type="Node" parent="." unique_id=118202750]
 script = ExtResource("2_fqrem")

@@ -24,7 +24,7 @@ func inventory_status(foo):
 func _process(_delta: float) -> void:	
 	if UnlimitedRulebook.currentScene.room.RoomCenter != Vector2(0, 0):
 		current_target = (UnlimitedRulebook.currentScene.room.RoomCenter*2 + target.global_position)/3
-		
+	
 	if UnlimitedRulebook.lockedEnemyPosition != Vector2(0, 0):
 		current_target = (target.global_position*2 + UnlimitedRulebook.lockedEnemyPosition)/3
 	

@@ -66,6 +66,8 @@ func SwitchToScene(WhatScene :String):
 		plyr.set_process(true)
 		plyr.set_physics_process(true)
 	else:
+		plyr.reparent(get_tree().root)
+		camer.reparent(get_tree().root)
 		plyr.visible = false
 		plyr.set_process(false)
 		plyr.set_physics_process(false)

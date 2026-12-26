@@ -13,11 +13,20 @@
 [ext_resource type="Texture2D" uid="uid://cwldwy8ksdxjv" path="res://Environments/BusOutSprites/BusPeople1.png" id="11_bhi17"]
 [ext_resource type="Texture2D" uid="uid://bb3hvwp8mbths" path="res://Environments/BusOutSprites/WheelRough1.png" id="12_yoeyf"]
 [ext_resource type="Texture2D" uid="uid://k3ttnifxpirg" path="res://Environments/BusOutSprites/idle-Sheet.png" id="13_1hp3n"]
-[ext_resource type="Script" uid="uid://chylvsc88ajmv" path="res://Common/Helpers/CutsceneSwitcher.gd" id="14_iwej2"]
 [ext_resource type="Resource" uid="uid://c3efbeh1jkkdo" path="res://RoomsAndLevels/Transitions/CrashBlack1.tres" id="15_xi46a"]
-[ext_resource type="Script" uid="uid://bclscgrvglgbv" path="res://Systems/AudioSystem/MusicPlayOnSceneLoad.gd" id="16_0ldpy"]
 [ext_resource type="Resource" uid="uid://butwegm7u7u0s" path="res://Audio/Music/They Fade Away.tres" id="17_ystsa"]
 [ext_resource type="Script" uid="uid://dj35x1kyxrbgs" path="res://Common/Helpers/OnSceneLoadCall.gd" id="18_qcqds"]
+[ext_resource type="Script" uid="uid://ddh5av0dli0db" path="res://Common/Helpers/unload_all_but_i.gd" id="19_drulo"]
+[ext_resource type="Script" uid="uid://b7muttg58ok68" path="res://CutsceneSystem/Modules/CS_PlayMusicTrack.gd" id="19_wdjkj"]
+[ext_resource type="Resource" uid="uid://drut622x1vvll" path="res://Dialogues/Dialogue/Bus/BusDialogue1.dialogue" id="20_7m8ms"]
+[ext_resource type="Script" uid="uid://8flgk31r1j4h" path="res://CutsceneSystem/CutsceneSystem.gd" id="20_offxv"]
+[ext_resource type="Script" uid="uid://bwhliodsvu8qw" path="res://CutsceneSystem/CutsceneEvent.gd" id="21_7m8ms"]
+[ext_resource type="Script" uid="uid://r2btvobf6xfi" path="res://CutsceneSystem/Modules/CS_StartDialogue.gd" id="21_iskeq"]
+[ext_resource type="Script" uid="uid://cs40bma2wrj8c" path="res://CutsceneSystem/Modules/CS_ChangeScene.gd" id="22_iskeq"]
+[ext_resource type="Script" uid="uid://bmpkmxutte64y" path="res://CutsceneSystem/Modules/CS_Tween.gd" id="22_joydg"]
+[ext_resource type="Script" uid="uid://txxjwjc3idrj" path="res://CutsceneSystem/Modules/CS_CallMethod.gd" id="23_3xaei"]
+[ext_resource type="Script" uid="uid://cc2lcqh2q0tkc" path="res://CutsceneSystem/Modules/CS_Wait.gd" id="24_3xaei"]
+[ext_resource type="VideoStream" uid="uid://ba7o57ark0wxs" path="res://Videos/112429-694704491.ogv" id="26_bhi17"]
 
 [sub_resource type="Gradient" id="Gradient_ystsa"]
 offsets = PackedFloat32Array(1)
@@ -293,6 +302,44 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="Resource" id="Resource_offxv"]
+script = ExtResource("19_wdjkj")
+Track = ExtResource("17_ystsa")
+metadata/_custom_type_script = "uid://b7muttg58ok68"
+
+[sub_resource type="Resource" id="Resource_joydg"]
+script = ExtResource("21_iskeq")
+dialogue_resource = ExtResource("20_7m8ms")
+metadata/_custom_type_script = "uid://r2btvobf6xfi"
+
+[sub_resource type="Resource" id="Resource_yoeyf"]
+script = ExtResource("22_joydg")
+TargetNode = NodePath("../CanvasLayer/Control")
+Property = "modulate"
+StartingValue = null
+EndingValue = Color(1, 1, 1, 1)
+Duration = 3.0
+metadata/_custom_type_script = "uid://bmpkmxutte64y"
+
+[sub_resource type="Resource" id="Resource_3xaei"]
+script = ExtResource("23_3xaei")
+TargetNode = NodePath("../CanvasLayer/Control/VideoStreamPlayer")
+MethodName = "play"
+metadata/_custom_type_script = "uid://txxjwjc3idrj"
+
+[sub_resource type="Resource" id="Resource_bhi17"]
+script = ExtResource("24_3xaei")
+WaitTime = 5.0
+metadata/_custom_type_script = "uid://cc2lcqh2q0tkc"
+
+[sub_resource type="Resource" id="Resource_l5s0j"]
+script = ExtResource("22_iskeq")
+TargetSceneName = "Bus Interior"
+transitionData = ExtResource("15_xi46a")
+DoSetPositionAtNewScene = true
+DoorIdentifier = "XochiSeat"
+metadata/_custom_type_script = "uid://cs40bma2wrj8c"
+
 [node name="Node2D" type="Node2D" unique_id=1293292557]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1874430234]
@@ -542,18 +589,41 @@ offset_bottom = 256.755
 [node name="SubViewport" type="SubViewport" parent="." unique_id=1125928395]
 size = Vector2i(640, 400)
 
-[node name="CutscceneSceneSwitcher" type="Node" parent="." unique_id=1267755874]
-script = ExtResource("14_iwej2")
-TargetSceneName = "Bus Interior"
-DoorIdentifier = "XochiSeat"
-transitionData = ExtResource("15_xi46a")
-DoSetPositionAtNewScene = true
+[node name="UnloadAllButI" type="Node" parent="." unique_id=1563999538]
+script = ExtResource("19_drulo")
 
-[node name="MusicPlayOnSceneLoad" type="Node" parent="." unique_id=538683801]
-script = ExtResource("16_0ldpy")
-Track = ExtResource("17_ystsa")
-
-[node name="SceneLoadCall" type="Node" parent="MusicPlayOnSceneLoad" unique_id=2019648763 node_paths=PackedStringArray("ObjectToCall")]
+[node name="SceneLoadCall" type="Node" parent="UnloadAllButI" unique_id=1198682298 node_paths=PackedStringArray("ObjectToCall")]
 script = ExtResource("18_qcqds")
 ObjectToCall = NodePath("..")
-FunctionName = "OnLoad"
+FunctionName = "UnloadAllButI"
+
+[node name="CutsceneSystem" type="Node" parent="." unique_id=213681368]
+script = ExtResource("20_offxv")
+CutsceneEventSequence = Array[ExtResource("21_7m8ms")]([SubResource("Resource_offxv"), SubResource("Resource_joydg"), SubResource("Resource_yoeyf"), SubResource("Resource_3xaei"), SubResource("Resource_bhi17"), SubResource("Resource_l5s0j")])
+
+[node name="SceneLoadCall" type="Node" parent="CutsceneSystem" unique_id=930595959 node_paths=PackedStringArray("ObjectToCall")]
+script = ExtResource("18_qcqds")
+ObjectToCall = NodePath("..")
+FunctionName = "StartCutscene"
+onreadyinstead = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1263171572]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=333005419]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="CanvasLayer/Control" unique_id=1230654997]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("26_bhi17")
+loop = true

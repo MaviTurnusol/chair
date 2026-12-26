@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bc6w45v3y3qsy"]
+
+[ext_resource type="Script" uid="uid://n46n8mn0pj2l" path="res://Common/Helpers/TypeMe.gd" id="2_k4ggj"]
+[ext_resource type="Script" uid="uid://chylvsc88ajmv" path="res://Common/Helpers/CutsceneSwitcher.gd" id="3_oyggi"]
+[ext_resource type="Resource" uid="uid://c3efbeh1jkkdo" path="res://RoomsAndLevels/Transitions/CrashBlack1.tres" id="4_u2mdp"]
+[ext_resource type="Script" uid="uid://ddh5av0dli0db" path="res://Common/Helpers/unload_all_but_i.gd" id="5_yetgg"]
+[ext_resource type="Script" uid="uid://dj35x1kyxrbgs" path="res://Common/Helpers/OnSceneLoadCall.gd" id="6_e3iq7"]
+[ext_resource type="Script" uid="uid://bfhrmokcdi0qx" path="res://MADDIE/CameraMakeCurrent.gd" id="6_qw1va"]
+
+[node name="Node2D" type="Node" unique_id=1192830250]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1486085532]
+layer = 5
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=127473289]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control" unique_id=1207577395]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Control" unique_id=1474664720]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "Chapter 1:
+Congregation At The Pyre"
+horizontal_alignment = 1
+vertical_alignment = 1
+visible_characters_behavior = 1
+script = ExtResource("2_k4ggj")
+Delay = 2.0
+TimeBetweenCharacters = 0.1
+
+[node name="CutscceneSceneSwitcher" type="Node" parent="." unique_id=627331150]
+script = ExtResource("3_oyggi")
+TargetSceneName = "Bus Travel"
+DoorIdentifier = "XochiSeat"
+transitionData = ExtResource("4_u2mdp")
+DoSetPositionAtNewScene = true
+waittime = 10.0
+
+[node name="UnloadAllButI" type="Node" parent="." unique_id=1525131267]
+script = ExtResource("5_yetgg")
+
+[node name="SceneLoadCall" type="Node" parent="UnloadAllButI" unique_id=241231156 node_paths=PackedStringArray("ObjectToCall")]
+script = ExtResource("6_e3iq7")
+ObjectToCall = NodePath("..")
+FunctionName = "UnloadAllButI"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2059840576]
+script = ExtResource("6_qw1va")

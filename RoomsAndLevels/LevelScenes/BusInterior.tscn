@@ -2,8 +2,11 @@
 
 [ext_resource type="Texture2D" uid="uid://drvtdw72kwvg5" path="res://Environments/BusOutSprites/BusTexturedBigInterior.png" id="1_pp75j"]
 [ext_resource type="PackedScene" uid="uid://cdw5aopwktgrm" path="res://Common/Objects/RealDoor.tscn" id="4_cl6h8"]
+[ext_resource type="Script" uid="uid://ddh5av0dli0db" path="res://Common/Helpers/unload_all_but_i.gd" id="5_71sih"]
 [ext_resource type="Script" uid="uid://ck2swh1t3dvvm" path="res://Systems/RoomSystem/DoorScreamer.gd" id="5_cl6h8"]
 [ext_resource type="Resource" uid="uid://c8by80sijjj2l" path="res://RoomsAndLevels/Transitions/TransPunch.tres" id="5_tohe3"]
+[ext_resource type="Script" uid="uid://dj35x1kyxrbgs" path="res://Common/Helpers/OnSceneLoadCall.gd" id="6_85j2h"]
+[ext_resource type="Script" uid="uid://xkwioy83vicl" path="res://MADDIE/CamReset.gd" id="7_85j2h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0lnsc"]
 size = Vector2(1000, 50)
@@ -76,3 +79,14 @@ TargetSceneName = "Tutorial Lab"
 DoorIdentifier = "Debug Entrance"
 transitionData = ExtResource("5_tohe3")
 DoSetPositionAtNewScene = true
+
+[node name="UnloadAllButI" type="Node" parent="." unique_id=65344350]
+script = ExtResource("5_71sih")
+
+[node name="SceneLoadCall" type="Node" parent="UnloadAllButI" unique_id=335866156 node_paths=PackedStringArray("ObjectToCall")]
+script = ExtResource("6_85j2h")
+ObjectToCall = NodePath("..")
+FunctionName = "UnloadAllButI"
+
+[node name="CamReset" type="Node" parent="." unique_id=1807085302]
+script = ExtResource("7_85j2h")

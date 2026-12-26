@@ -10,7 +10,7 @@ var CutsceneSystemReference : Node
 func DoAction()
 
 func Finish():
-	await CutsceneSystemReference.get_tree().process_frame
-	EventFinished.emit()
-
+	if(CutsceneSystemReference):
+		await CutsceneSystemReference.get_tree().process_frame
+		EventFinished.emit()
 #func 
