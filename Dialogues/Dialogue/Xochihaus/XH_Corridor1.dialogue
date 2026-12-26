@@ -1,0 +1,10 @@
+~ start
+do AudioSystem.DialogueTaperAudio(0.25)
+set UnlimitedRulebook.the_woke_left = "ComputerPortrait"
+Tecciz: ... ... ... 
+Tecciz: ... ... ... 
+Tecciz: sad 
+set UnlimitedRulebook.the_woke_left = "ComputerPortraitBlueScreen"
+...
+do AudioSystem.DialogueUntaperAudio()
+=> END

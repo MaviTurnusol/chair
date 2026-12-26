@@ -22,6 +22,12 @@
 [ext_resource type="Resource" uid="uid://dchngvenktk3v" path="res://RoomsAndLevels/Transitions/FadeBlack1.tres" id="20_glbpw"]
 [ext_resource type="Script" uid="uid://cx3xyxhm3ekod" path="res://Common/CameraCursor/CameraOverrideTargetArea.gd" id="20_wvfp6"]
 [ext_resource type="Texture2D" uid="uid://vopvv54743h5" path="res://Entities/Tlaloc/TlalocIdle1.png" id="22_glbpw"]
+[ext_resource type="Script" uid="uid://dno7883ivik8d" path="res://CutsceneSystem/Cutscene_Trigger.gd" id="23_dd1o1"]
+[ext_resource type="Script" uid="uid://8flgk31r1j4h" path="res://CutsceneSystem/CutsceneSystem.gd" id="24_65un2"]
+[ext_resource type="Script" uid="uid://bwhliodsvu8qw" path="res://CutsceneSystem/CutsceneEvent.gd" id="25_v8yln"]
+[ext_resource type="Script" uid="uid://r2btvobf6xfi" path="res://CutsceneSystem/Modules/CS_StartDialogue.gd" id="26_6kxms"]
+[ext_resource type="Resource" uid="uid://c7euacf85abvc" path="res://Dialogues/Dialogue/Xochihaus/XH_Corridor1.dialogue" id="26_dd1o1"]
+[ext_resource type="Script" uid="uid://da5lprft6mb74" path="res://Systems/SavingLoading/SaveLoadProperties.gd" id="28_jte4m"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3ne6q"]
 texture = ExtResource("1_fecnr")
@@ -188,6 +194,14 @@ animations = [{
 "name": &"default",
 "speed": 5.0
 }]
+
+[sub_resource type="Resource" id="Resource_dd1o1"]
+script = ExtResource("26_6kxms")
+dialogue_resource = ExtResource("26_dd1o1")
+metadata/_custom_type_script = "uid://r2btvobf6xfi"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x8khd"]
+size = Vector2(256, 256)
 
 [node name="XochiHausCorridor1" type="Node2D" unique_id=1709373385]
 editor_description = "Tutorial for elevator
@@ -415,3 +429,24 @@ sprite_frames = SubResource("SpriteFrames_nxqk1")
 autoplay = "default"
 frame_progress = 0.89934283
 flip_h = true
+
+[node name="CutsceneTrigger" type="Area2D" parent="." unique_id=1277819543 node_paths=PackedStringArray("CutsceneSystemToStart")]
+position = Vector2(361, -66)
+script = ExtResource("23_dd1o1")
+CutsceneSystemToStart = NodePath("CutsceneSystem")
+
+[node name="CutsceneSystem" type="Node" parent="CutsceneTrigger" unique_id=1690700198]
+script = ExtResource("24_65un2")
+CutsceneEventSequence = Array[ExtResource("25_v8yln")]([SubResource("Resource_dd1o1")])
+metadata/_custom_type_script = "uid://8flgk31r1j4h"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CutsceneTrigger" unique_id=1266205710]
+shape = SubResource("RectangleShape2D_x8khd")
+
+[node name="SaveLoad" type="Node" parent="CutsceneTrigger" unique_id=775524140 node_paths=PackedStringArray("ObjToSave")]
+script = ExtResource("28_jte4m")
+ObjToSave = NodePath("..")
+PropertiesToSave = Dictionary[String, String]({
+"doneAlready": "XH_Corridor1"
+})
+metadata/_custom_type_script = "uid://da5lprft6mb74"

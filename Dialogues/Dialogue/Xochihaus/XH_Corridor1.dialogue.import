@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://c7euacf85abvc"
+path="res://.godot/imported/XH_Corridor1.dialogue-83a5afc4541f0b0b81264c741bcb0278.tres"
+
+[deps]
+
+source_file="res://Dialogues/Dialogue/Xochihaus/XH_Corridor1.dialogue"
+dest_files=["res://.godot/imported/XH_Corridor1.dialogue-83a5afc4541f0b0b81264c741bcb0278.tres"]
+
+[params]
+
+defaults=true

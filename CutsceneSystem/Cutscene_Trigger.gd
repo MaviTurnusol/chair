@@ -11,6 +11,10 @@ func _ready() -> void:
 	else:
 		queue_free()
 
+#func OnLoad(property : String):
+	#if(doneAlready):
+		#body_entered.disconnect(BodyEntered)
+
 func BodyEntered(body : Node2D):
 	if(doneAlready):
 		return
