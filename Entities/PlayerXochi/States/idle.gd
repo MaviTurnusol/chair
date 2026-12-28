@@ -5,6 +5,8 @@ var can_anim = false
 func Start():
 	can_anim = false
 	$Timer.start()
+	if UnlimitedRulebook.player:
+		UnlimitedRulebook.player.stamina_component.regenerate_stamina = true
 	
 func PhysicsProcess(_delta):
 	#print(can_anim)

@@ -7,4 +7,6 @@ script = ExtResource("1_mjkls")
 animName = "run"
 animOnStart = false
 cantTransitionFrom = PackedStringArray("groundAttack")
+staminaCost = 10.0
+staminaDrain = true
 metadata/_custom_type_script = "uid://cswibj42kh6rk"

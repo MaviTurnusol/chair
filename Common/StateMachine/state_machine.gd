@@ -12,6 +12,8 @@ func set_state(value):
 		return
 	if value.staminaCost != 0 && !UnlimitedRulebook.Stamenough():
 		return
+	if value.staminaDrain && UnlimitedRulebook.GiveStamina() < value.staminaCost:
+		return
 	if currentState:
 		var foo = str(currentState.name)
 		if currentState.cantTransitionTo.has(value.name):

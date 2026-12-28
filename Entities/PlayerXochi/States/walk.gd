@@ -1,5 +1,8 @@
 extends State
 
+func Start():
+	UnlimitedRulebook.player.stamina_component.regenerate_stamina = true
+
 func PhysicsProcess(_delta):
 	
 	if UnlimitedRulebook.lockedEnemyPosition != Vector2(0, 0):
