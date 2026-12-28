@@ -9,6 +9,8 @@ func Start():
 		UnlimitedRulebook.player.stamina_component.regenerate_stamina = true
 	
 func PhysicsProcess(_delta):
+	
+	
 	#print(can_anim)
 	if abs(stateOwner.velocity.x) < 80.0 && can_anim:
 		stateOwner.anima.play(animName)

@@ -31,6 +31,7 @@ signal KeybindChanged
 signal inventory_activated
 
 var stamina_bar
+var xochitl_exhausted := false
 
 #0: Character Name, 1: Textbox Color
 var char_archive = {

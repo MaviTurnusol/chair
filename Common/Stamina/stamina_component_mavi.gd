@@ -5,7 +5,7 @@ class_name StaminaCompMav
 @export var max_stamina := 100.0
 var stamina := 0.0 : set = set_stamina
 var displayed_stamina := 0.0
-var regen_per_second := 33.0
+var regen_per_second := 20.0
 var regenerate_stamina = true
 
 func set_stamina(value):
@@ -25,10 +25,16 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if regenerate_stamina:
 		stamina += regen_per_second * delta
-
-	if UnlimitedRulebook.stamina_bar:
-		if is_instance_valid(UnlimitedRulebook.stamina_bar):
-			UnlimitedRulebook.stamina_bar.value = displayed_stamina
+	
+	if guyyy == UnlimitedRulebook.player:
+		if UnlimitedRulebook.stamina_bar:
+			if is_instance_valid(UnlimitedRulebook.stamina_bar):
+				UnlimitedRulebook.stamina_bar.value = displayed_stamina
+		
+		if stamina <= 0.0:
+			UnlimitedRulebook.xochitl_exhausted = true
+		elif stamina >= 20.0 and not Input.is_action_pressed("shift"):
+			UnlimitedRulebook.xochitl_exhausted = false
 
 func reduce_stamina(value : float, cooldown : float):
 	stamina -= value

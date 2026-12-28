@@ -1,5 +1,8 @@
 extends State
 
+func Start():
+	UnlimitedRulebook.player.stamina_component.regenerate_stamina = false
+	
 func PhysicsProcess(_delta):
 	if(stateOwner.velocity.x!=0):
 		stateOwner.velocity.x = lerp(stateOwner.velocity.x, -stateOwner.dir*stateOwner.speed, 0.1)
@@ -11,3 +14,4 @@ func PhysicsProcess(_delta):
 
 func End():
 	stateOwner.dir = -stateOwner.dir
+	UnlimitedRulebook.player.stamina_component.regenerate_stamina = true

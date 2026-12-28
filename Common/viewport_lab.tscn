@@ -133,7 +133,7 @@ scale = Vector2(3, 3)
 script = ExtResource("1_68xj2")
 plyr = NodePath("../../Player")
 camer = NodePath("../../Camera2D2")
-StartingLoadedRoom = "CS_NanaDies1"
+StartingLoadedRoom = "Elevator1"
 metadata/_edit_use_anchors_ = true
 
 [node name="UI" type="Node" parent="." unique_id=118202750]
