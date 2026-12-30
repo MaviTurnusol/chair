@@ -317,7 +317,7 @@ script = ExtResource("22_joydg")
 TargetNode = NodePath("../CanvasLayer/Control")
 Property = "modulate"
 StartingValue = null
-EndingValue = Color(1, 1, 1, 1)
+EndingValue = Color(1, 1, 1, 0.78039217)
 Duration = 3.0
 metadata/_custom_type_script = "uid://bmpkmxutte64y"
 
